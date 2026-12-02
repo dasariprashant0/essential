@@ -1,0 +1,64 @@
+// The polite WhatsApp reminder for money lent (docs/product/spec.md#key-flows, flow 7).
+
+import { formatDate } from './item';
+import type { LocalDate } from './local-date';
+import { format as formatMoney, type Paise } from './money';
+import type { Locale } from './template';
+import { isUpiId, upiLink } from './upi';
+
+export type NudgeInput = {
+  locale: Locale;
+  /** Who owes the money. */
+  name: string;
+  amount: Paise;
+  dueOn?: LocalDate | null;
+  /** The user's own UPI id and name, so the reply can be one tap. */
+  myUpiId?: string | null;
+  myName?: string | null;
+};
+
+const text = {
+  en: {
+    greeting: (name: string) => `Hi ${name},`,
+    due: (amount: string, date: string) => `just a gentle reminder about the ${amount} due on ${date}.`,
+    noDate: (amount: string) => `just a gentle reminder about the ${amount}.`,
+    pay: 'You can pay here:',
+    thanks: 'Thanks!',
+    upiNote: 'Returning money',
+  },
+  hi: {
+    greeting: (name: string) => `नमस्ते ${name},`,
+    due: (amount: string, date: string) => `${date} तक के ${amount} की याद दिलाने के लिए मैसेज किया है।`,
+    noDate: (amount: string) => `${amount} की याद दिलाने के लिए मैसेज किया है।`,
+    pay: 'यहाँ से भेज सकते हैं:',
+    thanks: 'धन्यवाद!',
+    upiNote: 'उधार वापसी',
+  },
+} as const;
+
+export function nudgeMessage(input: NudgeInput): string {
+  const t = text[input.locale];
+  const amount = formatMoney(input.amount, input.locale === 'hi' ? 'hi-IN' : 'en-IN');
+  const lines = [
+    t.greeting(input.name),
+    input.dueOn ? t.due(amount, formatDate(input.dueOn, input.locale)) : t.noDate(amount),
+  ];
+  if (input.myUpiId && isUpiId(input.myUpiId) && input.amount > 0) {
+    const link = upiLink({
+      vpa: input.myUpiId,
+      name: input.myName || input.myUpiId,
+      amount: input.amount,
+      note: t.upiNote,
+    });
+    lines.push('', t.pay, link);
+  }
+  lines.push('', t.thanks);
+  return lines.join('\n');
+}
+
+/** wa.me link to a number (E.164), or the share sheet's WhatsApp picker when there is none. */
+export function whatsappLink(message: string, phone?: string | null): string {
+  const digits = phone?.replace(/\D/g, '') ?? '';
+  const q = `text=${encodeURIComponent(message)}`;
+  return digits.length >= 10 ? `https://wa.me/${digits}?${q}` : `whatsapp://send?${q}`;
+}

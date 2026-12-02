@@ -1,0 +1,122 @@
+import { describe, expect, it } from 'vitest';
+
+import { addLogEntry } from './items';
+import { monthBounds, moneyMonth, shiftMonth } from './money';
+import { addFromTemplate, setup, TZ } from './test/fixtures';
+import { insertRow } from './write';
+
+const DEC = { year: 2026, month: 12 };
+
+function log(
+  db: Parameters<typeof addLogEntry>[0],
+  ctx: Parameters<typeof addLogEntry>[1],
+  itemId: string,
+  kind: Parameters<typeof addLogEntry>[2]['kind'],
+  on: string,
+  amountPaise: number | null = null,
+) {
+  return addLogEntry(db, ctx, {
+    itemId,
+    occurrenceOn: on,
+    occurredAt: `${on}T06:00:00.000Z`,
+    kind,
+    amountPaise,
+    quantity: null,
+    category: null,
+    method: null,
+    note: null,
+  });
+}
+
+describe('month helpers', () => {
+  it('finds bounds and shifts across years', () => {
+    expect(monthBounds({ year: 2027, month: 2 })).toEqual({ first: '2027-02-01', last: '2027-02-28' });
+    expect(shiftMonth(DEC, 1)).toEqual({ year: 2027, month: 1 });
+    expect(shiftMonth({ year: 2027, month: 1 }, -1)).toEqual(DEC);
+  });
+});
+
+describe('moneyMonth', () => {
+  it('lists bills as due, overdue or paid and totals them', () => {
+    const { db, ctx, clock } = setup();
+    const card = addFromTemplate(
+      db,
+      ctx,
+      'bills.credit_card',
+      {
+        card: 'HDFC',
+        firstDue: '2026-11-20',
+        amount: 1200000,
+      },
+      '2026-11-01',
+    );
+    const rent = addFromTemplate(db, ctx, 'bills.rent', { ...rentValues() }, '2026-11-01');
+    log(db, ctx, rent.id, 'paid', '2026-12-05', 2500000);
+    clock.now = Date.parse('2026-12-24T04:30:00Z');
+
+    const m = moneyMonth(db, DEC, { tz: TZ, now: clock.now });
+    const states = Object.fromEntries(m.bills.map((b) => [b.item.id, b.state]));
+    expect(states[card.id]).toBe('overdue');
+    expect(states[rent.id]).toBe('paid');
+    expect(m.totals.duePaise).toBe(1200000);
+    expect(m.totals.paidPaise).toBe(2500000);
+  });
+
+  it('tracks lent and borrowed money until it is settled', () => {
+    const { db, ctx } = setup();
+    const friend = insertRow(db, ctx, 'people', {
+      name: 'Rahul',
+      relation: 'friend',
+      phone: '+919876543210',
+      upiId: null,
+      userId: null,
+    });
+    const lent = addFromTemplate(db, ctx, 'lent.money_lent', {
+      person: friend.id,
+      amount: 200000,
+      dueOn: '2026-12-15',
+    });
+    log(db, ctx, lent.id, 'received', '2026-12-10', 50000);
+    const m = moneyMonth(db, DEC, { tz: TZ, now: Date.parse('2026-12-20T04:30:00Z') });
+    expect(m.owedToYou).toHaveLength(1);
+    expect(m.owedToYou[0]).toMatchObject({
+      outstandingPaise: 150000,
+      overdue: true,
+      person: { name: 'Rahul' },
+    });
+    expect(m.totals.owedToYouPaise).toBe(150000);
+
+    log(db, ctx, lent.id, 'received', '2026-12-21', 150000);
+    expect(moneyMonth(db, DEC, { tz: TZ, now: Date.parse('2026-12-21T10:00:00Z') }).owedToYou).toEqual([]);
+  });
+
+  it('works out home help salary from the month log', () => {
+    const { db, ctx } = setup();
+    const maid = addFromTemplate(
+      db,
+      ctx,
+      'home_help.maid',
+      {
+        person: '0193a1b2-0000-7000-8000-000000000001',
+        salary: 780000,
+      },
+      '2026-11-01',
+    );
+    for (const d of ['2026-12-03', '2026-12-04', '2026-12-05']) log(db, ctx, maid.id, 'leave', d);
+    log(db, ctx, maid.id, 'advance', '2026-12-10', 50000);
+    log(db, ctx, maid.id, 'came', '2026-11-30');
+
+    const m = moneyMonth(db, DEC, { tz: TZ, now: Date.parse('2026-12-31T04:30:00Z') });
+    const row = m.homeHelp[0]!;
+    expect(row.kind).toBe('salary');
+    expect(row.attendance).toEqual({ leave: 3 });
+    // December 2026 has 27 Mon-Sat days; one unpaid leave: 7800 / 27 = 288.89
+    expect(row.slip).toMatchObject({ unpaidDays: 1, deduction: 28889, advances: 50000 });
+    expect(row.duePaise).toBe(780000 - 28889 - 50000);
+    expect(m.totals.duePaise).toBe(row.duePaise);
+  });
+});
+
+function rentValues() {
+  return { landlord: '0193a1b2-0000-7000-8000-000000000002', firstDue: '2026-11-05', amount: 2500000 };
+}
