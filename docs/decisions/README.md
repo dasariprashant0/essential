@@ -17,6 +17,6 @@
 | [0013](0013-privacy-and-telemetry.md)  | Privacy first, opt-in telemetry                   | accepted                 |
 | [0014](0014-backup-encryption.md)      | Backup encryption: the user chooses               | accepted                 |
 | [0015](0015-quick-add-voice-hindi.md)  | Quick add in English and Hindi, with voice, in v1 | accepted                 |
-| [0016](0016-dates-without-temporal.md) | Dates and recurrence without a Temporal polyfill  | proposed                 |
+| [0016](0016-dates-without-temporal.md) | Dates and recurrence without a Temporal polyfill  | accepted                 |
 
 New decision: copy [0000-template.md](0000-template.md).
