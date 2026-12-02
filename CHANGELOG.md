@@ -9,6 +9,9 @@ All notable changes to this project are recorded here. The format follows [Keep 
 - `app.config.ts` with development, preview and production variants; `eas.json`; `.env.example`; `.nvmrc`; `.editorconfig`.
 - Vendored Monoline React Native tokens.
 - M0 foundation: npm workspaces (`apps/mobile`, `packages/{core,templates,db,alarms,ui}`), Prettier, layering lint rules, Vitest, i18n (English and Hindi) with a parity check, `@munshi/ui` theme provider and `Text`, DM Mono, Space Mono and Noto Sans Devanagari embedded at build time, four-tab shell (Today, Things, Money, You). CI runs `npm run check`.
+- 37 more templates (47 in all) covering every v1 pack: dates, bills, documents, vehicle, home, home help, lent and borrowed, tax.
+- Money tab: month totals (due, paid, owed to you, you owe), bills with due, overdue and paid states, home help salary after leaves and advances, delivery bills, lent and borrowed with a WhatsApp reminder carrying a UPI pay link.
+- You tab: language, your name and UPI id for payment links, paid leaves per month, about.
 - Bahi-khata app icon, adaptive and monochrome layers, splash mark, notification glyph, Play icon and feature graphic.
 
 ### Changed

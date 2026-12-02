@@ -40,7 +40,7 @@ Exit: zero failures on the matrix on both phones, including 3 idle days. If this
 
 - [ ] Onboarding (welcome, pick, setup, reliability).
 - [ ] Today, Things (list and month), Add (template search), item form, item detail, ringing screen.
-- [ ] All ~40 v1 templates.
+- [x] All ~40 v1 templates (47 across the 8 v1 packs).
 - [ ] App lock.
 - [ ] Maestro E2E for onboarding and add.
 
@@ -59,7 +59,7 @@ Exit: ≥ 85% of corpus phrases parse to the right template and date with no edi
 
 ## M4: Money, home help, sharing out, backup, observability
 
-- [ ] Money tab, bill detail with Mark paid and Undo, IOU with WhatsApp nudge and UPI link, home help attendance and month-end salary, slip sharing, quick expense.
+- [ ] Money tab (done: month totals, bills, home help salary and delivery bills, lent and borrowed with WhatsApp nudge and UPI link), bill detail with Mark paid and Undo, IOU with WhatsApp nudge and UPI link, home help attendance and month-end salary, slip sharing, quick expense.
 - [ ] Google Drive encrypted backup in both modes (ADR 0014), restore, export, delete all data.
 - [ ] Consent screen; Sentry, reminder telemetry, PostHog, all opt-in. `expo-updates` with fingerprint runtime.
 - [ ] Remote config with minimum version.
