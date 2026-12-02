@@ -1,0 +1,24 @@
+{
+  "id": "tax.investment_proof",
+  "version": 1,
+  "pack": "tax",
+  "name": { "en": "80C proof deadline", "hi": "80C प्रूफ़ की आख़िरी तारीख़" },
+  "keywords": {
+    "en": ["80c", "investment proof", "tax saving", "employer", "proof"],
+    "hi": ["80C", "निवेश प्रूफ़", "टैक्स बचत", "प्रूफ़"]
+  },
+  "fields": [{ "key": "employer", "type": "text", "label": { "en": "Employer", "hi": "कंपनी" } }],
+  "schedule": { "kind": "repeat", "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=15" },
+  "alerts": [
+    { "offset": { "days": -14 }, "level": "notify" },
+    { "offset": { "days": -3 }, "level": "notify" },
+    { "offset": { "days": -1 }, "level": "nag" }
+  ],
+  "money": null,
+  "action": "done",
+  "title": { "en": "80C proofs · {employer}", "hi": "80C प्रूफ़ · {employer}" },
+  "summary": {
+    "en": "Around 15 Jan; the date varies by employer",
+    "hi": "लगभग 15 जनवरी; तारीख़ कंपनी के हिसाब से बदलती है"
+  }
+}

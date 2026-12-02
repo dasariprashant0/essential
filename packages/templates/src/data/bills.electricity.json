@@ -1,0 +1,47 @@
+{
+  "id": "bills.electricity",
+  "version": 1,
+  "pack": "bills",
+  "name": { "en": "Electricity bill", "hi": "बिजली का बिल" },
+  "keywords": {
+    "en": ["electricity", "power", "light bill", "bijli", "current bill"],
+    "hi": ["बिजली", "बिजली बिल", "लाइट बिल"]
+  },
+  "fields": [
+    {
+      "key": "board",
+      "type": "text",
+      "label": { "en": "Electricity company", "hi": "बिजली कंपनी" },
+      "placeholder": "BESCOM"
+    },
+    {
+      "key": "firstDue",
+      "type": "date",
+      "label": { "en": "Next due date", "hi": "अगली देय तिथि" },
+      "required": true,
+      "role": "primaryDate"
+    },
+    {
+      "key": "amount",
+      "type": "money",
+      "label": { "en": "Usual amount", "hi": "आम राशि" },
+      "role": "amount"
+    },
+    {
+      "key": "consumerNo",
+      "type": "text",
+      "label": { "en": "Consumer number", "hi": "उपभोक्ता नंबर" },
+      "role": "reference"
+    }
+  ],
+  "schedule": { "kind": "repeat", "rrule": "FREQ=MONTHLY", "startFrom": "firstDue" },
+  "alerts": [
+    { "offset": { "days": -3 }, "level": "notify" },
+    { "offset": { "days": -1 }, "level": "nag" }
+  ],
+  "money": { "direction": "pay", "from": "amount" },
+  "action": "paid",
+  "title": { "en": "Electricity bill · {board}", "hi": "बिजली का बिल · {board}" },
+  "summary": { "en": "Due {firstDue:date}", "hi": "{firstDue:date} तक देय" },
+  "onboarding": { "chip": true, "order": 33 }
+}

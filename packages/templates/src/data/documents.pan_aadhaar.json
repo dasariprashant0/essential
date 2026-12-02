@@ -1,0 +1,37 @@
+{
+  "id": "documents.pan_aadhaar",
+  "version": 1,
+  "pack": "documents",
+  "name": { "en": "PAN or Aadhaar task", "hi": "पैन या आधार का काम" },
+  "keywords": {
+    "en": ["pan", "aadhaar", "link", "kyc", "update", "deadline"],
+    "hi": ["पैन", "आधार", "लिंक", "केवाईसी"]
+  },
+  "fields": [
+    {
+      "key": "task",
+      "type": "text",
+      "label": { "en": "What needs doing", "hi": "क्या करना है" },
+      "required": true,
+      "placeholder": "Link PAN with Aadhaar"
+    },
+    {
+      "key": "dueOn",
+      "type": "date",
+      "label": { "en": "Deadline", "hi": "आख़िरी तारीख़" },
+      "required": true,
+      "role": "primaryDate"
+    },
+    { "key": "holder", "type": "text", "label": { "en": "For whom", "hi": "किसके लिए" } }
+  ],
+  "schedule": { "kind": "once", "from": "dueOn" },
+  "alerts": [
+    { "offset": { "days": -14 }, "level": "notify" },
+    { "offset": { "days": -3 }, "level": "notify" },
+    { "offset": { "days": -1 }, "level": "nag" }
+  ],
+  "money": null,
+  "action": "done",
+  "title": { "en": "{task} · {holder}", "hi": "{task} · {holder}" },
+  "summary": { "en": "By {dueOn:date}", "hi": "{dueOn:date} तक" }
+}

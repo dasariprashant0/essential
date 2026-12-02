@@ -1,0 +1,35 @@
+{
+  "id": "dates.exam",
+  "version": 1,
+  "pack": "dates",
+  "name": { "en": "Exam", "hi": "परीक्षा" },
+  "keywords": { "en": ["exam", "test", "paper", "entrance"], "hi": ["परीक्षा", "इम्तिहान", "पेपर", "एग्ज़ाम"] },
+  "fields": [
+    {
+      "key": "subject",
+      "type": "text",
+      "label": { "en": "Which exam", "hi": "कौन सी परीक्षा" },
+      "required": true,
+      "placeholder": "Class 10 Maths"
+    },
+    {
+      "key": "on",
+      "type": "date",
+      "label": { "en": "Exam date", "hi": "परीक्षा की तारीख़" },
+      "required": true,
+      "role": "primaryDate"
+    },
+    { "key": "at", "type": "time", "label": { "en": "Reporting time", "hi": "पहुँचने का समय" } },
+    { "key": "centre", "type": "text", "label": { "en": "Exam centre", "hi": "परीक्षा केंद्र" } }
+  ],
+  "schedule": { "kind": "once", "from": "on", "atFrom": "at" },
+  "alerts": [
+    { "offset": { "days": -7 }, "level": "notify" },
+    { "offset": { "days": -1 }, "at": "20:00", "level": "notify" },
+    { "offset": { "minutes": -120 }, "level": "ring" }
+  ],
+  "money": null,
+  "action": "done",
+  "title": { "en": "{subject} exam", "hi": "{subject} परीक्षा" },
+  "summary": { "en": "On {on:date}", "hi": "{on:date} को" }
+}

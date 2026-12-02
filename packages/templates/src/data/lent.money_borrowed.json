@@ -1,0 +1,41 @@
+{
+  "id": "lent.money_borrowed",
+  "version": 1,
+  "pack": "lent",
+  "name": { "en": "Money I borrowed", "hi": "मैंने उधार लिए पैसे" },
+  "keywords": { "en": ["borrowed", "owe", "loan", "udhaar", "repay"], "hi": ["उधार", "क़र्ज़", "लौटाना"] },
+  "fields": [
+    {
+      "key": "person",
+      "type": "person",
+      "label": { "en": "Who lent it", "hi": "किससे लिए" },
+      "required": true,
+      "role": "counterparty"
+    },
+    {
+      "key": "amount",
+      "type": "money",
+      "label": { "en": "Amount", "hi": "राशि" },
+      "required": true,
+      "role": "amount"
+    },
+    {
+      "key": "dueOn",
+      "type": "date",
+      "label": { "en": "Promised to return by", "hi": "लौटाने की तारीख़" },
+      "required": true,
+      "role": "primaryDate"
+    },
+    { "key": "upiId", "type": "upi_id", "label": { "en": "Their UPI ID", "hi": "उनकी यूपीआई आईडी" } },
+    { "key": "note", "type": "multiline", "label": { "en": "Note", "hi": "नोट" } }
+  ],
+  "schedule": { "kind": "once", "from": "dueOn" },
+  "alerts": [
+    { "offset": { "days": -3 }, "level": "notify" },
+    { "offset": {}, "level": "nag" }
+  ],
+  "money": { "direction": "pay", "from": "amount" },
+  "action": "paid",
+  "title": { "en": "Borrowed {amount:money}", "hi": "{amount:money} उधार लिए" },
+  "summary": { "en": "Return by {dueOn:date}", "hi": "{dueOn:date} तक लौटाने हैं" }
+}
