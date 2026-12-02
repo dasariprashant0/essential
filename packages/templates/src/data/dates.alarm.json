@@ -1,0 +1,31 @@
+{
+  "id": "dates.alarm",
+  "version": 1,
+  "pack": "dates",
+  "name": { "en": "Alarm on a date", "hi": "किसी तारीख़ पर अलार्म" },
+  "keywords": { "en": ["alarm", "wake", "date", "future"], "hi": ["अलार्म", "जगाना", "तारीख़"] },
+  "fields": [
+    {
+      "key": "label",
+      "type": "text",
+      "label": { "en": "What for", "hi": "किसलिए" },
+      "required": true,
+      "placeholder": "Flight to Delhi"
+    },
+    {
+      "key": "on",
+      "type": "date",
+      "label": { "en": "Date", "hi": "तारीख़" },
+      "required": true,
+      "role": "primaryDate"
+    },
+    { "key": "at", "type": "time", "label": { "en": "Time", "hi": "समय" }, "required": true }
+  ],
+  "schedule": { "kind": "once", "from": "on", "atFrom": "at" },
+  "alerts": [{ "offset": {}, "level": "ring" }],
+  "money": null,
+  "action": "done",
+  "title": { "en": "{label}", "hi": "{label}" },
+  "summary": { "en": "Rings {on:date} at {at}", "hi": "{on:date} को {at} बजे बजेगा" },
+  "onboarding": { "chip": true, "order": 10 }
+}

@@ -5,3 +5,5 @@ package-lock.json
 .claude/skills
 packages/ui/vendor
 CHANGELOG.md
+packages/db/drizzle
+packages/db/src/migrations.generated.ts

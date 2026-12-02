@@ -9,9 +9,9 @@
 | Database        | `expo-sqlite` + Drizzle ORM + `drizzle-kit`                                                     | ADR 0003                                       |
 | State           | Database is the state. Live queries (`useLiveQuery`) for screens; React state for forms only    | No Redux/Zustand unless a real need shows up   |
 | Forms           | Controlled inputs driven by the template definition; zod for validation                         | Same zod schemas as templates                  |
-| Recurrence      | `rrule` in `packages/core`                                                                      |                                                |
-| Time zones      | `Temporal` via `@js-temporal/polyfill` in `core` (Hermes has no Temporal yet; verify before M1) | Never `new Date(localString)`                  |
-| IDs             | UUIDv7 (`uuid` v10+ `v7()` or a 20-line implementation in `core`)                               |                                                |
+| Recurrence      | RFC 5545 subset in `packages/core/src/rrule.ts` (ADR 0016)                                      |                                                |
+| Time zones      | `packages/core/src/zone.ts`: IST fast path, `Intl` otherwise; no Temporal polyfill (ADR 0016)   | Never `new Date(localString)`                  |
+| IDs             | UUIDv7, `core.newId()` (randomness from `crypto.getRandomValues`; pass `expo-crypto` on device) |                                                |
 | i18n            | `i18next` + `react-i18next` + `expo-localization`                                               | ADR 0008                                       |
 | Unit tests      | Vitest for `packages/core`, `packages/templates`, `packages/db`                                 | Fast, ESM, no RN needed                        |
 | Component tests | `jest-expo` + React Native Testing Library, only where logic lives in a component               | Most logic should not                          |
@@ -38,7 +38,7 @@ Libraries in this table that aren't installed yet are installed in the milestone
 
 ## Dates
 
-- `core` takes `now: Temporal.Instant` and `tz: string` as parameters.
+- `core` takes `now` (Unix ms) and `tz` (IANA name) as parameters (ADR 0016).
 - Display formats come from i18n, never hard-coded: "Sat 12 Dec", "Sun 14 Mar 2027", 24-hour time by default with a setting for 12-hour.
 - Week starts Monday.
 

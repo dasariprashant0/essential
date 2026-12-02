@@ -1,0 +1,39 @@
+{
+  "id": "documents.passport",
+  "version": 1,
+  "pack": "documents",
+  "name": { "en": "Passport", "hi": "पासपोर्ट" },
+  "keywords": { "en": ["passport", "travel", "renewal"], "hi": ["पासपोर्ट"] },
+  "fields": [
+    {
+      "key": "holder",
+      "type": "text",
+      "label": { "en": "Whose passport", "hi": "किसका पासपोर्ट" },
+      "required": true
+    },
+    {
+      "key": "expiresOn",
+      "type": "date",
+      "label": { "en": "Expires on", "hi": "समाप्ति तिथि" },
+      "required": true,
+      "role": "primaryDate"
+    },
+    {
+      "key": "number",
+      "type": "text",
+      "label": { "en": "Passport number", "hi": "पासपोर्ट नंबर" },
+      "role": "reference"
+    }
+  ],
+  "schedule": { "kind": "expiry", "from": "expiresOn" },
+  "alerts": [
+    { "offset": { "days": -270 }, "level": "notify" },
+    { "offset": { "days": -180 }, "level": "notify" },
+    { "offset": { "days": -30 }, "level": "nag" }
+  ],
+  "money": null,
+  "action": "renew",
+  "title": { "en": "Passport · {holder}", "hi": "पासपोर्ट · {holder}" },
+  "summary": { "en": "Expires {expiresOn:date}", "hi": "{expiresOn:date} को समाप्त" },
+  "onboarding": { "chip": true, "order": 50 }
+}

@@ -55,12 +55,24 @@ A template is a versioned JSON definition of a kind of item. Adding a use case m
 | `pack`                                 | One of the pack ids in `packs.json`                                                                                     |
 | `name`, `keywords`, `title`, `summary` | Localised. Every key needs `en` and `hi`. Placeholders `{fieldKey}` and `{fieldKey:date                                 | money}`are filled by`core` |
 | `fields[]`                             | `key`, `type`, `label`, `required`, optional `placeholder`, `options`, `role`, `since`                                  |
-| `schedule`                             | Default schedule; values can point at fields with `from`                                                                |
+| `schedule`                             | Default schedule; values can point at fields with `from`, `startFrom`, `atFrom`, `untilFrom` (see below)                |
 | `alerts[]`                             | Default alert rules, same shape as an item's `alert_rules`                                                              |
 | `money`                                | `null` or `{ "direction": "pay" \| "receive", "from": "<fieldKey>" }`                                                   |
 | `action`                               | Main button: `done`, `paid`, `renew`, `checkin`, `remind_person`, `none`                                                |
 | `checkin`                              | For daily services: `{ "options": ["came", "half_day", "leave", "holiday"] }` or `["delivered", "skipped"]`             |
 | `onboarding`                           | Whether it appears as a first-run chip and in what order                                                                |
+
+### Template schedules
+
+```ts
+type TemplateSchedule =
+  | { kind: 'once'; from: string; atFrom?: string; at?: LocalTime }
+  | { kind: 'repeat'; rrule: string; startFrom?: string; at?: LocalTime; atFrom?: string; untilFrom?: string }
+  | { kind: 'expiry'; from: string; renewEveryMonths?: number }
+  | { kind: 'daily_service'; days: Weekday[]; at?: LocalTime; atFrom?: string };
+```
+
+`*From` names a field whose value fills that part; a repeat without `startFrom` starts on the day the item is created. The item's zone comes from settings. Types live in `packages/core/src/template.ts`; the zod schema is checked against them at compile time.
 
 ### Field types
 
@@ -72,13 +84,15 @@ A template is a versioned JSON definition of a kind of item. Adding a use case m
 
 ## Validation
 
-`packages/templates/schema.ts` defines the zod schema. A unit test loads every template and checks:
+`packages/templates/src/schema.ts` defines the zod schema. Template files live in `packages/templates/src/data/<id>.json` and are registered in `src/index.ts`. A unit test loads every template and checks:
 
 - it parses;
 - `en` and `hi` exist for every localised string;
 - every `{placeholder}` and `from` names a real field;
 - ids are unique and match `<pack>.<slug>`;
-- the default schedule and alerts produce at least one alert for a sample date.
+- the default schedule and alerts produce at least one alert for a sample date (daily services may be all Quiet: they show on Today instead).
+
+The cross-field checks are `checkTemplate()` in `packages/templates/src/check.ts`.
 
 ## Packs
 

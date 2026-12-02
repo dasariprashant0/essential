@@ -6,5 +6,9 @@
   "types": "src/index.ts",
   "scripts": {
     "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@munshi/core": "*",
+    "zod": "^4.6.7"
   }
 }

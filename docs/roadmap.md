@@ -18,12 +18,12 @@ Exit: `npm run check` and tests pass in CI; dev build with the Munshi icon opens
 
 ## M1: Engine
 
-- [ ] `core`: ids (UUIDv7), HLC, money, schedules (once, repeat, expiry, daily service), occurrence expansion, alert planning. Full tests.
-- [ ] `db`: Drizzle schema per [data-model.md](architecture/data-model.md), migrations, change log writes, fixtures.
-- [ ] `templates`: zod schema, validation test, first 10 templates across packs.
-- [ ] Planner with a fake alarms module: idempotent diff, rolling window, nag chaining.
+- [x] `core`: ids (UUIDv7), HLC, money, schedules (once, repeat, expiry, daily service), occurrence expansion, alert planning. Full tests.
+- [x] `db`: Drizzle schema per [data-model.md](architecture/data-model.md), migrations, change log writes, fixtures.
+- [x] `templates`: zod schema, validation test, first 10 templates across packs.
+- [x] Planner with a fake alarms module: idempotent diff, rolling window, nag chaining.
 
-Exit: a test creates an item from a template, plans 35 days of alerts, edits it, and the diff books and cancels exactly what changed.
+Exit: a test creates an item from a template, plans 35 days of alerts, edits it, and the diff books and cancels exactly what changed. Passes: `packages/db/src/planner.test.ts` ("M1 exit").
 
 ## M2: Alarms on real phones (the make-or-break milestone)
 

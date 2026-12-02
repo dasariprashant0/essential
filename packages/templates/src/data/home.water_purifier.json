@@ -1,0 +1,23 @@
+{
+  "id": "home.water_purifier",
+  "version": 1,
+  "pack": "home",
+  "name": { "en": "Water purifier filter", "hi": "वॉटर प्यूरीफ़ायर फ़िल्टर" },
+  "keywords": { "en": ["ro", "purifier", "filter", "water"], "hi": ["आरओ", "फ़िल्टर", "पानी"] },
+  "fields": [
+    {
+      "key": "nextChange",
+      "type": "date",
+      "label": { "en": "Next filter change", "hi": "अगला फ़िल्टर बदलाव" },
+      "required": true,
+      "role": "primaryDate"
+    },
+    { "key": "technician", "type": "phone", "label": { "en": "Service number", "hi": "सर्विस नंबर" } }
+  ],
+  "schedule": { "kind": "repeat", "rrule": "FREQ=MONTHLY;INTERVAL=3", "startFrom": "nextChange" },
+  "alerts": [{ "offset": { "days": -3 }, "level": "notify" }],
+  "money": null,
+  "action": "done",
+  "title": { "en": "Water purifier filter", "hi": "वॉटर प्यूरीफ़ायर फ़िल्टर" },
+  "summary": { "en": "Every 3 months", "hi": "हर 3 महीने" }
+}

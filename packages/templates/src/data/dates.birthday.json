@@ -1,0 +1,31 @@
+{
+  "id": "dates.birthday",
+  "version": 1,
+  "pack": "dates",
+  "name": { "en": "Birthday", "hi": "जन्मदिन" },
+  "keywords": { "en": ["birthday", "bday"], "hi": ["जन्मदिन", "बर्थडे"] },
+  "fields": [
+    {
+      "key": "name",
+      "type": "text",
+      "label": { "en": "Whose birthday", "hi": "किसका जन्मदिन" },
+      "required": true
+    },
+    {
+      "key": "date",
+      "type": "date",
+      "label": { "en": "Date of birth", "hi": "जन्म तिथि" },
+      "required": true,
+      "role": "primaryDate"
+    }
+  ],
+  "schedule": { "kind": "repeat", "rrule": "FREQ=YEARLY", "startFrom": "date" },
+  "alerts": [
+    { "offset": { "days": -1 }, "at": "20:00", "level": "notify" },
+    { "offset": {}, "at": "08:00", "level": "notify" }
+  ],
+  "money": null,
+  "action": "none",
+  "title": { "en": "{name}'s birthday", "hi": "{name} का जन्मदिन" },
+  "onboarding": { "chip": true, "order": 20 }
+}

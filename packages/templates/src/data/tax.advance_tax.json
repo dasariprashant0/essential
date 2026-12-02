@@ -1,0 +1,30 @@
+{
+  "id": "tax.advance_tax",
+  "version": 1,
+  "pack": "tax",
+  "name": { "en": "Advance tax", "hi": "अग्रिम कर" },
+  "keywords": {
+    "en": ["advance tax", "tax", "income tax", "instalment"],
+    "hi": ["अग्रिम कर", "टैक्स", "इनकम टैक्स"]
+  },
+  "fields": [
+    {
+      "key": "amount",
+      "type": "money",
+      "label": { "en": "Usual instalment", "hi": "आम किस्त" },
+      "role": "amount"
+    }
+  ],
+  "schedule": { "kind": "repeat", "rrule": "FREQ=YEARLY;BYMONTH=3,6,9,12;BYMONTHDAY=15" },
+  "alerts": [
+    { "offset": { "days": -7 }, "level": "notify" },
+    { "offset": { "days": -1 }, "level": "nag" }
+  ],
+  "money": { "direction": "pay", "from": "amount" },
+  "action": "paid",
+  "title": { "en": "Advance tax", "hi": "अग्रिम कर" },
+  "summary": {
+    "en": "Due 15 Jun, 15 Sep, 15 Dec and 15 Mar",
+    "hi": "15 जून, 15 सित॰, 15 दिस॰ और 15 मार्च को देय"
+  }
+}

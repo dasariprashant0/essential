@@ -1,6 +1,6 @@
 # Data model
 
-Status: proposed for M1. Column names are final once the first build reaches beta testers; before that, change freely and update this doc.
+Status: implemented in M1 (`packages/db`). Column names are final once the first build reaches beta testers; before that, change freely and update this doc.
 
 ## Rules that apply to every synced table
 
@@ -92,16 +92,16 @@ One table for every dated record: payments, attendance, deliveries, medicine tak
 
 What the planner decided and what the OS was told.
 
-| Column                                     | Type         | Notes                                                                                             |
-| ------------------------------------------ | ------------ | ------------------------------------------------------------------------------------------------- |
-| `key`                                      | text, unique | Stable key `itemId:occurrenceOn:ruleIndex[:nagN]`                                                 |
-| `item_id`                                  | text         |                                                                                                   |
-| `occurrence_on`                            | text         |                                                                                                   |
-| `fire_at`                                  | text         | UTC                                                                                               |
-| `level`                                    | text         | `notify`, `nag`, `ring` (Quiet is never booked)                                                   |
-| `os_request_code`                          | integer      | The PendingIntent request code, derived from the key with a stable 31-bit hash, collision-checked |
-| `state`                                    | text         | `planned`, `booked`, `fired`, `acknowledged`, `missed`, `cancelled`                               |
-| `booked_at`, `fired_at`, `acknowledged_at` | text, null   | UTC                                                                                               |
+| Column                                     | Type         | Notes                                                                                                                                                                                              |
+| ------------------------------------------ | ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `key`                                      | text, unique | Stable key `itemId:occurrenceOn:ruleIndex[:nagN]`                                                                                                                                                  |
+| `item_id`                                  | text         |                                                                                                                                                                                                    |
+| `occurrence_on`                            | text         |                                                                                                                                                                                                    |
+| `fire_at`                                  | text         | UTC                                                                                                                                                                                                |
+| `level`                                    | text         | `notify`, `nag`, `ring` (Quiet is never booked)                                                                                                                                                    |
+| `os_request_code`                          | integer      | The PendingIntent request code, derived from the key with a stable 31-bit hash (FNV-1a), collision-checked against what the OS holds. Not unique in this table: cancelled rows keep their old code |
+| `state`                                    | text         | `planned`, `booked`, `fired`, `acknowledged`, `missed`, `cancelled`                                                                                                                                |
+| `booked_at`, `fired_at`, `acknowledged_at` | text, null   | UTC                                                                                                                                                                                                |
 
 ### `fire_log` (device-local)
 
@@ -113,7 +113,7 @@ Append-only history of every alert event, kept 90 days. Feeds the health screen,
 | `event`     | text          | `booked`, `fired`, `acknowledged`, `snoozed`, `missed_detected`, `rebooked`, `cancelled` |
 | `at`        | text          | UTC                                                                                      |
 | `late_ms`   | integer, null | For `fired`: actual minus planned                                                        |
-| `reason`    | text, null    | `boot`, `update`, `time_change`, `watchdog`, `user`                                      |
+| `reason`    | text, null    | `boot`, `update`, `time_change`, `watchdog`, `user`, `planner`                           |
 
 ### `change_log` (device-local)
 
@@ -140,10 +140,12 @@ type Schedule =
   | { kind: 'once'; on: LocalDate; at?: LocalTime; tz: string }
   | { kind: 'repeat'; rrule: string; start: LocalDate; at?: LocalTime; tz: string; until?: LocalDate }
   | { kind: 'expiry'; expiresOn: LocalDate; tz: string; renewEveryMonths?: number }
-  | { kind: 'daily_service'; days: Weekday[]; tz: string }; // home help, milk
+  | { kind: 'daily_service'; days: Weekday[]; tz: string; start?: LocalDate; at?: LocalTime }; // home help, milk
 ```
 
-`rrule` is RFC 5545 (`FREQ=MONTHLY;BYMONTHDAY=12`, `FREQ=MONTHLY;BYDAY=2SA`, `FREQ=MONTHLY;BYMONTHDAY=-1` for last day). "Last working day" needs a holiday-aware rule in `core` beyond rrule; v1 treats it as last weekday.
+`rrule` is the RFC 5545 subset in [ADR 0016](../decisions/0016-dates-without-temporal.md) (`FREQ=MONTHLY;BYMONTHDAY=12`, `FREQ=MONTHLY;BYDAY=2SA`, `FREQ=MONTHLY;BYMONTHDAY=-1` for last day). "Last working day" needs a holiday-aware rule beyond rrule; v1 treats it as the last weekday, `FREQ=MONTHLY;BYDAY=MO,TU,WE,TH,FR;BYSETPOS=-1`. With no `BYMONTHDAY`/`BYDAY`, the day comes from `start` and clamps to short months.
+
+An occurrence is answered by a log entry for the same item and `occurrence_on` whose kind closes it (everything except `advance`, `reading` and `expense`). The planner books nothing for answered occurrences and cancels their remaining nags.
 
 ## Alert rules JSON
 
@@ -161,12 +163,13 @@ type AlertRule = {
 
 - `items (space_id, status, next_due_on)` for Today and Things.
 - `log_entries (item_id, occurrence_on)` and `(item_id, occurred_at)`.
-- `alerts (state, fire_at)`, unique `alerts (key)`.
+- `alerts (state, fire_at)`, `alerts (item_id, occurrence_on)`, primary key `alerts (key)`.
+- `change_log (sent_at, hlc)`.
 - `fire_log (alert_key, at)`.
 
 ## Migrations
 
-- Drizzle schema in `packages/db/schema.ts`, migrations generated with `drizzle-kit generate` and bundled with the app (`useMigrations`).
+- Drizzle schema in `packages/db/src/schema.ts`. `npm run generate -w @munshi/db` runs `drizzle-kit generate` and bundles the SQL into `src/migrations.generated.ts`, so Metro needs no `.sql` loader. `migrate(db)` applies it with the same bookkeeping as drizzle's `useMigrations`.
 - Migrations are forward-only and additive after beta: add columns nullable, backfill in code, never rename a synced column.
 - Each migration ships with a test that opens a database at the previous version with fixture data and migrates it.
 

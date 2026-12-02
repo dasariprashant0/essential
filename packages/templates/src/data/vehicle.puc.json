@@ -1,0 +1,39 @@
+{
+  "id": "vehicle.puc",
+  "version": 1,
+  "pack": "vehicle",
+  "name": { "en": "PUC certificate", "hi": "पीयूसी सर्टिफिकेट" },
+  "keywords": { "en": ["puc", "pollution", "car", "bike"], "hi": ["प्रदूषण", "गाड़ी"] },
+  "fields": [
+    {
+      "key": "vehicle",
+      "type": "text",
+      "label": { "en": "Vehicle number", "hi": "गाड़ी नंबर" },
+      "required": true,
+      "placeholder": "KA 05 MN 4821"
+    },
+    {
+      "key": "expiresOn",
+      "type": "date",
+      "label": { "en": "Expires on", "hi": "समाप्ति तिथि" },
+      "required": true,
+      "role": "primaryDate"
+    },
+    {
+      "key": "photo",
+      "type": "photo",
+      "label": { "en": "Photo of the certificate", "hi": "सर्टिफिकेट की फोटो" },
+      "since": "1.1"
+    }
+  ],
+  "schedule": { "kind": "expiry", "from": "expiresOn", "renewEveryMonths": 6 },
+  "alerts": [
+    { "offset": { "days": -15 }, "level": "notify" },
+    { "offset": { "days": -3 }, "level": "nag" }
+  ],
+  "money": null,
+  "action": "renew",
+  "title": { "en": "PUC · {vehicle}", "hi": "पीयूसी · {vehicle}" },
+  "summary": { "en": "Expires {expiresOn:date}", "hi": "{expiresOn:date} को समाप्त" },
+  "onboarding": { "chip": true, "order": 40 }
+}
