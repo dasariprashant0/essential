@@ -7,10 +7,18 @@
     "you": "You"
   },
   "today": {
-    "empty": "Nothing needs you today."
+    "empty": "Nothing needs you today.",
+    "needsYou": "Needs you",
+    "checkIn": "Check in",
+    "next7": "Next 7 days",
+    "start": "Add the first thing you never want to forget: a renewal, a bill, a birthday or an alarm months away.",
+    "addFirst": "Add something"
   },
   "things": {
-    "empty": "Nothing tracked yet."
+    "empty": "Nothing tracked yet.",
+    "count_one": "{{count}} thing",
+    "count_other": "{{count}} things",
+    "noneDue": "Nothing due"
   },
   "money": {
     "empty": "No bills or dues this month."
@@ -23,5 +31,91 @@
   "notFound": {
     "title": "This screen doesn't exist.",
     "home": "Go to Today"
+  },
+  "common": {
+    "back": "Back",
+    "add": "Add",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "search": "Search"
+  },
+  "when": {
+    "today": "Today",
+    "tomorrow": "Tomorrow",
+    "yesterday": "Yesterday",
+    "inDays_one": "In {{count}} day",
+    "inDays_other": "In {{count}} days",
+    "daysAgo_one": "{{count}} day ago",
+    "daysAgo_other": "{{count}} days ago"
+  },
+  "log": {
+    "done": "Done",
+    "paid": "Paid",
+    "received": "Got it",
+    "came": "Came",
+    "half_day": "Half day",
+    "leave": "Leave",
+    "holiday": "Holiday",
+    "advance": "Advance",
+    "delivered": "Delivered",
+    "skipped": "Skipped",
+    "taken": "Taken",
+    "reading": "Reading",
+    "renewed": "Renewed",
+    "expense": "Expense"
+  },
+  "add": {
+    "title": "Add",
+    "search": "What do you want to track?",
+    "searchHint": "Rent, passport, birthday, alarm",
+    "noMatch": "Nothing matches. Try another word."
+  },
+  "form": {
+    "invalid": "Check this value",
+    "required": "Needed",
+    "unknown": "Unknown template",
+    "editTitle": "Edit",
+    "newTitle": "New",
+    "optional": "(optional)",
+    "pickDate": "Pick a date",
+    "pickTime": "Pick a time",
+    "remindYou": "We'll remind you",
+    "remindHint": "Fill in the date to see when.",
+    "youPay": "You pay {{amount}}",
+    "youGet": "You get {{amount}}"
+  },
+  "level": {
+    "quiet": "Quiet",
+    "notify": "Notify",
+    "nag": "Nag until done",
+    "ring": "Ring like an alarm"
+  },
+  "notify": {
+    "quiet": "{{date}}",
+    "notify": "Due {{date}}",
+    "nag": "Due {{date}}. Mark it done to stop reminders.",
+    "ring": "{{date}}"
+  },
+  "item": {
+    "gone": "Not found",
+    "goneHint": "This was deleted.",
+    "renewed": "Renewed, set new date",
+    "deleteTitle": "Delete this?",
+    "deleteBody": "Its reminders stop. You can't undo this.",
+    "nextAlert": "Next reminder",
+    "noAlert": "None booked yet",
+    "details": "Details",
+    "history": "History",
+    "noHistory": "Nothing yet."
+  },
+  "onboarding": {
+    "start": "Get started",
+    "pitch1": "Munshi remembers dates, bills, renewals and daily help so you don't have to.",
+    "pitch2": "Set an alarm for any date, even months away.",
+    "promise": "No sign-up. Works offline. No ads.",
+    "pick": "What should we never let you forget?",
+    "pickHint": "Pick any. You can add more later."
   }
 }

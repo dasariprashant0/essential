@@ -13,3 +13,4 @@ export * from './alerts';
 export * from './template';
 export * from './item';
 export * from './planner';
+export * from './agenda';
