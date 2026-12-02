@@ -6,11 +6,11 @@ Milestones in build order. Each ends with an exit check; don't start the next un
 
 Goal: the repo shape that every later milestone assumes.
 
-- [ ] Move the Expo app to `apps/mobile`, add npm workspaces, create empty `packages/core`, `templates`, `db`, `alarms`, `ui` with their own `package.json` and `tsconfig` (ADR 0009).
-- [ ] Delete v0 scaffold code that won't survive: `lib/`, `constants/Colors.ts`, `components/Themed.tsx`, web-only files (`app/+html.tsx`, `*.web.ts`), SpaceMono template font. Remove `react-dom`, `react-native-web`, `expo-web-browser` if nothing needs them.
-- [ ] Prettier, `no-restricted-imports` layering rules, Vitest in `packages/*`, CI runs `test` alongside typecheck and lint.
-- [ ] i18n wiring (`i18next`, `expo-localization`), `en` and `hi` resource files, parity check in CI.
-- [ ] `packages/ui` theme provider reading `vendor/monoline/native.json`; DM Mono, Space Mono and a Devanagari font embedded via the `expo-font` plugin.
+- [x] Move the Expo app to `apps/mobile`, add npm workspaces, create empty `packages/core`, `templates`, `db`, `alarms`, `ui` with their own `package.json` and `tsconfig` (ADR 0009).
+- [x] Delete v0 scaffold code that won't survive: `lib/`, `constants/Colors.ts`, `components/Themed.tsx`, web-only files (`app/+html.tsx`, `*.web.ts`), SpaceMono template font. Remove `react-dom`, `react-native-web`, `expo-web-browser` if nothing needs them.
+- [x] Prettier, `no-restricted-imports` layering rules, Vitest in `packages/*`, CI runs `test` alongside typecheck and lint.
+- [x] i18n wiring (`i18next`, `expo-localization`), `en` and `hi` resource files, parity check in CI.
+- [x] `packages/ui` theme provider reading `packages/ui/vendor/monoline/native.json`; DM Mono, Space Mono and a Devanagari font embedded via the `expo-font` plugin.
 - [ ] `eas init`, first development build installed on the maintainer's phone.
 - [ ] Brand assets: icon master, adaptive layers, notification glyph, splash.
 

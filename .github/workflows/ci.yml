@@ -18,7 +18,5 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
-      - name: Type check
-        run: npm run typecheck
-      - name: Lint
-        run: npm run lint
+      - name: Format, typecheck, lint, i18n parity, tests
+        run: npm run check

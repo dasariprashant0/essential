@@ -34,24 +34,24 @@ Every feature is an **item** made from a **template**. A new use case is a new t
 
 An item has:
 
-| Part | Meaning |
-|---|---|
-| What | Title plus the fields its template defines (policy number, vehicle number, person, amount) |
-| When | A schedule: one-off, a repeat rule (every 3 months, 2nd Saturday, last working day), or an expiry with countdown reminders (90, 30, 7 days). Tithi dates in v2 |
-| How loud | One of four alert levels per reminder (below) |
-| Money | Optional. Amount in paise, direction (you pay / you get paid), counterparty |
-| People | Optional. Owner, assignee, watchers. Escalation in v1.1 |
-| Log | Dated entries: paid, done, present, absent, half day, taken, an odometer reading. One table powers attendance, deliveries, payments history |
-| Action | What the main button does: Mark done, Mark paid, Renew, Remind them, Check in |
+| Part     | Meaning                                                                                                                                                        |
+| -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| What     | Title plus the fields its template defines (policy number, vehicle number, person, amount)                                                                     |
+| When     | A schedule: one-off, a repeat rule (every 3 months, 2nd Saturday, last working day), or an expiry with countdown reminders (90, 30, 7 days). Tithi dates in v2 |
+| How loud | One of four alert levels per reminder (below)                                                                                                                  |
+| Money    | Optional. Amount in paise, direction (you pay / you get paid), counterparty                                                                                    |
+| People   | Optional. Owner, assignee, watchers. Escalation in v1.1                                                                                                        |
+| Log      | Dated entries: paid, done, present, absent, half day, taken, an odometer reading. One table powers attendance, deliveries, payments history                    |
+| Action   | What the main button does: Mark done, Mark paid, Renew, Remind them, Check in                                                                                  |
 
 ### Alert levels
 
-| Level | Behaviour | Android delivery |
-|---|---|---|
-| Quiet | Shows on Today and the timeline only | Nothing booked with the OS |
-| Notify | One normal notification | Notification channel `notify` |
-| Nag | Repeats every N minutes (default 30) until marked done | Channel `nag`, one exact alarm per repeat, re-booked after each fire |
-| Ring | Full-screen alarm that sounds through silent mode | Exact `setAlarmClock()` with a full-screen intent, alarm audio stream |
+| Level  | Behaviour                                              | Android delivery                                                      |
+| ------ | ------------------------------------------------------ | --------------------------------------------------------------------- |
+| Quiet  | Shows on Today and the timeline only                   | Nothing booked with the OS                                            |
+| Notify | One normal notification                                | Notification channel `notify`                                         |
+| Nag    | Repeats every N minutes (default 30) until marked done | Channel `nag`, one exact alarm per repeat, re-booked after each fire  |
+| Ring   | Full-screen alarm that sounds through silent mode      | Exact `setAlarmClock()` with a full-screen intent, alarm audio stream |
 
 Details and failure handling: [architecture/alarms.md](../architecture/alarms.md).
 
@@ -71,43 +71,43 @@ v1 must be useful to one person on day one and bring them back daily. Date remin
 
 ### Template packs
 
-| Pack | Templates | Ships |
-|---|---|---|
-| Dates and alarms | Alarm on a date, countdown, birthday, anniversary, exam, travel | v1 |
-| Bills and dues | Credit card, EMI, rent, SIP, insurance and LIC premium, electricity, broadband, mobile postpaid, OTT subscription, free trial ending, property tax, society maintenance | v1 |
-| Documents and renewals | Passport, driving licence, vehicle RC, visa, PAN-Aadhaar tasks, health insurance, domain or software licence | v1 |
-| Vehicle | Insurance, PUC, service due by date, FASTag top-up | v1 (service by km in v1.1) |
-| Home | Water purifier filter, AC service, pest control, gas cylinder booking, chimney cleaning | v1 |
-| Home help and daily services | Maid, cook, driver, nanny (attendance, salary, leave, advances); milk, newspaper, water can (daily delivery, monthly bill) | v1 |
-| Lent and borrowed | Money lent or borrowed, due date, WhatsApp nudge with UPI link | v1 |
-| Tax and money calendar | Advance tax instalments, ITR due date, FD maturity, 80C proof deadline | v1 |
-| Warranties and receipts | Product, purchase date, warranty end, receipt photo | v1.1 |
-| Kids and school | Fee instalments, PTMs, exam dates | v1.1 |
-| Family health | Medicines with "alert me if not taken", follow-ups, vaccinations | v1.2 |
-| Festivals and tithi | Ekadashi, shraddh, tithi anniversaries | v2 |
-| Your own | Copy or build a template | v1.1 |
+| Pack                         | Templates                                                                                                                                                               | Ships                      |
+| ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------- |
+| Dates and alarms             | Alarm on a date, countdown, birthday, anniversary, exam, travel                                                                                                         | v1                         |
+| Bills and dues               | Credit card, EMI, rent, SIP, insurance and LIC premium, electricity, broadband, mobile postpaid, OTT subscription, free trial ending, property tax, society maintenance | v1                         |
+| Documents and renewals       | Passport, driving licence, vehicle RC, visa, PAN-Aadhaar tasks, health insurance, domain or software licence                                                            | v1                         |
+| Vehicle                      | Insurance, PUC, service due by date, FASTag top-up                                                                                                                      | v1 (service by km in v1.1) |
+| Home                         | Water purifier filter, AC service, pest control, gas cylinder booking, chimney cleaning                                                                                 | v1                         |
+| Home help and daily services | Maid, cook, driver, nanny (attendance, salary, leave, advances); milk, newspaper, water can (daily delivery, monthly bill)                                              | v1                         |
+| Lent and borrowed            | Money lent or borrowed, due date, WhatsApp nudge with UPI link                                                                                                          | v1                         |
+| Tax and money calendar       | Advance tax instalments, ITR due date, FD maturity, 80C proof deadline                                                                                                  | v1                         |
+| Warranties and receipts      | Product, purchase date, warranty end, receipt photo                                                                                                                     | v1.1                       |
+| Kids and school              | Fee instalments, PTMs, exam dates                                                                                                                                       | v1.1                       |
+| Family health                | Medicines with "alert me if not taken", follow-ups, vaccinations                                                                                                        | v1.2                       |
+| Festivals and tithi          | Ekadashi, shraddh, tithi anniversaries                                                                                                                                  | v2                         |
+| Your own                     | Copy or build a template                                                                                                                                                | v1.1                       |
 
 ## Later
 
-| Version | What |
-|---|---|
-| v1.1 | Accounts, sync, family spaces with roles and backup-person escalation, home screen widgets, custom templates, warranties, kids and school, vehicle service by km |
-| v1.2 | Family health, bank SMS import (only if Play grants the SMS exception), regional-language quick add (Tamil, Telugu, Marathi, Bengali) |
-| v2 | Tithi-based dates, web view for bulk entry, iOS |
+| Version | What                                                                                                                                                             |
+| ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| v1.1    | Accounts, sync, family spaces with roles and backup-person escalation, home screen widgets, custom templates, warranties, kids and school, vehicle service by km |
+| v1.2    | Family health, bank SMS import (only if Play grants the SMS exception), regional-language quick add (Tamil, Telugu, Marathi, Bengali)                            |
+| v2      | Tithi-based dates, web view for bulk entry, iOS                                                                                                                  |
 
 ## Not building
 
-| Idea | Why not |
-|---|---|
-| Notes and general to-dos | Keep and Todoist own it. Dated to-dos fit as Nag items |
-| Password manager, ID scans | Breach risk; DigiLocker holds official documents. Store numbers and expiry dates, not images of IDs |
-| Bank account aggregation | Needs a licensed FIU |
-| Investments, net worth | Different upkeep; INDmoney and spreadsheets cover it |
-| Full expense tracker as headline | Crowded, high churn, distrusted |
-| Splitting with friends | Splitwise owns it; IOUs cover the simple case |
-| Weather, calculator, converters | The phone has them |
-| AI chat assistant | Sends private data out for little gain; offline quick add gets most of the value |
-| Ads, ever | Breaks the trust pitch |
+| Idea                             | Why not                                                                                             |
+| -------------------------------- | --------------------------------------------------------------------------------------------------- |
+| Notes and general to-dos         | Keep and Todoist own it. Dated to-dos fit as Nag items                                              |
+| Password manager, ID scans       | Breach risk; DigiLocker holds official documents. Store numbers and expiry dates, not images of IDs |
+| Bank account aggregation         | Needs a licensed FIU                                                                                |
+| Investments, net worth           | Different upkeep; INDmoney and spreadsheets cover it                                                |
+| Full expense tracker as headline | Crowded, high churn, distrusted                                                                     |
+| Splitting with friends           | Splitwise owns it; IOUs cover the simple case                                                       |
+| Weather, calculator, converters  | The phone has them                                                                                  |
+| AI chat assistant                | Sends private data out for little gain; offline quick add gets most of the value                    |
+| Ads, ever                        | Breaks the trust pitch                                                                              |
 
 ## Navigation
 
@@ -142,19 +142,19 @@ Not a dashboard, a short list to check during the closed beta:
 
 ## Glossary
 
-| Term | Meaning |
-|---|---|
-| Item | One tracked thing, created from a template |
-| Template | Versioned JSON definition of a kind of item |
-| Pack | A group of templates shown together in search and onboarding |
-| Occurrence | One dated instance of an item's schedule |
-| Alert | One planned reminder for an occurrence, at a level |
-| Booking | An alert registered with the Android OS |
-| Log entry | A dated record against an item (paid, came, taken) |
-| Space | A shared list of items. "Only me" is the default space |
-| Paise | 1/100 of a rupee. All money is stored as integer paise |
-| Bahi-khata | Traditional red cloth-bound ledger; the app icon |
-| Udhaar | Money lent or borrowed informally |
-| PUC | Pollution Under Control certificate for vehicles, expires every 6 to 12 months |
-| Tithi | Lunar day in the Hindu calendar |
-| OEM | Phone maker (Xiaomi, Vivo, Oppo, Samsung), whose battery managers kill background apps |
+| Term       | Meaning                                                                                |
+| ---------- | -------------------------------------------------------------------------------------- |
+| Item       | One tracked thing, created from a template                                             |
+| Template   | Versioned JSON definition of a kind of item                                            |
+| Pack       | A group of templates shown together in search and onboarding                           |
+| Occurrence | One dated instance of an item's schedule                                               |
+| Alert      | One planned reminder for an occurrence, at a level                                     |
+| Booking    | An alert registered with the Android OS                                                |
+| Log entry  | A dated record against an item (paid, came, taken)                                     |
+| Space      | A shared list of items. "Only me" is the default space                                 |
+| Paise      | 1/100 of a rupee. All money is stored as integer paise                                 |
+| Bahi-khata | Traditional red cloth-bound ledger; the app icon                                       |
+| Udhaar     | Money lent or borrowed informally                                                      |
+| PUC        | Pollution Under Control certificate for vehicles, expires every 6 to 12 months         |
+| Tithi      | Lunar day in the Hindu calendar                                                        |
+| OEM        | Phone maker (Xiaomi, Vivo, Oppo, Samsung), whose battery managers kill background apps |

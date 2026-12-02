@@ -4,34 +4,34 @@ Munshi uses [Monoline](https://github.com/dasariprashant0/monoline), the maintai
 
 ## Tokens
 
-`vendor/monoline/native.json` (vendored, see its README for the pinned commit) resolves every colour for 3 themes × 8 accents plus spacing, type sizes, weights, control heights and motion as React Native numbers.
+`packages/ui/vendor/monoline/native.json` (vendored, see its README for the pinned commit) resolves every colour for 3 themes × 8 accents plus spacing, type sizes, weights, control heights and motion as React Native numbers.
 
-| Use | Theme | Accent |
-|---|---|---|
-| App, light | `warm` | `orange` |
-| App, dark | `dark` | `orange` |
+| Use                    | Theme      | Accent                                        |
+| ---------------------- | ---------- | --------------------------------------------- |
+| App, light             | `warm`     | `orange`                                      |
+| App, dark              | `dark`     | `orange`                                      |
 | Ringing screen, always | `midnight` | `orange` set (its `accent` is lime `#AAFF00`) |
 
 Theme follows the phone (`useColorScheme`), with an override in You. Accent is fixed to orange for v1.
 
 Key values used everywhere:
 
-| Token | Value | Use |
-|---|---|---|
-| `background` (warm) | `#FAFAF5` | Screen |
-| `foreground` / `ink-1` | `#16120E` | Text, solid rules |
-| `muted` | `#706B65` | Secondary text, labels |
-| `rule` | 20% ink | Row dividers |
-| `accent` | `#FF4500` | The one solid button per screen, Ring marks |
-| `on-accent` | `#16120E` | Text on accent (dark on orange, checked for contrast) |
-| `accent-text` | `#D13900` | Links |
-| `danger` / `warning` / `ok` | `#B3261E` / `#8A5300` / `#1F6B3A` | Overdue, warnings, healthy |
-| `s4` / `s5` | 16 / 24 | Gaps / page padding |
-| `control-md` / `control-lg` | 48 / 56 | Touch targets: inputs and secondary buttons / primary buttons |
-| `text-xs` … `text-lg` | 11, 13, 15, 18 | Label, small, body, emphasis |
-| `radius` | 0 | Square corners everywhere |
+| Token                       | Value                             | Use                                                           |
+| --------------------------- | --------------------------------- | ------------------------------------------------------------- |
+| `background` (warm)         | `#FAFAF5`                         | Screen                                                        |
+| `foreground` / `ink-1`      | `#16120E`                         | Text, solid rules                                             |
+| `muted`                     | `#706B65`                         | Secondary text, labels                                        |
+| `rule`                      | 20% ink                           | Row dividers                                                  |
+| `accent`                    | `#FF4500`                         | The one solid button per screen, Ring marks                   |
+| `on-accent`                 | `#16120E`                         | Text on accent (dark on orange, checked for contrast)         |
+| `accent-text`               | `#D13900`                         | Links                                                         |
+| `danger` / `warning` / `ok` | `#B3261E` / `#8A5300` / `#1F6B3A` | Overdue, warnings, healthy                                    |
+| `s4` / `s5`                 | 16 / 24                           | Gaps / page padding                                           |
+| `control-md` / `control-lg` | 48 / 56                           | Touch targets: inputs and secondary buttons / primary buttons |
+| `text-xs` … `text-lg`       | 11, 13, 15, 18                    | Label, small, body, emphasis                                  |
+| `radius`                    | 0                                 | Square corners everywhere                                     |
 
-Access tokens through `packages/ui/theme.ts` (`useTheme().color('muted')`, `space('s5')`), never by hex in a screen. A lint rule against hex literals in `app/` comes with M1.
+Access tokens through `useTheme()` from `@munshi/ui` (`theme.colors.muted`, `theme.values`), never by hex in a screen. A lint rule against hex literals in `app/` comes with M1.
 
 ## Type
 
@@ -52,22 +52,22 @@ Monoline's mono type and stark look suit technical users. The plan is to test th
 
 About 14, built from tokens. Following Monoline's "second use" rule, move them into a `packages/react-native` in the monoline repo once they settle.
 
-| Primitive | Variants / notes |
-|---|---|
-| `Text` | Roles: `body`, `small`, `label` (11, uppercase, 0.1em tracking, muted), `display`, `amount` |
-| `Button` | `solid` (accent), `line`, `ghost`, `danger`. One `solid` per screen |
-| `Row` | Divider-separated list row: title, meta, trailing value, chevron-free |
-| `Field` + `Input` | Label above, 1px border, 48 high; money input with ₹ prefix |
-| `Segmented` | Alert level picker, Paid with |
-| `Chip` | Multi-select (onboarding, categories); pressed = ink fill |
-| `Switch` | |
-| `Badge` | Pack, status |
-| `Banner` | Health warning with Fix action; left 3px rule in status colour |
-| `Toast` | With Undo, 5 s |
-| `Facts` | Key/value list (`dl`) |
-| `Empty` | Empty state with one action |
-| `CheckInRow` | Name, question, Yes / No (or options sheet) |
-| `TabBar` | Four word tabs, active underline in accent |
+| Primitive         | Variants / notes                                                                            |
+| ----------------- | ------------------------------------------------------------------------------------------- |
+| `Text`            | Roles: `body`, `small`, `label` (11, uppercase, 0.1em tracking, muted), `display`, `amount` |
+| `Button`          | `solid` (accent), `line`, `ghost`, `danger`. One `solid` per screen                         |
+| `Row`             | Divider-separated list row: title, meta, trailing value, chevron-free                       |
+| `Field` + `Input` | Label above, 1px border, 48 high; money input with ₹ prefix                                 |
+| `Segmented`       | Alert level picker, Paid with                                                               |
+| `Chip`            | Multi-select (onboarding, categories); pressed = ink fill                                   |
+| `Switch`          |                                                                                             |
+| `Badge`           | Pack, status                                                                                |
+| `Banner`          | Health warning with Fix action; left 3px rule in status colour                              |
+| `Toast`           | With Undo, 5 s                                                                              |
+| `Facts`           | Key/value list (`dl`)                                                                       |
+| `Empty`           | Empty state with one action                                                                 |
+| `CheckInRow`      | Name, question, Yes / No (or options sheet)                                                 |
+| `TabBar`          | Four word tabs, active underline in accent                                                  |
 
 Rules from the designs: rules not boxes, ink density instead of new colours, plain-words copy, no icons in tabs, no emoji.
 
