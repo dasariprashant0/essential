@@ -19,7 +19,7 @@ Route column is the proposed Expo Router path. Version is when it ships.
 |---|---|---|---|---|
 | Main: Today | `/(tabs)/index` | Date, Add, quick-add field, Needs you (nagging, overdue), Check in rows (maid, milk: Yes/No), Next 7 days | occurrences today and next 7 days, check-in items, unacked alerts | v1 |
 | AddPicker: template search | `/add` (modal) | Search or plain words, template results with pack and default reminders, browse packs | template index | v1 |
-| QuickAdd: plain words | `/add/quick` | Text in, parsed fields shown as "We understood", tap a line to change, Save or pick a template | quick-add parser | v1 (English only; see conflicts) |
+| QuickAdd: plain words | `/add/quick` | Text or voice in (English, Hindi, Hinglish), parsed fields shown as "We understood", tap a line to change, Save or pick a template | quick-add parsers, speech recognition | v1 (ADR 0015) |
 | ItemForm: template form | `/add/[templateId]` and `/item/[id]/edit` | Template fields, optional photo, "We'll remind you" with planned alerts, change when and how | template, planned alerts | v1 |
 | NewAlarm: alarm form | same form, alarm template | What, date, time, alert level segmented (Quiet/Notify/Nag/Ring), heads-up, repeat, plain-words summary "Rings Sun 14 Mar 2027 at 07:30. That is 102 days from now" | alarm template | v1 |
 | ItemDetail | `/item/[id]` | Pack and key field, title, countdown, next alert, fields, history, main action (Renewed, set next date), share, contextual link | item, log, next alert | v1 |
@@ -68,10 +68,10 @@ Route column is the proposed Expo Router path. Version is when it ships.
 
 Resolve these before building the affected screen. Each is also in [open-questions.md](../open-questions.md).
 
-1. **Quick add language.** QuickAdd says "Hindi, English or both. Works offline" and shows a mic button. The plan says English only in v1, Hinglish in v1.2, and doesn't mention voice. Recommendation: v1 ships English text only; hide the mic; change the helper copy.
+1. **Quick add language.** Resolved 2 Dec: ship the design (English, Hindi, Hinglish, voice) in v1, ADR 0015. Keep the "Works offline" copy only when the phone has the offline Hindi speech pack; otherwise say so.
 2. **Booked ahead.** Health shows "212 alarms to Nov 2027". The alarm design books a rolling window (next occurrence per item within a few weeks) because Android caps pending alarms per app. Recommendation: show "Next 30 days: 23 booked. Everything after is planned and books itself."
-3. **Backup encryption.** Backup says "Encrypted with a key only you hold. We can't read it" and "Recovery key saved to password manager". The plan allows either a passphrase key or the Drive app folder alone. A user-held key means a lost key is lost data. Needs a decision.
-4. **Invite link domain.** Invite uses `munshi.app/j/...`. That needs a domain and Android App Links verification. Not v1, but the domain choice affects the name check.
+3. **Backup encryption.** Resolved 2 Dec: the user chooses Standard (key in the Drive app folder, default) or Private (passphrase + recovery code), ADR 0014. The Backup screen needs a mode row, and "a key only you hold" copy only in Private mode.
+4. **Invite link domain.** Invite uses `munshi.app/j/...`. Use `munshi.prashantdasari.com/j/...` (decided 2 Dec for the web pages) unless a dedicated domain is bought; App Links verification works on a subdomain. v1.1.
 5. **Health device copy.** Health and OnbPerm hard-code "Vivo V29 · OriginOS 4"; the real screen reads `Device.manufacturer`, model and OS from `expo-device` and maps to an OEM profile. Fine, just note it.
 6. **Expense categories.** AddExpense uses Food, Transport, Rent, Shopping, Bills, Health, Other. The v0 scaffold uses a different list. Use the design's list.
 7. **Ringing theme.** The design uses Monoline's midnight theme with the lime `accent-2` for Stop. Keep it; it's intentional so the screen is unmistakable half-awake.

@@ -9,7 +9,7 @@ The audience is Indian households, including parents who prefer Hindi. Retrofitt
 
 ## Decision
 
-Use `i18next` + `react-i18next` + `expo-localization`. No user-facing literals in components. Every key exists in `en` and `hi`; CI checks parity. Templates carry their own localised strings. Quick add is English-only in v1.
+Use `i18next` + `react-i18next` + `expo-localization`. No user-facing literals in components. Every key exists in `en` and `hi`; CI checks parity. Templates carry their own localised strings. Quick add language support is in ADR 0015.
 
 ## Consequences
 

@@ -61,12 +61,12 @@ v1 must be useful to one person on day one and bring them back daily. Date remin
 
 1. **Engine and the four alert levels.**
 2. **Template library with search.** About 40 templates across the v1 packs below.
-3. **Quick add in plain words.** "Car insurance renews 14 Mar 2027" fills the right template. Offline, rule-based, English only in v1.
+3. **Quick add in plain words or by voice.** "Car insurance renews 14 Mar 2027" or "kal subah 7 baje passport" fills the right template. English, Hindi and Hinglish, typed or spoken, rule-based and on-device (ADR 0015).
 4. **Reliability layer and health screen.** Every safeguard in the alarms doc, a count of booked reminders, OEM battery guidance, a one-minute test alarm.
 5. **Money tied to obligations.** Bills and EMIs with Mark paid, IOUs, home help salaries, delivery bills. The Money tab answers what's due, what's paid and who owes whom this month. An optional quick-expense entry exists, but general expense tracking is not the pitch.
 6. **Home help and daily services.** One-tap check-in from Today, leave and advances, month-end salary worked out. Same for milk and newspaper.
 7. **Share out through WhatsApp and UPI.** IOU nudge with a `upi://pay` link, salary slip, renewal reminder to a parent.
-8. **Backup, restore and app lock.** Automatic encrypted backup to Google Drive, restore on a new phone with every alarm re-booked, biometric lock.
+8. **Backup, restore and app lock.** Automatic encrypted backup to Google Drive (Standard, or Private with a passphrase the user holds; ADR 0014), restore on a new phone with every alarm re-booked, biometric lock.
 9. **English and Hindi** from the first screen.
 
 ### Template packs
@@ -92,7 +92,7 @@ v1 must be useful to one person on day one and bring them back daily. Date remin
 | Version | What |
 |---|---|
 | v1.1 | Accounts, sync, family spaces with roles and backup-person escalation, home screen widgets, custom templates, warranties, kids and school, vehicle service by km |
-| v1.2 | Family health, bank SMS import (only if Play grants the SMS exception), Hinglish and regional quick add |
+| v1.2 | Family health, bank SMS import (only if Play grants the SMS exception), regional-language quick add (Tamil, Telugu, Marathi, Bengali) |
 | v2 | Tithi-based dates, web view for bulk entry, iOS |
 
 ## Not building

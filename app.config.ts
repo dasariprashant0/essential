@@ -5,8 +5,8 @@ import type { ConfigContext, ExpoConfig } from 'expo/config';
 type Variant = 'development' | 'preview' | 'production';
 const VARIANT = (process.env.APP_VARIANT ?? 'development') as Variant;
 
-// PERMANENT once uploaded to Google Play. See docs/decisions/0011-name-and-package-id.md.
-const PACKAGE_ID = 'com.dasariprashant.munshi';
+// Decided 2 Dec 2026. PERMANENT once uploaded to Google Play. See docs/decisions/0011-name-and-package-id.md.
+const PACKAGE_ID = 'com.prashantdasari.munshi';
 
 const VARIANTS: Record<Variant, { name: string; packageSuffix: string; scheme: string }> = {
   development: { name: 'Munshi (Dev)', packageSuffix: '.dev', scheme: 'munshi-dev' },

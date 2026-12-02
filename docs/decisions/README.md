@@ -12,8 +12,10 @@
 | [0008](0008-i18n-from-day-one.md) | English and Hindi from the first screen | accepted |
 | [0009](0009-monorepo-packages.md) | Monorepo with npm workspaces | accepted |
 | [0010](0010-zero-cost-infra.md) | ₹0 running cost; Cloudflare for v1.1 sync | accepted |
-| [0011](0011-name-and-package-id.md) | Name and Android package id | proposed |
+| [0011](0011-name-and-package-id.md) | Name and Android package id | accepted (id); name open |
 | [0012](0012-monoline-tokens.md) | Monoline tokens, vendored | accepted |
 | [0013](0013-privacy-and-telemetry.md) | Privacy first, opt-in telemetry | accepted |
+| [0014](0014-backup-encryption.md) | Backup encryption: the user chooses | accepted |
+| [0015](0015-quick-add-voice-hindi.md) | Quick add in English and Hindi, with voice, in v1 | accepted |
 
 New decision: copy [0000-template.md](0000-template.md).

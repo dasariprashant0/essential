@@ -6,11 +6,11 @@
 
 | Variant | Set by | App name | Android package | Scheme | Update channel |
 |---|---|---|---|---|---|
-| `development` | default locally, EAS `development` profile | Munshi (Dev) | `com.dasariprashant.munshi.dev` | `munshi-dev` | `development` |
-| `preview` | EAS `preview` profile | Munshi (Preview) | `com.dasariprashant.munshi.preview` | `munshi-preview` | `preview` |
-| `production` | EAS `production` profile | Munshi | `com.dasariprashant.munshi` | `munshi` | `production` |
+| `development` | default locally, EAS `development` profile | Munshi (Dev) | `com.prashantdasari.munshi.dev` | `munshi-dev` | `development` |
+| `preview` | EAS `preview` profile | Munshi (Preview) | `com.prashantdasari.munshi.preview` | `munshi-preview` | `preview` |
+| `production` | EAS `production` profile | Munshi | `com.prashantdasari.munshi` | `munshi` | `production` |
 
-The production package id is permanent once uploaded to Google Play. It is proposed, not locked: see [ADR 0011](../decisions/0011-name-and-package-id.md) and [open questions](../open-questions.md).
+The production package id `com.prashantdasari.munshi` is decided ([ADR 0011](../decisions/0011-name-and-package-id.md)) and becomes permanent at the first Play upload.
 
 Read the variant at runtime with `Constants.expoConfig?.extra?.variant`. Use it to switch off Sentry and analytics in development and to show a "Preview" badge in You.
 

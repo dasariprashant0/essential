@@ -1,6 +1,6 @@
 # 0009. Monorepo with npm workspaces
 
-- Status: accepted
+- Status: accepted (layout confirmed by the maintainer 2 Dec 2026)
 - Date: 2026-12-02
 
 ## Context

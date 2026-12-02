@@ -40,17 +40,27 @@ Exit: zero failures on the matrix on both phones, including 3 idle days. If this
 
 - [ ] Onboarding (welcome, pick, setup, reliability).
 - [ ] Today, Things (list and month), Add (template search), item form, item detail, ringing screen.
-- [ ] Quick add parser (English).
 - [ ] All ~40 v1 templates.
 - [ ] App lock.
 - [ ] Maestro E2E for onboarding and add.
 
 Exit: maintainer uses it as their only reminder app for 2 weeks with no missed alert.
 
+## M3b: Quick add (ADR 0015)
+
+Runs alongside M3 or after it; must not hold up M2 or M3.
+
+- [ ] Phrase corpora: 200+ real phrasings each for English, Hindi and Hinglish, with expected parses, as test fixtures.
+- [ ] Rule-based parsers in `packages/core/quick-add/`, shared output shape with per-field confidence.
+- [ ] Voice input via on-device `SpeechRecognizer` (`hi-IN`, `en-IN`), offline-first, with a check for the offline Hindi pack.
+- [ ] QuickAdd screen with editable "We understood" lines.
+
+Exit: ≥ 85% of corpus phrases parse to the right template and date with no edits; voice works offline on both test phones with language packs installed.
+
 ## M4: Money, home help, sharing out, backup, observability
 
 - [ ] Money tab, bill detail with Mark paid and Undo, IOU with WhatsApp nudge and UPI link, home help attendance and month-end salary, slip sharing, quick expense.
-- [ ] Google Drive encrypted backup, restore, export, delete all data.
+- [ ] Google Drive encrypted backup in both modes (ADR 0014), restore, export, delete all data.
 - [ ] Consent screen; Sentry, reminder telemetry, PostHog, all opt-in. `expo-updates` with fingerprint runtime.
 - [ ] Remote config with minimum version.
 - [ ] Hindi copy written and reviewed by a native speaker.
@@ -59,7 +69,7 @@ Exit: everything in [spec v1 scope](product/spec.md#v1-scope-public-android-laun
 
 ## M5: Closed beta
 
-- [ ] Name and package id final (ADR 0011), Play developer account, privacy policy and landing page live.
+- [ ] Display name final (package id decided, ADR 0011), Play developer account, privacy policy and landing page live at `munshi.prashantdasari.com`.
 - [ ] Play closed testing with 20 to 50 people; at least 12 opted in for 14 consecutive days (Play's gate for new personal accounts).
 - [ ] Usability test of mono vs sans fonts with 5 to 10 non-technical users.
 - [ ] Weekly: reminder telemetry by OEM, crash-free rate, which templates get added.

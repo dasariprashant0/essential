@@ -33,7 +33,7 @@ Target layout, created in milestone M0 (see [roadmap](../roadmap.md)). Today the
 | Path | Holds | Depends on | Rules |
 |---|---|---|---|
 | `apps/mobile` | Expo app: routes in `app/`, screens, hooks, db wiring, i18n resources | everything below | Thin. No business rules in components |
-| `packages/core` | Types for items, templates, schedules; recurrence (rrule); time zones; occurrence expansion; alert planning; money maths in paise; quick-add parser; HLC; UUIDv7 | nothing React Native | Pure TypeScript, deterministic (inject `now` and zone), unit-tested hard. Reused by the server and a future web client |
+| `packages/core` | Types for items, templates, schedules; recurrence (rrule); time zones; occurrence expansion; alert planning; money maths in paise; quick-add parsers (English, Hindi, Hinglish); HLC; UUIDv7 | nothing React Native | Pure TypeScript, deterministic (inject `now` and zone), unit-tested hard. Reused by the server and a future web client |
 | `packages/templates` | Template JSON files, zod schema, pack definitions, search keywords in en and hi | `core` types | New use cases ship here as data |
 | `packages/db` | Drizzle schema, migrations, query helpers | `core` | The only place SQL lives. Schema per [data-model.md](data-model.md) |
 | `packages/alarms` | Local Expo module: `book`, `cancel`, `list`, `permissions`, `oemProfile`, boot/update/time-change receivers, full-screen ring activity | Expo Modules API | The riskiest code, behind a small API. See [alarms.md](alarms.md) |
@@ -81,6 +81,7 @@ Nag repeats are not pre-booked as a series. Each nag fire books the next one unt
 ## Backup (v1)
 
 - Daily on Wi-Fi and on demand: a consistent SQLite snapshot (`VACUUM INTO`) plus photos, zipped, encrypted, uploaded to the Google Drive app data folder.
+- Encryption mode is the user's choice (ADR 0014): Standard, with a random key stored in the Drive app folder, or Private, with a key derived from a passphrase plus a one-time recovery code.
 - Restore replaces the local database, then runs the planner, then rings a test alarm.
 - Export: the same file saved locally, and a CSV of items and money for people who want their data out (DPDP Act readiness).
 
