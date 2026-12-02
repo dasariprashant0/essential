@@ -20,14 +20,6 @@
     "count_other": "{{count}} चीज़ें",
     "noneDue": "कुछ बाकी नहीं"
   },
-  "money": {
-    "empty": "इस महीने कोई बिल या बकाया नहीं।"
-  },
-  "you": {
-    "language": "भाषा",
-    "english": "English",
-    "hindi": "हिन्दी"
-  },
   "notFound": {
     "title": "यह स्क्रीन मौजूद नहीं है।",
     "home": "आज पर जाएँ"

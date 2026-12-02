@@ -1,1 +1,26 @@
-{}
+{
+  "language": "Language",
+  "english": "English",
+  "hindi": "हिन्दी",
+  "payments": {
+    "title": "For payments",
+    "name": "Your name",
+    "namePlaceholder": "As people know you",
+    "upiId": "Your UPI id",
+    "upiHelp": "Added to reminders for money you lent, so people can pay back in one tap.",
+    "upiInvalid": "That doesn't look like a UPI id, e.g. name@okaxis.",
+    "saved": "Saved"
+  },
+  "homeHelp": {
+    "title": "Home help",
+    "paidLeaves": "Paid leaves a month",
+    "paidLeavesHelp": "Leaves beyond this are cut from salary.",
+    "less": "One less",
+    "more": "One more"
+  },
+  "about": {
+    "title": "About",
+    "version": "Version {{version}}",
+    "local": "Everything stays on this phone. No account, no ads."
+  }
+}

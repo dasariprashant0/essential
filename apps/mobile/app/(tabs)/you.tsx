@@ -1,42 +1,130 @@
-import { Pressable, StyleSheet, View } from 'react-native';
+import { upi } from '@munshi/core';
+import { setSetting } from '@munshi/db';
+import Constants from 'expo-constants';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { StyleSheet, View } from 'react-native';
 
 import { Screen } from '@/components/Screen';
+import { useSettings } from '@/hooks/useMoneyMonth';
 import { LANGUAGES, type Language } from '@/i18n';
-import { Text, useTheme } from '@munshi/ui';
+import { Button, Field, Segmented, Text, useTheme } from '@munshi/ui';
 
 export default function YouScreen() {
-  const { t, i18n } = useTranslation();
+  const { t, i18n } = useTranslation('you');
+  const { t: tc } = useTranslation();
   const theme = useTheme();
-  const names: Record<Language, string> = { en: t('you.english'), hi: t('you.hindi') };
+  const { db, settings, refresh } = useSettings();
+  const [name, setName] = useState(settings.myName ?? '');
+  const [upiId, setUpiId] = useState(settings.myUpiId ?? '');
+  const names: Record<Language, string> = { en: t('english'), hi: t('hindi') };
+
+  useEffect(() => {
+    setName(settings.myName ?? '');
+    setUpiId(settings.myUpiId ?? '');
+  }, [settings.myName, settings.myUpiId]);
+
+  const upiTrimmed = upiId.trim();
+  const upiError = upiTrimmed !== '' && !upi.isUpiId(upiTrimmed) ? t('payments.upiInvalid') : undefined;
+
+  const saveName = () => {
+    setSetting(db, 'myName', name.trim() || null);
+    refresh();
+  };
+  const saveUpi = () => {
+    if (upiError) return;
+    setSetting(db, 'myUpiId', upiTrimmed || null);
+    refresh();
+  };
+  const changeLeaves = (by: number) => {
+    setSetting(db, 'paidLeaves', Math.max(0, Math.min(10, settings.paidLeaves + by)));
+    refresh();
+  };
 
   return (
-    <Screen title={t('tabs.you')}>
-      <Text variant="label">{t('you.language')}</Text>
-      <View accessibilityRole="radiogroup" style={[styles.segmented, { borderColor: theme.colors.rule }]}>
-        {LANGUAGES.map((lng) => {
-          const selected = i18n.language === lng;
-          return (
-            <Pressable
-              key={lng}
-              accessibilityRole="radio"
-              accessibilityState={{ selected }}
-              onPress={() => i18n.changeLanguage(lng)}
-              style={[
-                styles.option,
-                { minHeight: theme.values['control-md'] },
-                selected && { backgroundColor: theme.colors.foreground },
-              ]}>
-              <Text color={selected ? 'background' : 'foreground'}>{names[lng]}</Text>
-            </Pressable>
-          );
-        })}
+    <Screen title={tc('tabs.you')}>
+      <Segmented
+        label={t('language')}
+        options={LANGUAGES.map((lng) => ({ value: lng, label: names[lng] }))}
+        value={(LANGUAGES as readonly string[]).includes(i18n.language) ? (i18n.language as Language) : 'en'}
+        onChange={(lng) => void i18n.changeLanguage(lng)}
+      />
+
+      <View style={{ gap: theme.values.s3 }}>
+        <Text variant="label" accessibilityRole="header">
+          {t('payments.title')}
+        </Text>
+        <Field
+          label={t('payments.name')}
+          placeholder={t('payments.namePlaceholder')}
+          value={name}
+          onChangeText={setName}
+          onBlur={saveName}
+          onSubmitEditing={saveName}
+          autoCapitalize="words"
+          returnKeyType="done"
+        />
+        <Field
+          label={t('payments.upiId')}
+          placeholder="name@okaxis"
+          value={upiId}
+          onChangeText={setUpiId}
+          onBlur={saveUpi}
+          onSubmitEditing={saveUpi}
+          autoCapitalize="none"
+          autoCorrect={false}
+          keyboardType="email-address"
+          returnKeyType="done"
+          hint={t('payments.upiHelp')}
+          error={upiError}
+        />
+      </View>
+
+      <View style={{ gap: theme.values.s3 }}>
+        <Text variant="label" accessibilityRole="header">
+          {t('homeHelp.title')}
+        </Text>
+        <Text>{t('homeHelp.paidLeaves')}</Text>
+        <View style={[styles.stepper, { gap: theme.values.s3 }]}>
+          <Button
+            variant="line"
+            label="−"
+            accessibilityLabel={t('homeHelp.less')}
+            disabled={settings.paidLeaves <= 0}
+            onPress={() => changeLeaves(-1)}
+          />
+          <Text variant="body" style={styles.count} accessibilityLiveRegion="polite">
+            {settings.paidLeaves}
+          </Text>
+          <Button
+            variant="line"
+            label="+"
+            accessibilityLabel={t('homeHelp.more')}
+            disabled={settings.paidLeaves >= 10}
+            onPress={() => changeLeaves(1)}
+          />
+        </View>
+        <Text variant="small" color="muted">
+          {t('homeHelp.paidLeavesHelp')}
+        </Text>
+      </View>
+
+      <View style={{ gap: theme.values.s2 }}>
+        <Text variant="label" accessibilityRole="header">
+          {t('about.title')}
+        </Text>
+        <Text variant="small" color="muted">
+          {t('about.local')}
+        </Text>
+        <Text variant="small" color="muted">
+          {t('about.version', { version: Constants.expoConfig?.version ?? '0.0.0' })}
+        </Text>
       </View>
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  segmented: { flexDirection: 'row', borderWidth: 1 },
-  option: { flex: 1, alignItems: 'center', justifyContent: 'center' },
+  stepper: { flexDirection: 'row', alignItems: 'center' },
+  count: { minWidth: 32, textAlign: 'center', fontVariant: ['tabular-nums'] },
 });
