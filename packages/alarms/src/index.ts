@@ -8,6 +8,7 @@ import type { Alarms, NativeAlarmsModule } from './types';
 export * from './types';
 export { createAlarmsPort, TEST_KEY_PREFIX } from './port';
 export { OEM_GUIDES, oemGuide, type OemGuide, type OemStep } from './oem';
+export { createInterimAlarms, requestInterimPermission } from './interim';
 
 const native = requireOptionalNativeModule<NativeAlarmsModule>('MunshiAlarms');
 

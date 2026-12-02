@@ -1,9 +1,24 @@
-// Picks the alarms implementation. Until the native module (M2) is in the build, reminders go through
-// best-effort notifications so the app works in Expo Go.
+// Picks the alarms implementation: the native module in a development or preview build, best-effort
+// notifications in Expo Go (docs/architecture/alarms.md).
 
+import {
+  createInterimAlarms,
+  createNativeAlarms,
+  isNativeAlarmsAvailable,
+  requestInterimPermission,
+  type Alarms,
+} from '@munshi/alarms';
 import type { AlarmsPort } from '@munshi/core';
-import { createInterimAlarms, requestInterimPermission } from '@munshi/alarms/src/interim';
+import * as Notifications from 'expo-notifications';
 
-export const alarms: AlarmsPort = createInterimAlarms();
+/** The native module with its extras (permissions, test ring, events), or null in Expo Go. */
+export const nativeAlarms: Alarms | null = isNativeAlarmsAvailable() ? createNativeAlarms() : null;
 
-export const requestAlarmPermission = requestInterimPermission;
+export const alarms: AlarmsPort = nativeAlarms ?? createInterimAlarms();
+
+/** POST_NOTIFICATIONS. The native build creates its own channels, so only the prompt is needed there. */
+export async function requestAlarmPermission(): Promise<boolean> {
+  if (!nativeAlarms) return requestInterimPermission();
+  if ((await Notifications.getPermissionsAsync()).granted) return true;
+  return (await Notifications.requestPermissionsAsync()).granted;
+}
