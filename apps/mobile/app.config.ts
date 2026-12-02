@@ -64,6 +64,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
       },
     ],
     'expo-localization',
+    'expo-sqlite',
     ['expo-font', { fonts: FONT_FILES }],
   ],
   experiments: {

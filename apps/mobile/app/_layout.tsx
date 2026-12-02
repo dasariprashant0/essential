@@ -3,34 +3,73 @@ import '@/i18n';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useColorScheme } from 'react-native';
+import { AppState, useColorScheme } from 'react-native';
 
-import { ThemeProvider, themeForScheme } from '@munshi/ui';
+import { DbContext, openAppDb, type AppDb } from '@/db';
+import { replan } from '@/services/planner';
+import { Text, ThemeProvider, themeForScheme } from '@munshi/ui';
 
 export { ErrorBoundary } from 'expo-router';
 
 SplashScreen.preventAutoHideAsync();
 
+function open(): AppDb | Error {
+  try {
+    return openAppDb();
+  } catch (e) {
+    return e instanceof Error ? e : new Error(String(e));
+  }
+}
+
 export default function RootLayout() {
   const scheme = useColorScheme();
   const { i18n } = useTranslation();
   const theme = themeForScheme(scheme);
+  // Opening and migrating is synchronous, so the splash only stays up for this first render.
+  const [appDb] = useState(open);
 
-  // Fonts are embedded at build time by the expo-font plugin, so there is nothing to load yet.
-  // From M1 the splash stays up until the database is open and migrated.
   useEffect(() => {
     SplashScreen.hideAsync();
-  }, []);
+    if (appDb instanceof Error) return;
+    void replan(appDb.db);
+    const sub = AppState.addEventListener('change', (s) => {
+      if (s === 'active') void replan(appDb.db);
+    });
+    return () => sub.remove();
+  }, [appDb]);
+
+  // Replan on language change so notification text follows the app language.
+  useEffect(() => {
+    if (appDb instanceof Error) return;
+    const onChange = () => void replan(appDb.db);
+    i18n.on('languageChanged', onChange);
+    return () => i18n.off('languageChanged', onChange);
+  }, [appDb, i18n]);
 
   return (
     <ThemeProvider theme={theme.name} script={i18n.language === 'hi' ? 'devanagari' : 'latin'}>
       <StatusBar style={theme.name === 'dark' ? 'light' : 'dark'} />
-      <Stack
-        screenOptions={{ headerShown: false, contentStyle: { backgroundColor: theme.colors.background } }}>
-        <Stack.Screen name="(tabs)" />
-      </Stack>
+      {appDb instanceof Error ? (
+        <Text style={{ padding: theme.values.s5, marginTop: theme.values.s9 }} color="danger">
+          {appDb.message}
+        </Text>
+      ) : (
+        <DbContext.Provider value={appDb}>
+          <Stack
+            screenOptions={{
+              headerShown: false,
+              contentStyle: { backgroundColor: theme.colors.background },
+            }}>
+            <Stack.Screen name="(tabs)" />
+            <Stack.Screen name="onboarding" />
+            <Stack.Screen name="add/index" options={{ presentation: 'modal' }} />
+            <Stack.Screen name="add/[templateId]" />
+            <Stack.Screen name="item/[id]" />
+          </Stack>
+        </DbContext.Provider>
+      )}
     </ThemeProvider>
   );
 }

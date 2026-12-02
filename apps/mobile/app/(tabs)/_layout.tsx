@@ -1,12 +1,16 @@
-import { Tabs } from 'expo-router';
+import { Redirect, Tabs } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
+import { getKv, useDb } from '@/db';
 import { fonts, useScript, useTheme } from '@munshi/ui';
 
 export default function TabLayout() {
   const { t } = useTranslation();
   const theme = useTheme();
   const script = useScript();
+  const { db } = useDb();
+
+  if (!getKv<boolean>(db, 'onboarded')) return <Redirect href="/onboarding" />;
 
   return (
     <Tabs
