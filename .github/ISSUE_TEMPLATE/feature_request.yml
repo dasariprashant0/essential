@@ -1,0 +1,19 @@
+name: Feature request
+description: Suggest an idea or a new tool for the app
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+      description: Describe the situation in your daily life where you need this.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like the app to do?
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: What do you use today instead?
