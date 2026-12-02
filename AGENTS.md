@@ -6,7 +6,7 @@ Read this file before writing code. It is the short version; the full context is
 
 ## Status
 
-M0 (foundation) done except the first dev build. M1 (engine) done: `packages/core` (ids, HLC, money, dates, recurrence, occurrences, alert planning), `packages/templates` (zod schema, 10 templates), `packages/db` (Drizzle schema, migrations, change log writes, planner against a fake alarms module). The app is still an empty four-tab shell in English and Hindi and doesn't use the engine yet. Next is M2 in [`docs/roadmap.md`](docs/roadmap.md).
+M0 (foundation) done except the first dev build. M1 (engine) done: `packages/core` (ids, HLC, money, dates, recurrence, occurrences, alert planning), `packages/templates` (zod schema, 10 templates), `packages/db` (Drizzle schema, migrations, change log writes, planner against a fake alarms module). The app is still an empty four-tab shell in English and Hindi and doesn't use the engine yet. M2 in progress: `packages/alarms` is a Kotlin Expo module (exact alarms, full-screen ring on the alarm stream, boot re-booking); needs a development or preview build, not Expo Go. Next steps in [`docs/roadmap.md`](docs/roadmap.md).
 
 ## Where the truth lives
 

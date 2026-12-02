@@ -1,0 +1,11 @@
+{
+  "id": "oppo",
+  "label": "Oppo, Realme, OnePlus (ColorOS)",
+  "manufacturers": ["oppo", "realme", "oneplus"],
+  "source": "https://dontkillmyapp.com/oppo",
+  "steps": [
+    { "id": "autostart", "settings": "autostart" },
+    { "id": "battery_no_restrictions", "settings": "app" },
+    { "id": "lock_in_recents" }
+  ]
+}
