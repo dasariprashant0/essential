@@ -57,6 +57,7 @@ Expo's official agent skills are vendored in `.claude/skills/` (see its README f
 npm ci                       # install (Node 22, see .nvmrc)
 npx expo install <package>   # ALWAYS for app deps; run inside apps/mobile
 npm start                    # dev server (apps/mobile)
+npx expo start --go          # in apps/mobile: open in Expo Go instead (works until M2 adds native code)
 npm run check                # format check, typecheck, lint, i18n parity, tests (what CI runs)
 npm run typecheck            # tsc --noEmit in every workspace
 npm run lint                 # eslint, including layering rules
