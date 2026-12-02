@@ -78,9 +78,8 @@ Always the `midnight` theme regardless of phone theme. Big time (Space Mono 96),
 ## App icon and splash
 
 - Chosen 2 Dec: **bahi-khata ledger**, an orange cloth-bound book with a white string, on a dark background.
-- Needed before beta: 1024 px master; Android adaptive icon foreground, background and monochrome layers (108 dp canvas, 66 dp safe zone); a white notification glyph (`expo-notifications` `icon` option) so reminders don't show a grey square; Play icon 512 px; feature graphic 1024 × 500.
+- Made 2 Dec from the design canvas SVG (108-unit grid, book inside the 66 dp safe zone): `apps/mobile/assets/images/` has `icon.png` (1024 master), `android-icon-{foreground,background,monochrome}.png`, `splash-icon.png` and `notification-icon.png` (white glyph, 96 px; wire it into the `expo-notifications` `icon` option in M2 so reminders don't show a grey square). `apps/mobile/assets/store/` has the 512 px Play icon and the 1024 × 500 feature graphic.
 - Splash: the mark centred on the theme background, held only until the database opens and migrations run. No animation.
-- Current `assets/images/*` are Expo template placeholders.
 
 ## Accessibility
 
