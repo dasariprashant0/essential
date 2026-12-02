@@ -1,0 +1,41 @@
+{
+  "id": "lent.money_lent",
+  "version": 1,
+  "pack": "lent",
+  "name": { "en": "Money I lent", "hi": "मैंने उधार दिए पैसे" },
+  "keywords": { "en": ["lent", "owe", "loan", "udhaar"], "hi": ["उधार", "क़र्ज़"] },
+  "fields": [
+    {
+      "key": "person",
+      "type": "person",
+      "label": { "en": "Who has it", "hi": "किसके पास है" },
+      "required": true,
+      "role": "counterparty"
+    },
+    {
+      "key": "amount",
+      "type": "money",
+      "label": { "en": "Amount", "hi": "राशि" },
+      "required": true,
+      "role": "amount"
+    },
+    {
+      "key": "dueOn",
+      "type": "date",
+      "label": { "en": "Promised back by", "hi": "लौटाने की तारीख़" },
+      "required": true,
+      "role": "primaryDate"
+    },
+    { "key": "note", "type": "multiline", "label": { "en": "Note", "hi": "नोट" } }
+  ],
+  "schedule": { "kind": "once", "from": "dueOn" },
+  "alerts": [
+    { "offset": {}, "level": "notify" },
+    { "offset": { "days": 7 }, "level": "notify" }
+  ],
+  "money": { "direction": "receive", "from": "amount" },
+  "action": "remind_person",
+  "title": { "en": "Lent {amount:money}", "hi": "{amount:money} उधार दिए" },
+  "summary": { "en": "Due back {dueOn:date}", "hi": "{dueOn:date} तक वापस" },
+  "onboarding": { "chip": true, "order": 70 }
+}

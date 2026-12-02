@@ -1,0 +1,45 @@
+{
+  "id": "bills.credit_card",
+  "version": 1,
+  "pack": "bills",
+  "name": { "en": "Credit card bill", "hi": "क्रेडिट कार्ड बिल" },
+  "keywords": { "en": ["credit card", "card", "bill", "due"], "hi": ["क्रेडिट कार्ड", "बिल"] },
+  "fields": [
+    {
+      "key": "card",
+      "type": "text",
+      "label": { "en": "Card", "hi": "कार्ड" },
+      "required": true,
+      "placeholder": "HDFC Millennia"
+    },
+    {
+      "key": "firstDue",
+      "type": "date",
+      "label": { "en": "Next due date", "hi": "अगली देय तिथि" },
+      "required": true,
+      "role": "primaryDate"
+    },
+    {
+      "key": "amount",
+      "type": "money",
+      "label": { "en": "Usual amount", "hi": "आम राशि" },
+      "role": "amount"
+    },
+    {
+      "key": "last4",
+      "type": "text",
+      "label": { "en": "Last 4 digits", "hi": "आख़िरी 4 अंक" },
+      "role": "reference"
+    }
+  ],
+  "schedule": { "kind": "repeat", "rrule": "FREQ=MONTHLY", "startFrom": "firstDue" },
+  "alerts": [
+    { "offset": { "days": -5 }, "level": "notify" },
+    { "offset": { "days": -1 }, "level": "nag" }
+  ],
+  "money": { "direction": "pay", "from": "amount" },
+  "action": "paid",
+  "title": { "en": "{card} bill", "hi": "{card} बिल" },
+  "summary": { "en": "Due {firstDue:date}", "hi": "{firstDue:date} तक देय" },
+  "onboarding": { "chip": true, "order": 30 }
+}

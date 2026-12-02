@@ -1,0 +1,39 @@
+{
+  "id": "bills.rent",
+  "version": 1,
+  "pack": "bills",
+  "name": { "en": "Rent", "hi": "किराया" },
+  "keywords": { "en": ["rent", "landlord", "house"], "hi": ["किराया", "मकान"] },
+  "fields": [
+    {
+      "key": "landlord",
+      "type": "person",
+      "label": { "en": "Landlord", "hi": "मकान मालिक" },
+      "role": "counterparty"
+    },
+    {
+      "key": "firstDue",
+      "type": "date",
+      "label": { "en": "Next due date", "hi": "अगली देय तिथि" },
+      "required": true,
+      "role": "primaryDate"
+    },
+    {
+      "key": "amount",
+      "type": "money",
+      "label": { "en": "Rent", "hi": "किराया" },
+      "required": true,
+      "role": "amount"
+    }
+  ],
+  "schedule": { "kind": "repeat", "rrule": "FREQ=MONTHLY", "startFrom": "firstDue" },
+  "alerts": [
+    { "offset": { "days": -2 }, "level": "notify" },
+    { "offset": {}, "level": "nag" }
+  ],
+  "money": { "direction": "pay", "from": "amount" },
+  "action": "paid",
+  "title": { "en": "Rent", "hi": "किराया" },
+  "summary": { "en": "{amount:money} every month", "hi": "हर महीने {amount:money}" },
+  "onboarding": { "chip": true, "order": 35 }
+}

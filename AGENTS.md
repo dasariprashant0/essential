@@ -6,7 +6,7 @@ Read this file before writing code. It is the short version; the full context is
 
 ## Status
 
-M0 (foundation) done: npm workspaces with the Expo app in `apps/mobile` and empty `packages/{core,templates,db,alarms}` plus `packages/ui` (theme, fonts, `Text`). The app is an empty four-tab shell in English and Hindi. No features yet; next is M1 in [`docs/roadmap.md`](docs/roadmap.md).
+M0 (foundation) done except the first dev build. M1 (engine) done: `packages/core` (ids, HLC, money, dates, recurrence, occurrences, alert planning), `packages/templates` (zod schema, 10 templates), `packages/db` (Drizzle schema, migrations, change log writes, planner against a fake alarms module). The app is still an empty four-tab shell in English and Hindi and doesn't use the engine yet. Next is M2 in [`docs/roadmap.md`](docs/roadmap.md).
 
 ## Where the truth lives
 
@@ -78,7 +78,7 @@ A development build is required; Expo Go cannot run alarms. Use EAS (`npx eas-cl
 ## Definition of done
 
 - `npm run check` passes.
-- Logic in `packages/core` (once it exists) has unit tests.
+- Logic in `packages/core`, `templates` and `db` has unit tests.
 - New strings exist in both `en` and `hi`.
 - Anything touching alarms was tested on a real phone: set one 2 minutes out, lock the phone, confirm it fires. Note the phone and OS in the PR.
 - Docs updated if behaviour, schema or a decision changed.

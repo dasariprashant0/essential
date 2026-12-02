@@ -4,7 +4,11 @@ Decisions that aren't made yet. Each has a recommendation; the maintainer decide
 
 ## Needed before M1
 
-1. **Temporal on Hermes.** `core` plans to use the Temporal polyfill. It adds bundle size and may be slow on cheap phones. Alternative: `date-fns-tz` or a small hand-rolled IST-first zone layer. _Recommendation: spike in M1, measure occurrence expansion for 200 items on a Redmi._
+1. **Temporal on Hermes.** Spiked in M1: [ADR 0016](decisions/0016-dates-without-temporal.md) proposes no polyfill (own date maths, `Intl` for zones, an rrule subset). Waiting for the maintainer to confirm; still to measure on a Redmi in M2.
+
+## Found in M1
+
+- **Items added close to their date get no early alerts.** A passport expiring in 20 days with alerts at -270, -180 and -30 days books nothing, because every rule is already in the past. _Recommendation: when every early alert is already past at creation, book one catch-up Notify within the hour and say so on the form._
 
 ## Needed before the screens are built (M3, M4)
 
