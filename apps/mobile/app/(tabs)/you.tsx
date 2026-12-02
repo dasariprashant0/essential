@@ -1,7 +1,7 @@
 import { upi } from '@munshi/core';
 import { setSetting } from '@munshi/db';
 import Constants from 'expo-constants';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
@@ -18,11 +18,6 @@ export default function YouScreen() {
   const [name, setName] = useState(settings.myName ?? '');
   const [upiId, setUpiId] = useState(settings.myUpiId ?? '');
   const names: Record<Language, string> = { en: t('english'), hi: t('hindi') };
-
-  useEffect(() => {
-    setName(settings.myName ?? '');
-    setUpiId(settings.myUpiId ?? '');
-  }, [settings.myName, settings.myUpiId]);
 
   const upiTrimmed = upiId.trim();
   const upiError = upiTrimmed !== '' && !upi.isUpiId(upiTrimmed) ? t('payments.upiInvalid') : undefined;

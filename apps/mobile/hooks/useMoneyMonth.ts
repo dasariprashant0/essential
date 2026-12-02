@@ -24,9 +24,9 @@ export function useMoneyMonth(month: Month): { data: MoneyMonth | null; settings
     setState({ data, settings });
   }, [db, month]);
 
+  // Focus covers the first load and month changes; the listener covers writes made elsewhere.
   useFocusEffect(load);
   useEffect(() => {
-    load();
     const sub = addDatabaseChangeListener(load);
     return () => sub.remove();
   }, [load]);
