@@ -117,6 +117,18 @@ describe('moneyMonth', () => {
   });
 });
 
+describe('deliveries', () => {
+  it('bills milk per packet delivered, less what was paid', () => {
+    const { db, ctx } = setup();
+    const milk = addFromTemplate(db, ctx, 'home_help.milk', { rate: 3200, quantity: 2 }, '2026-11-01');
+    for (const d of ['2026-12-01', '2026-12-02', '2026-12-03']) log(db, ctx, milk.id, 'delivered', d);
+    log(db, ctx, milk.id, 'skipped', '2026-12-04');
+    log(db, ctx, milk.id, 'paid', '2026-12-05', 6400);
+    const row = moneyMonth(db, DEC, { tz: TZ, now: Date.parse('2026-12-06T04:30:00Z') }).homeHelp[0]!;
+    expect(row).toMatchObject({ kind: 'delivery', duePaise: 3 * 2 * 3200 - 6400, paidPaise: 6400 });
+  });
+});
+
 function rentValues() {
   return { landlord: '0193a1b2-0000-7000-8000-000000000002', firstDue: '2026-11-05', amount: 2500000 };
 }

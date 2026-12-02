@@ -177,13 +177,18 @@ export function moneyMonth(db: Db, month: Month, options: MoneyOptions): MoneyMo
       const paid = sumPaise(monthLogs.filter((l) => l.kind === 'paid').map((l) => l.amountPaise));
       const rate = paise(item.amountPaise ?? 0);
       if (DELIVERY_TEMPLATES.has(item.templateId)) {
+        // Each delivery is the usual quantity unless the log says otherwise.
+        const usual = typeof item.fields.quantity === 'number' ? item.fields.quantity : 1;
+        const units = monthLogs
+          .filter((l) => l.kind === 'delivered')
+          .reduce((n, l) => n + (l.quantity ?? usual), 0);
         homeHelp.push({
           item,
           person: personOf(item),
           kind: 'delivery',
           attendance,
           slip: null,
-          duePaise: paise(Math.max(0, deliveryBill(rate, attendance.delivered ?? 0) - paid)),
+          duePaise: paise(Math.max(0, deliveryBill(rate, units) - paid)),
           paidPaise: paid,
         });
       } else {
