@@ -1,0 +1,10 @@
+{
+  "id": "samsung",
+  "label": "Samsung (One UI)",
+  "manufacturers": ["samsung"],
+  "source": "https://dontkillmyapp.com/samsung",
+  "steps": [
+    { "id": "battery_unrestricted", "settings": "app" },
+    { "id": "never_sleeping_apps", "settings": "autostart" }
+  ]
+}

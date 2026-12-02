@@ -1,0 +1,12 @@
+{
+  "id": "vivo",
+  "label": "Vivo, iQOO (Funtouch OS, OriginOS)",
+  "manufacturers": ["vivo", "iqoo"],
+  "source": "https://dontkillmyapp.com/vivo",
+  "steps": [
+    { "id": "background_power", "settings": "autostart" },
+    { "id": "autostart", "settings": "autostart" },
+    { "id": "battery_no_restrictions", "settings": "battery" },
+    { "id": "lock_in_recents" }
+  ]
+}

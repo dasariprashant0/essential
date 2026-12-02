@@ -48,8 +48,8 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
       monochromeImage: './assets/images/android-icon-monochrome.png',
     },
     predictiveBackGestureEnabled: false,
-    // Alarm permissions, channels and receivers are added with packages/alarms in M2
-    // (docs/architecture/alarms.md#permissions).
+    // Alarm permissions, receivers, the ring service and activity come from packages/alarms'
+    // AndroidManifest.xml through manifest merging (docs/architecture/alarms.md#permissions).
     permissions: [],
   },
   plugins: [

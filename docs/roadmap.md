@@ -27,9 +27,9 @@ Exit: a test creates an item from a template, plans 35 days of alerts, edits it,
 
 ## M2: Alarms on real phones (the make-or-break milestone)
 
-- [ ] Spike: `packages/alarms` Kotlin module with `book`, `cancel`, `list`, receivers, ring activity on the alarm stream.
-- [ ] Channels `notify`, `nag`, `ring`, `system`; delete the v0 `alarms` channel.
-- [ ] Permissions flow and OEM profiles for Xiaomi, Vivo/iQOO, Oppo/Realme, Samsung.
+- [x] `packages/alarms` Kotlin module with `book`, `cancel`, `list`, receivers, ring activity on the alarm stream.
+- [x] Channels `notify`, `nag`, `ring`, `system`; delete the v0 `alarms` channel.
+- [ ] Permissions flow and OEM profiles for Xiaomi, Vivo/iQOO, Oppo/Realme, Samsung. (Native checks, settings links and OEM data done; screens pending.)
 - [ ] Watchdog background task, fire log, missed-while-off.
 - [ ] Health screen and test alarm.
 - [ ] Run the full [test matrix](architecture/alarms.md#test-matrix) on Redmi and iQOO/Vivo.

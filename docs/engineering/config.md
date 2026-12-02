@@ -47,6 +47,8 @@ npx eas-cli@latest init            # creates the project, prints the project id
 npx eas-cli@latest build --profile development --platform android
 ```
 
+Done 2 Dec 2026: EAS project `@dasariprashant0/munshi` (id `171414c8-6002-4265-8703-f027f9e4f0b0`). `EAS_PROJECT_ID` and `EXPO_OWNER` are set as EAS environment variables for all three environments and in the maintainer's `apps/mobile/.env.local`.
+
 Free plan limits: 15 Android builds a month. `eas build --local` costs nothing if you have the Android SDK.
 
 ## Versioning

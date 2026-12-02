@@ -1,0 +1,7 @@
+{
+  "id": "stock",
+  "label": "Other Android phones",
+  "manufacturers": [],
+  "source": "https://dontkillmyapp.com/",
+  "steps": [{ "id": "battery_no_restrictions", "settings": "battery" }]
+}

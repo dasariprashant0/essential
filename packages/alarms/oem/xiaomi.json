@@ -1,0 +1,12 @@
+{
+  "id": "xiaomi",
+  "label": "Xiaomi, Redmi, POCO (HyperOS, MIUI)",
+  "manufacturers": ["xiaomi", "redmi", "poco"],
+  "source": "https://dontkillmyapp.com/xiaomi",
+  "steps": [
+    { "id": "autostart", "settings": "autostart" },
+    { "id": "battery_no_restrictions", "settings": "app" },
+    { "id": "lock_in_recents" },
+    { "id": "show_on_lock_screen", "settings": "app" }
+  ]
+}

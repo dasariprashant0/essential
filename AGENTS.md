@@ -6,7 +6,7 @@ Read this file before writing code. It is the short version; the full context is
 
 ## Status
 
-M0 (foundation) done except the first dev build. M1 (engine) done: `packages/core` (ids, HLC, money, dates, recurrence, occurrences, alert planning), `packages/templates` (zod schema, 47 templates across the 8 v1 packs), `packages/db` (Drizzle schema, migrations, change log writes, planner against a fake alarms module). The app is still an empty four-tab shell in English and Hindi and doesn't use the engine yet. Next is M2 in [`docs/roadmap.md`](docs/roadmap.md).
+M0 (foundation) done except the first dev build. M1 (engine) done: `packages/core` (ids, HLC, money, dates, recurrence, occurrences, alert planning), `packages/templates` (zod schema, 47 templates across the 8 v1 packs), `packages/db` (Drizzle schema, migrations, change log writes, planner against a fake alarms module). M2 in progress: `packages/alarms` is a Kotlin Expo module (exact alarms, full-screen ring on the alarm stream, boot re-booking); needs a development or preview build, not Expo Go. Next steps in [`docs/roadmap.md`](docs/roadmap.md).
 
 ## Where the truth lives
 
@@ -57,6 +57,7 @@ Expo's official agent skills are vendored in `.claude/skills/` (see its README f
 npm ci                       # install (Node 22, see .nvmrc)
 npx expo install <package>   # ALWAYS for app deps; run inside apps/mobile
 npm start                    # dev server (apps/mobile)
+npx expo start --go          # in apps/mobile: open in Expo Go instead (works until M2 adds native code)
 npm run check                # format check, typecheck, lint, i18n parity, tests (what CI runs)
 npm run typecheck            # tsc --noEmit in every workspace
 npm run lint                 # eslint, including layering rules

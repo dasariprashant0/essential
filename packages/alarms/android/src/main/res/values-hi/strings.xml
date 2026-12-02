@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="munshi_channel_notify">रिमाइंडर</string>
+  <string name="munshi_channel_nag">पूरा होने तक</string>
+  <string name="munshi_channel_ring">अलार्म</string>
+  <string name="munshi_channel_system">ऐप की स्थिति</string>
+  <string name="munshi_action_stop">बंद करें</string>
+  <string name="munshi_action_done">हो गया</string>
+</resources>

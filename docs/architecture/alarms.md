@@ -28,7 +28,17 @@ oemProfile(): Promise<{ manufacturer: string; os: string; steps: OemStepId[] }>
 consumeFireEvents(): Promise<FireEvent[]>      // fired/acked while JS wasn't running
 ```
 
-`expo-notifications` stays for permission prompts, channel setup and notification actions where it is enough. Decision on how much to keep is made in M2 after the spike.
+`expo-notifications` stays for the `POST_NOTIFICATIONS` runtime prompt only. Channels, notifications and actions are created natively so they work when JS isn't running.
+
+### How the M2 module works
+
+- `book` stores the alarm in device-protected `SharedPreferences`, then books it: Ring with `setAlarmClock`, Notify and Nag with `setExactAndAllowWhileIdle`. Without the exact-alarm permission it falls back to `setAndAllowWhileIdle` and returns `inexact`, which Health must show.
+- When an alarm fires, `AlarmReceiver` removes it from the store and records a `fired` event. Notify and Nag post a notification (Nag with Mark done). Ring starts `RingService`, a `systemExempted` foreground service that loops the alarm sound with `USAGE_ALARM` and vibrates for up to 5 minutes, and posts a full-screen notification that opens `RingActivity` over the lock screen with Stop and Mark done. If the OS refuses the service, an insistent notification on the `ring` channel rings instead.
+- Stop, Mark done, a 5-minute timeout and missed-while-off are recorded as events. JS reads them with `consumeFireEvents()` on open and resume, and gets them live through `onAlarmEvent`; `applyAlarmEvents` in `@munshi/db` turns them into `handleFired` (nag chaining), `answerOccurrence` and fire log rows.
+- `RebookReceiver` re-books everything in the store on boot, locked boot, package replaced, time and zone change, quick boot and exact-alarm permission granted. An alarm less than 15 minutes overdue fires 5 seconds later; older ones become `missed` events.
+- Test alarms (`testRing`) use the key prefix `test:` and are hidden from `list()` and events, so the planner never cancels them.
+
+Known gap: a Nag's next repeat is booked by JS in `handleFired`, so if the app process is dead when a nag fires, the next repeat is booked the next time the app opens. The watchdog task closes this gap.
 
 ## Notification channels
 
@@ -57,7 +67,7 @@ The v0 scaffold created a channel called `alarms`. Delete it in M2 (`deleteNotif
 
 Re-check all of them on every app open. Users and OEM updates revoke them.
 
-Current `app.json` declares both exact-alarm permissions without `maxSdkVersion`. Fix when the native module lands (M2), together with the full-screen intent and boot permissions.
+The permissions are declared in `packages/alarms/android/src/main/AndroidManifest.xml` and merged into the app, with `SCHEDULE_EXACT_ALARM` capped at `maxSdkVersion="32"`. `FOREGROUND_SERVICE_SYSTEM_EXEMPTED` covers the ring service, which Android allows for apps that hold `USE_EXACT_ALARM`.
 
 ## Reliability checklist
 
