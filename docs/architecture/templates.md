@@ -12,9 +12,26 @@ A template is a versioned JSON definition of a kind of item. Adding a use case m
   "name": { "en": "PUC certificate", "hi": "पीयूसी सर्टिफिकेट" },
   "keywords": { "en": ["puc", "pollution", "car", "bike"], "hi": ["प्रदूषण", "गाड़ी"] },
   "fields": [
-    { "key": "vehicle", "type": "text", "label": { "en": "Vehicle number", "hi": "गाड़ी नंबर" }, "required": true, "placeholder": "KA 05 MN 4821" },
-    { "key": "expiresOn", "type": "date", "label": { "en": "Expires on", "hi": "समाप्ति तिथि" }, "required": true, "role": "primaryDate" },
-    { "key": "photo", "type": "photo", "label": { "en": "Photo of the certificate", "hi": "सर्टिफिकेट की फोटो" }, "since": "1.1" }
+    {
+      "key": "vehicle",
+      "type": "text",
+      "label": { "en": "Vehicle number", "hi": "गाड़ी नंबर" },
+      "required": true,
+      "placeholder": "KA 05 MN 4821"
+    },
+    {
+      "key": "expiresOn",
+      "type": "date",
+      "label": { "en": "Expires on", "hi": "समाप्ति तिथि" },
+      "required": true,
+      "role": "primaryDate"
+    },
+    {
+      "key": "photo",
+      "type": "photo",
+      "label": { "en": "Photo of the certificate", "hi": "सर्टिफिकेट की फोटो" },
+      "since": "1.1"
+    }
   ],
   "schedule": { "kind": "expiry", "from": "expiresOn", "renewEveryMonths": 6 },
   "alerts": [
@@ -31,19 +48,19 @@ A template is a versioned JSON definition of a kind of item. Adding a use case m
 
 ## Fields
 
-| Key | Meaning |
-|---|---|
-| `id` | `<pack>.<slug>`. Permanent. Items store it; never rename |
-| `version` | Integer, bump on any change. Items keep the version they were made with; a newer template must still render older items |
-| `pack` | One of the pack ids in `packs.json` |
-| `name`, `keywords`, `title`, `summary` | Localised. Every key needs `en` and `hi`. Placeholders `{fieldKey}` and `{fieldKey:date|money}` are filled by `core` |
-| `fields[]` | `key`, `type`, `label`, `required`, optional `placeholder`, `options`, `role`, `since` |
-| `schedule` | Default schedule; values can point at fields with `from` |
-| `alerts[]` | Default alert rules, same shape as an item's `alert_rules` |
-| `money` | `null` or `{ "direction": "pay" \| "receive", "from": "<fieldKey>" }` |
-| `action` | Main button: `done`, `paid`, `renew`, `checkin`, `remind_person`, `none` |
-| `checkin` | For daily services: `{ "options": ["came", "half_day", "leave", "holiday"] }` or `["delivered", "skipped"]` |
-| `onboarding` | Whether it appears as a first-run chip and in what order |
+| Key                                    | Meaning                                                                                                                 |
+| -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `id`                                   | `<pack>.<slug>`. Permanent. Items store it; never rename                                                                |
+| `version`                              | Integer, bump on any change. Items keep the version they were made with; a newer template must still render older items |
+| `pack`                                 | One of the pack ids in `packs.json`                                                                                     |
+| `name`, `keywords`, `title`, `summary` | Localised. Every key needs `en` and `hi`. Placeholders `{fieldKey}` and `{fieldKey:date                                 | money}`are filled by`core` |
+| `fields[]`                             | `key`, `type`, `label`, `required`, optional `placeholder`, `options`, `role`, `since`                                  |
+| `schedule`                             | Default schedule; values can point at fields with `from`                                                                |
+| `alerts[]`                             | Default alert rules, same shape as an item's `alert_rules`                                                              |
+| `money`                                | `null` or `{ "direction": "pay" \| "receive", "from": "<fieldKey>" }`                                                   |
+| `action`                               | Main button: `done`, `paid`, `renew`, `checkin`, `remind_person`, `none`                                                |
+| `checkin`                              | For daily services: `{ "options": ["came", "half_day", "leave", "holiday"] }` or `["delivered", "skipped"]`             |
+| `onboarding`                           | Whether it appears as a first-run chip and in what order                                                                |
 
 ### Field types
 

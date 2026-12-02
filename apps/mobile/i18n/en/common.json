@@ -1,0 +1,27 @@
+{
+  "appName": "Munshi",
+  "tabs": {
+    "today": "Today",
+    "things": "Things",
+    "money": "Money",
+    "you": "You"
+  },
+  "today": {
+    "empty": "Nothing needs you today."
+  },
+  "things": {
+    "empty": "Nothing tracked yet."
+  },
+  "money": {
+    "empty": "No bills or dues this month."
+  },
+  "you": {
+    "language": "Language",
+    "english": "English",
+    "hindi": "हिन्दी"
+  },
+  "notFound": {
+    "title": "This screen doesn't exist.",
+    "home": "Go to Today"
+  }
+}

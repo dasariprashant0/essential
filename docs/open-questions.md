@@ -4,14 +4,14 @@ Decisions that aren't made yet. Each has a recommendation; the maintainer decide
 
 ## Needed before M1
 
-1. **Temporal on Hermes.** `core` plans to use the Temporal polyfill. It adds bundle size and may be slow on cheap phones. Alternative: `date-fns-tz` or a small hand-rolled IST-first zone layer. *Recommendation: spike in M1, measure occurrence expansion for 200 items on a Redmi.*
+1. **Temporal on Hermes.** `core` plans to use the Temporal polyfill. It adds bundle size and may be slow on cheap phones. Alternative: `date-fns-tz` or a small hand-rolled IST-first zone layer. _Recommendation: spike in M1, measure occurrence expansion for 200 items on a Redmi._
 
 ## Needed before the screens are built (M3, M4)
 
-2. **"Booked ahead" copy on Health.** Design shows 212 alarms to Nov 2027; the rolling window books about 35 days. *Recommendation: "Next 30 days: N booked. Later ones book themselves."*
-3. **Mono vs sans type, square vs soft corners** for a mass audience. *Recommendation: build with tokens so it's one switch; decide after the M5 usability test.*
-4. **Devanagari font.** Noto Sans Devanagari, Mukta or Hind. *Recommendation: try Noto Sans Devanagari first for coverage; check how it sits next to DM Mono.*
-5. **How much of `expo-notifications` survives M2.** Keep it for permission prompts and channels, or move everything into the native module. *Recommendation: decide after the M2 spike.*
+2. **"Booked ahead" copy on Health.** Design shows 212 alarms to Nov 2027; the rolling window books about 35 days. _Recommendation: "Next 30 days: N booked. Later ones book themselves."_
+3. **Mono vs sans type, square vs soft corners** for a mass audience. _Recommendation: build with tokens so it's one switch; decide after the M5 usability test._
+4. **Devanagari font.** Noto Sans Devanagari, Mukta or Hind. _Recommendation: try Noto Sans Devanagari first for coverage; check how it sits next to DM Mono._
+5. **How much of `expo-notifications` survives M2.** Keep it for permission prompts and channels, or move everything into the native module. _Recommendation: decide after the M2 spike._
 6. **Speech recognition library** for ADR 0015. `expo-speech-recognition` is the candidate; confirm SDK 58 support and offline `hi-IN` before M3b.
 
 ## Needed before beta (M5)
@@ -23,8 +23,8 @@ Decisions that aren't made yet. Each has a recommendation; the maintainer decide
 
 ## v1.1
 
-11. **Sign-in method.** Google sign-in is free and already needed for Drive backup; phone OTP costs money per SMS. *Recommendation: Google sign-in.*
-12. **Escalation delivery** when a family member doesn't acknowledge: push via FCM to the backup person, or a WhatsApp prompt only. *Recommendation: FCM push; it's free.*
+11. **Sign-in method.** Google sign-in is free and already needed for Drive backup; phone OTP costs money per SMS. _Recommendation: Google sign-in._
+12. **Escalation delivery** when a family member doesn't acknowledge: push via FCM to the backup person, or a WhatsApp prompt only. _Recommendation: FCM push; it's free._
 
 ## Decided 2 Dec 2026
 

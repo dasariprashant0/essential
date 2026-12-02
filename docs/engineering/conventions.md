@@ -2,22 +2,22 @@
 
 ## Stack
 
-| Concern | Choice | Notes |
-|---|---|---|
-| App | Expo SDK 58, React Native 0.88, React 19.3, TypeScript strict | Check versioned Expo docs, not memory |
-| Routing | Expo Router, typed routes | Routes in `app/` |
-| Database | `expo-sqlite` + Drizzle ORM + `drizzle-kit` | ADR 0003 |
-| State | Database is the state. Live queries (`useLiveQuery`) for screens; React state for forms only | No Redux/Zustand unless a real need shows up |
-| Forms | Controlled inputs driven by the template definition; zod for validation | Same zod schemas as templates |
-| Recurrence | `rrule` in `packages/core` | |
-| Time zones | `Temporal` via `@js-temporal/polyfill` in `core` (Hermes has no Temporal yet; verify before M1) | Never `new Date(localString)` |
-| IDs | UUIDv7 (`uuid` v10+ `v7()` or a 20-line implementation in `core`) | |
-| i18n | `i18next` + `react-i18next` + `expo-localization` | ADR 0008 |
-| Unit tests | Vitest for `packages/core`, `packages/templates`, `packages/db` | Fast, ESM, no RN needed |
-| Component tests | `jest-expo` + React Native Testing Library, only where logic lives in a component | Most logic should not |
-| E2E | Maestro flows for onboarding, add, Mark paid, check-in (M3) | Runs against a preview build |
-| Lint | `eslint-config-expo` flat config | Add `no-restricted-imports` for layering in M0 |
-| Format | Prettier defaults with `singleQuote`, `printWidth: 110` (matches the existing code) | Add in M0 with a one-time format commit |
+| Concern         | Choice                                                                                          | Notes                                          |
+| --------------- | ----------------------------------------------------------------------------------------------- | ---------------------------------------------- |
+| App             | Expo SDK 58, React Native 0.88, React 19.3, TypeScript strict                                   | Check versioned Expo docs, not memory          |
+| Routing         | Expo Router, typed routes                                                                       | Routes in `apps/mobile/app/`                   |
+| Database        | `expo-sqlite` + Drizzle ORM + `drizzle-kit`                                                     | ADR 0003                                       |
+| State           | Database is the state. Live queries (`useLiveQuery`) for screens; React state for forms only    | No Redux/Zustand unless a real need shows up   |
+| Forms           | Controlled inputs driven by the template definition; zod for validation                         | Same zod schemas as templates                  |
+| Recurrence      | `rrule` in `packages/core`                                                                      |                                                |
+| Time zones      | `Temporal` via `@js-temporal/polyfill` in `core` (Hermes has no Temporal yet; verify before M1) | Never `new Date(localString)`                  |
+| IDs             | UUIDv7 (`uuid` v10+ `v7()` or a 20-line implementation in `core`)                               |                                                |
+| i18n            | `i18next` + `react-i18next` + `expo-localization`                                               | ADR 0008                                       |
+| Unit tests      | Vitest for `packages/core`, `packages/templates`, `packages/db`                                 | Fast, ESM, no RN needed                        |
+| Component tests | `jest-expo` + React Native Testing Library, only where logic lives in a component               | Most logic should not                          |
+| E2E             | Maestro flows for onboarding, add, Mark paid, check-in (M3)                                     | Runs against a preview build                   |
+| Lint            | `eslint-config-expo` flat config                                                                | Add `no-restricted-imports` for layering in M0 |
+| Format          | Prettier defaults with `singleQuote`, `printWidth: 110` (matches the existing code)             | Add in M0 with a one-time format commit        |
 
 Libraries in this table that aren't installed yet are installed in the milestone that first needs them, with `npx expo install` for anything React Native.
 

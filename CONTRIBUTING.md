@@ -19,13 +19,13 @@ npx expo run:android
 Before opening a pull request, this must pass. CI runs the same.
 
 ```bash
-npm run check     # typecheck + lint
+npm run check     # format check, typecheck, lint, i18n parity, tests
 ```
 
 ## Guidelines
 
 - Add app dependencies with `npx expo install <package>` so versions match the Expo SDK.
-- Don't edit `android/`; it's generated. Configure native behaviour in `app.config.ts` or a config plugin.
+- Don't edit `android/`; it's generated. Configure native behaviour in `apps/mobile/app.config.ts` or a config plugin.
 - Money is integer paise; every user-facing string goes through i18n in English and Hindi. See [conventions](docs/engineering/conventions.md).
 - Keep pull requests focused on one change, and say what you tested and on which phone. Anything touching alarms must be tested on a real device.
 - User data stays on the device. Don't add analytics, tracking or network calls without an ADR.

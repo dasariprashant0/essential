@@ -9,7 +9,7 @@ Monoline is the maintainer's web UI kit. Its React components target the DOM, bu
 
 ## Decision
 
-Vendor `native.json` into `vendor/monoline/` with the source commit recorded, and build about 14 primitives in `packages/ui` from it. Move the primitives into the monoline repo once they settle.
+Vendor `native.json` into `vendor/monoline/` (moved to `packages/ui/vendor/monoline/` in M0) with the source commit recorded, and build about 14 primitives in `packages/ui` from it. Move the primitives into the monoline repo once they settle.
 
 ## Consequences
 

@@ -4,14 +4,14 @@ Status: proposed for M1. Column names are final once the first build reaches bet
 
 ## Rules that apply to every synced table
 
-| Column | Type | Rule |
-|---|---|---|
-| `id` | text | UUIDv7 generated on the device (`core.newId()`). Time-ordered, so inserts stay index-friendly and ids sort by creation |
-| `space_id` | text | The space the row belongs to. v1 has one space per install, "Only me", created at first run |
-| `owner_id` | text | The local user id (a UUIDv7 created at first run). Becomes the account id on sign-in in v1.1 |
-| `created_at` | text | UTC ISO 8601 with milliseconds |
-| `updated_at` | text | Hybrid logical clock string, see below. Set on every write |
-| `deleted_at` | text, null | Tombstone. Queries filter `deleted_at IS NULL`. Rows are never hard-deleted except by "delete all my data" |
+| Column       | Type       | Rule                                                                                                                   |
+| ------------ | ---------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `id`         | text       | UUIDv7 generated on the device (`core.newId()`). Time-ordered, so inserts stay index-friendly and ids sort by creation |
+| `space_id`   | text       | The space the row belongs to. v1 has one space per install, "Only me", created at first run                            |
+| `owner_id`   | text       | The local user id (a UUIDv7 created at first run). Becomes the account id on sign-in in v1.1                           |
+| `created_at` | text       | UTC ISO 8601 with milliseconds                                                                                         |
+| `updated_at` | text       | Hybrid logical clock string, see below. Set on every write                                                             |
+| `deleted_at` | text, null | Tombstone. Queries filter `deleted_at IS NULL`. Rows are never hard-deleted except by "delete all my data"             |
 
 Device-local tables (`alerts`, `fire_log`, `change_log`, `device_kv`) never sync and skip `space_id`/`owner_id`.
 
@@ -35,95 +35,95 @@ Integer paise in columns ending `_paise`. `core.money` does all arithmetic and f
 
 ### `spaces`
 
-| Column | Type | Notes |
-|---|---|---|
-| `name` | text | "Only me", "Home", "Parents, Vizag" |
-| `kind` | text | `personal` or `shared` (v1.1) |
-| `color` | text, null | Token name, not a hex |
+| Column  | Type       | Notes                               |
+| ------- | ---------- | ----------------------------------- |
+| `name`  | text       | "Only me", "Home", "Parents, Vizag" |
+| `kind`  | text       | `personal` or `shared` (v1.1)       |
+| `color` | text, null | Token name, not a hex               |
 
 ### `people`
 
 Counterparties and household members who are not app users: the maid, the milkman, Rahul who owes money, Amma.
 
-| Column | Type | Notes |
-|---|---|---|
-| `name` | text | |
+| Column     | Type       | Notes                                              |
+| ---------- | ---------- | -------------------------------------------------- |
+| `name`     | text       |                                                    |
 | `relation` | text, null | `home_help`, `vendor`, `friend`, `family`, `other` |
-| `phone` | text, null | E.164. Used to open WhatsApp |
-| `upi_id` | text, null | Their VPA, for paying them |
-| `user_id` | text, null | v1.1: set when the person is also an app user |
+| `phone`    | text, null | E.164. Used to open WhatsApp                       |
+| `upi_id`   | text, null | Their VPA, for paying them                         |
+| `user_id`  | text, null | v1.1: set when the person is also an app user      |
 
 ### `items`
 
-| Column | Type | Notes |
-|---|---|---|
-| `template_id` | text | e.g. `vehicle.puc`. Stable forever |
-| `template_version` | integer | The template version the item was created with |
-| `title` | text | User-visible title |
-| `fields` | text (JSON) | Values for the template's fields, keyed by field key |
-| `schedule` | text (JSON) | See Schedule below |
-| `alert_rules` | text (JSON) | See Alert rules below |
-| `money_direction` | text, null | `pay`, `receive` |
-| `amount_paise` | integer, null | Current expected amount |
-| `person_id` | text, null | Counterparty (`people.id`) |
-| `assignee_id` | text, null | v1.1: who gets the alert |
-| `backup_assignee_id` | text, null | v1.1: escalation target |
-| `status` | text | `active`, `paused`, `completed`, `archived` |
-| `next_due_on` | text, null | Denormalised next occurrence local date, for sorting Today and Things. Recomputed by the planner |
-| `notes` | text, null | |
+| Column               | Type          | Notes                                                                                            |
+| -------------------- | ------------- | ------------------------------------------------------------------------------------------------ |
+| `template_id`        | text          | e.g. `vehicle.puc`. Stable forever                                                               |
+| `template_version`   | integer       | The template version the item was created with                                                   |
+| `title`              | text          | User-visible title                                                                               |
+| `fields`             | text (JSON)   | Values for the template's fields, keyed by field key                                             |
+| `schedule`           | text (JSON)   | See Schedule below                                                                               |
+| `alert_rules`        | text (JSON)   | See Alert rules below                                                                            |
+| `money_direction`    | text, null    | `pay`, `receive`                                                                                 |
+| `amount_paise`       | integer, null | Current expected amount                                                                          |
+| `person_id`          | text, null    | Counterparty (`people.id`)                                                                       |
+| `assignee_id`        | text, null    | v1.1: who gets the alert                                                                         |
+| `backup_assignee_id` | text, null    | v1.1: escalation target                                                                          |
+| `status`             | text          | `active`, `paused`, `completed`, `archived`                                                      |
+| `next_due_on`        | text, null    | Denormalised next occurrence local date, for sorting Today and Things. Recomputed by the planner |
+| `notes`              | text, null    |                                                                                                  |
 
 ### `log_entries`
 
 One table for every dated record: payments, attendance, deliveries, medicine taken, odometer readings, renewals, quick expenses.
 
-| Column | Type | Notes |
-|---|---|---|
-| `item_id` | text, null | Null only for a standalone quick expense |
-| `occurrence_on` | text, null | The occurrence this answers, local date. Lets Mark paid close the right month |
-| `occurred_at` | text | When it happened, UTC |
-| `kind` | text | `done`, `paid`, `received`, `came`, `half_day`, `leave`, `holiday`, `advance`, `delivered`, `skipped`, `taken`, `reading`, `renewed`, `expense` |
-| `amount_paise` | integer, null | Signed by direction: positive = you paid out, negative = you received |
-| `quantity` | real, null | Litres of milk, odometer km, half day = 0.5 |
-| `category` | text, null | For expenses: `food`, `transport`, `rent`, `shopping`, `bills`, `health`, `other` |
-| `method` | text, null | `upi`, `card`, `cash`, `bank` |
-| `note` | text, null | |
+| Column          | Type          | Notes                                                                                                                                           |
+| --------------- | ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| `item_id`       | text, null    | Null only for a standalone quick expense                                                                                                        |
+| `occurrence_on` | text, null    | The occurrence this answers, local date. Lets Mark paid close the right month                                                                   |
+| `occurred_at`   | text          | When it happened, UTC                                                                                                                           |
+| `kind`          | text          | `done`, `paid`, `received`, `came`, `half_day`, `leave`, `holiday`, `advance`, `delivered`, `skipped`, `taken`, `reading`, `renewed`, `expense` |
+| `amount_paise`  | integer, null | Signed by direction: positive = you paid out, negative = you received                                                                           |
+| `quantity`      | real, null    | Litres of milk, odometer km, half day = 0.5                                                                                                     |
+| `category`      | text, null    | For expenses: `food`, `transport`, `rent`, `shopping`, `bills`, `health`, `other`                                                               |
+| `method`        | text, null    | `upi`, `card`, `cash`, `bank`                                                                                                                   |
+| `note`          | text, null    |                                                                                                                                                 |
 
 ### `alerts` (device-local)
 
 What the planner decided and what the OS was told.
 
-| Column | Type | Notes |
-|---|---|---|
-| `key` | text, unique | Stable key `itemId:occurrenceOn:ruleIndex[:nagN]` |
-| `item_id` | text | |
-| `occurrence_on` | text | |
-| `fire_at` | text | UTC |
-| `level` | text | `notify`, `nag`, `ring` (Quiet is never booked) |
-| `os_request_code` | integer | The PendingIntent request code, derived from the key with a stable 31-bit hash, collision-checked |
-| `state` | text | `planned`, `booked`, `fired`, `acknowledged`, `missed`, `cancelled` |
-| `booked_at`, `fired_at`, `acknowledged_at` | text, null | UTC |
+| Column                                     | Type         | Notes                                                                                             |
+| ------------------------------------------ | ------------ | ------------------------------------------------------------------------------------------------- |
+| `key`                                      | text, unique | Stable key `itemId:occurrenceOn:ruleIndex[:nagN]`                                                 |
+| `item_id`                                  | text         |                                                                                                   |
+| `occurrence_on`                            | text         |                                                                                                   |
+| `fire_at`                                  | text         | UTC                                                                                               |
+| `level`                                    | text         | `notify`, `nag`, `ring` (Quiet is never booked)                                                   |
+| `os_request_code`                          | integer      | The PendingIntent request code, derived from the key with a stable 31-bit hash, collision-checked |
+| `state`                                    | text         | `planned`, `booked`, `fired`, `acknowledged`, `missed`, `cancelled`                               |
+| `booked_at`, `fired_at`, `acknowledged_at` | text, null   | UTC                                                                                               |
 
 ### `fire_log` (device-local)
 
 Append-only history of every alert event, kept 90 days. Feeds the health screen, the watchdog and opt-in telemetry.
 
-| Column | Type | Notes |
-|---|---|---|
-| `alert_key` | text | |
-| `event` | text | `booked`, `fired`, `acknowledged`, `snoozed`, `missed_detected`, `rebooked`, `cancelled` |
-| `at` | text | UTC |
-| `late_ms` | integer, null | For `fired`: actual minus planned |
-| `reason` | text, null | `boot`, `update`, `time_change`, `watchdog`, `user` |
+| Column      | Type          | Notes                                                                                    |
+| ----------- | ------------- | ---------------------------------------------------------------------------------------- |
+| `alert_key` | text          |                                                                                          |
+| `event`     | text          | `booked`, `fired`, `acknowledged`, `snoozed`, `missed_detected`, `rebooked`, `cancelled` |
+| `at`        | text          | UTC                                                                                      |
+| `late_ms`   | integer, null | For `fired`: actual minus planned                                                        |
+| `reason`    | text, null    | `boot`, `update`, `time_change`, `watchdog`, `user`                                      |
 
 ### `change_log` (device-local)
 
-| Column | Type | Notes |
-|---|---|---|
-| `table_name`, `row_id` | text | |
-| `fields` | text (JSON) | Changed field names and new values |
-| `hlc` | text | |
-| `space_id` | text | |
-| `sent_at` | text, null | v1.1 |
+| Column                 | Type        | Notes                              |
+| ---------------------- | ----------- | ---------------------------------- |
+| `table_name`, `row_id` | text        |                                    |
+| `fields`               | text (JSON) | Changed field names and new values |
+| `hlc`                  | text        |                                    |
+| `space_id`             | text        |                                    |
+| `sent_at`              | text, null  | v1.1                               |
 
 ### `device_kv` (device-local)
 
@@ -150,10 +150,10 @@ type Schedule =
 ```ts
 type AlertRule = {
   offset: { days?: number; minutes?: number }; // negative = before the occurrence
-  at?: LocalTime;          // wall-clock time for day offsets, default from settings (09:00)
+  at?: LocalTime; // wall-clock time for day offsets, default from settings (09:00)
   level: 'quiet' | 'notify' | 'nag' | 'ring';
   nagEveryMinutes?: number; // default 30
-  nagUntil?: LocalTime;     // stop nagging after this time of day, default 21:00
+  nagUntil?: LocalTime; // stop nagging after this time of day, default 21:00
 };
 ```
 

@@ -2,13 +2,13 @@
 
 ## App config
 
-`app.config.ts` is the only app config (there is no `app.json`). It reads `APP_VARIANT` and sets the name, package id and URL scheme per variant so all three can be installed side by side on one phone.
+`apps/mobile/app.config.ts` is the only app config (there is no `app.json`). It reads `APP_VARIANT` and sets the name, package id and URL scheme per variant so all three can be installed side by side on one phone.
 
-| Variant | Set by | App name | Android package | Scheme | Update channel |
-|---|---|---|---|---|---|
-| `development` | default locally, EAS `development` profile | Munshi (Dev) | `com.prashantdasari.munshi.dev` | `munshi-dev` | `development` |
-| `preview` | EAS `preview` profile | Munshi (Preview) | `com.prashantdasari.munshi.preview` | `munshi-preview` | `preview` |
-| `production` | EAS `production` profile | Munshi | `com.prashantdasari.munshi` | `munshi` | `production` |
+| Variant       | Set by                                     | App name         | Android package                     | Scheme           | Update channel |
+| ------------- | ------------------------------------------ | ---------------- | ----------------------------------- | ---------------- | -------------- |
+| `development` | default locally, EAS `development` profile | Munshi (Dev)     | `com.prashantdasari.munshi.dev`     | `munshi-dev`     | `development`  |
+| `preview`     | EAS `preview` profile                      | Munshi (Preview) | `com.prashantdasari.munshi.preview` | `munshi-preview` | `preview`      |
+| `production`  | EAS `production` profile                   | Munshi           | `com.prashantdasari.munshi`         | `munshi`         | `production`   |
 
 The production package id `com.prashantdasari.munshi` is decided ([ADR 0011](../decisions/0011-name-and-package-id.md)) and becomes permanent at the first Play upload.
 
@@ -16,16 +16,16 @@ Read the variant at runtime with `Constants.expoConfig?.extra?.variant`. Use it 
 
 ## Environment variables
 
-Copy `.env.example` to `.env.local`. Both `.env` and `.env.local` are git-ignored.
+Copy `apps/mobile/.env.example` to `apps/mobile/.env.local`. Both `.env` and `.env.local` are git-ignored.
 
-| Variable | Where it lives | In the bundle? | Purpose |
-|---|---|---|---|
-| `APP_VARIANT` | `eas.json` per profile; `.env.local` to override locally | No (config time) | Picks the variant |
-| `EXPO_OWNER` | `.env.local`, EAS env | No | Expo account that owns the project |
-| `EAS_PROJECT_ID` | `.env.local`, EAS env | Yes (`extra.eas`) | Links builds and updates to the EAS project |
-| `EXPO_PUBLIC_SENTRY_DSN` | EAS env (`preview`, `production`) | Yes, public by design | Crash reporting (M4) |
-| `EXPO_PUBLIC_POSTHOG_KEY` | EAS env | Yes, public by design | Opt-in analytics (M4) |
-| `SENTRY_AUTH_TOKEN` | EAS secret, never in a file | No | Source map upload at build time |
+| Variable                  | Where it lives                                           | In the bundle?        | Purpose                                     |
+| ------------------------- | -------------------------------------------------------- | --------------------- | ------------------------------------------- |
+| `APP_VARIANT`             | `eas.json` per profile; `.env.local` to override locally | No (config time)      | Picks the variant                           |
+| `EXPO_OWNER`              | `.env.local`, EAS env                                    | No                    | Expo account that owns the project          |
+| `EAS_PROJECT_ID`          | `.env.local`, EAS env                                    | Yes (`extra.eas`)     | Links builds and updates to the EAS project |
+| `EXPO_PUBLIC_SENTRY_DSN`  | EAS env (`preview`, `production`)                        | Yes, public by design | Crash reporting (M4)                        |
+| `EXPO_PUBLIC_POSTHOG_KEY` | EAS env                                                  | Yes, public by design | Opt-in analytics (M4)                       |
+| `SENTRY_AUTH_TOKEN`       | EAS secret, never in a file                              | No                    | Source map upload at build time             |
 
 Rules:
 
@@ -35,11 +35,12 @@ Rules:
 
 ## EAS
 
-`eas.json` has three profiles: `development` (dev client APK, internal distribution), `preview` (release APK for testers), `production` (AAB, auto-incremented `versionCode`, submits to the Play internal track as a draft).
+`apps/mobile/eas.json` has three profiles (run `eas` commands from `apps/mobile`): `development` (dev client APK, internal distribution), `preview` (release APK for testers), `production` (AAB, auto-incremented `versionCode`, submits to the Play internal track as a draft).
 
 First-time setup (maintainer, once):
 
 ```bash
+cd apps/mobile
 npx eas-cli@latest login
 npx eas-cli@latest init            # creates the project, prints the project id
 # put the id in EAS_PROJECT_ID (or let init write it into app config)
@@ -50,12 +51,12 @@ Free plan limits: 15 Android builds a month. `eas build --local` costs nothing i
 
 ## Versioning
 
-| Thing | Rule |
-|---|---|
-| `version` in `app.config.ts` | User-visible semver. Bump minor for a feature release, patch for fixes. Starts at 0.1.0; 1.0.0 is public launch |
-| Android `versionCode` | Owned by EAS (`appVersionSource: remote`, `autoIncrement`). Never set by hand |
-| `runtimeVersion` | `fingerprint` policy: changes whenever native code or config changes, so an OTA update never reaches a build it would crash |
-| `package.json` `version` | Kept equal to the app version |
+| Thing                        | Rule                                                                                                                        |
+| ---------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `version` in `app.config.ts` | User-visible semver. Bump minor for a feature release, patch for fixes. Starts at 0.1.0; 1.0.0 is public launch             |
+| Android `versionCode`        | Owned by EAS (`appVersionSource: remote`, `autoIncrement`). Never set by hand                                               |
+| `runtimeVersion`             | `fingerprint` policy: changes whenever native code or config changes, so an OTA update never reaches a build it would crash |
+| `package.json` `version`     | Kept equal to the app version                                                                                               |
 
 `expo-updates` is not installed yet; `runtimeVersion` takes effect when it is (M4). Until then every change ships as a build.
 
