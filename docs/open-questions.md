@@ -4,7 +4,7 @@ Decisions that aren't made yet. Each has a recommendation; the maintainer decide
 
 ## Needed before M1
 
-1. **Temporal on Hermes.** Spiked in M1: [ADR 0016](decisions/0016-dates-without-temporal.md) proposes no polyfill (own date maths, `Intl` for zones, an rrule subset). Waiting for the maintainer to confirm; still to measure on a Redmi in M2.
+1. **Temporal on Hermes.** Spiked in M1: [ADR 0016](decisions/0016-dates-without-temporal.md) settles it: no polyfill (own date maths, `Intl` for zones, an rrule subset). Accepted 2 Dec 2026; still to measure on a Redmi in M2.
 
 ## Found in M1
 
@@ -36,5 +36,6 @@ Decisions that aren't made yet. Each has a recommendation; the maintainer decide
 - Layout: `apps/mobile` + `packages/*` (ADR 0009).
 - Backup encryption: the user chooses Standard or Private (ADR 0014).
 - Quick add: English, Hindi and Hinglish, typed or spoken, in v1 (ADR 0015).
+- Dates and recurrence without a Temporal polyfill (ADR 0016).
 - Privacy policy and beta landing page at `munshi.prashantdasari.com` (the maintainer's live domain is prashantdasari.com), on Cloudflare Pages.
 - Dependabot PRs #1 and #2 merged. Claude permissions list added to `.claude/settings.json`.

@@ -1,6 +1,6 @@
 # 0016. Dates and recurrence without a Temporal polyfill
 
-- Status: proposed (recommended by the M1 spike; the maintainer confirms)
+- Status: accepted
 - Date: 2026-12-02
 
 ## Context
