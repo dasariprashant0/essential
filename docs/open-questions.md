@@ -1,0 +1,36 @@
+# Open questions
+
+Decisions that aren't made yet. Each has a recommendation; the maintainer decides. When one is settled, move it into an ADR or the relevant doc and list it under "Decided" below.
+
+## Needed before M1
+
+1. **Temporal on Hermes.** `core` plans to use the Temporal polyfill. It adds bundle size and may be slow on cheap phones. Alternative: `date-fns-tz` or a small hand-rolled IST-first zone layer. *Recommendation: spike in M1, measure occurrence expansion for 200 items on a Redmi.*
+
+## Needed before the screens are built (M3, M4)
+
+2. **"Booked ahead" copy on Health.** Design shows 212 alarms to Nov 2027; the rolling window books about 35 days. *Recommendation: "Next 30 days: N booked. Later ones book themselves."*
+3. **Mono vs sans type, square vs soft corners** for a mass audience. *Recommendation: build with tokens so it's one switch; decide after the M5 usability test.*
+4. **Devanagari font.** Noto Sans Devanagari, Mukta or Hind. *Recommendation: try Noto Sans Devanagari first for coverage; check how it sits next to DM Mono.*
+5. **How much of `expo-notifications` survives M2.** Keep it for permission prompts and channels, or move everything into the native module. *Recommendation: decide after the M2 spike.*
+6. **Speech recognition library** for ADR 0015. `expo-speech-recognition` is the candidate; confirm SDK 58 support and offline `hi-IN` before M3b.
+
+## Needed before beta (M5)
+
+7. **Name.** Munshi is "for now". Not yet checked: Play Store, trademark. Other shortlisted: Chaukas, Gharwise, Lifedesk. The package id stays `com.prashantdasari.munshi` whatever the display name becomes.
+8. **Repo rename** from `essential` to the final name. Cheap; GitHub redirects old URLs.
+9. **Hindi copy owner.** Who writes and reviews Hindi strings before launch.
+10. **Beta testers.** 20 to 50 people, at least 12 who'll stay opted in for 14 days.
+
+## v1.1
+
+11. **Sign-in method.** Google sign-in is free and already needed for Drive backup; phone OTP costs money per SMS. *Recommendation: Google sign-in.*
+12. **Escalation delivery** when a family member doesn't acknowledge: push via FCM to the backup person, or a WhatsApp prompt only. *Recommendation: FCM push; it's free.*
+
+## Decided 2 Dec 2026
+
+- Package id `com.prashantdasari.munshi` (ADR 0011).
+- Layout: `apps/mobile` + `packages/*` (ADR 0009).
+- Backup encryption: the user chooses Standard or Private (ADR 0014).
+- Quick add: English, Hindi and Hinglish, typed or spoken, in v1 (ADR 0015).
+- Privacy policy and beta landing page at `munshi.prashantdasari.com` (the maintainer's live domain is prashantdasari.com), on Cloudflare Pages.
+- Dependabot PRs #1 and #2 merged. Claude permissions list added to `.claude/settings.json`.

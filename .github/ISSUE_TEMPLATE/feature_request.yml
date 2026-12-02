@@ -1,5 +1,5 @@
 name: Feature request
-description: Suggest an idea or a new tool for the app
+description: Suggest something Munshi should keep track of, or a change to how it works
 labels: [enhancement]
 body:
   - type: textarea

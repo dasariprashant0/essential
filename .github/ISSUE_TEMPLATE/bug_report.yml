@@ -14,8 +14,8 @@ body:
     attributes:
       label: Steps to reproduce
       placeholder: |
-        1. Open Alarms
-        2. Set an alarm for ...
+        1. Open Today
+        2. Add ...
         3. ...
     validations:
       required: true
