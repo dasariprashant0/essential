@@ -1,0 +1,42 @@
+{
+  "id": "vehicle.service",
+  "version": 1,
+  "pack": "vehicle",
+  "name": { "en": "Vehicle service", "hi": "गाड़ी की सर्विस" },
+  "keywords": {
+    "en": ["service", "car service", "bike service", "maintenance", "oil change"],
+    "hi": ["सर्विस", "गाड़ी", "सर्विसिंग"]
+  },
+  "fields": [
+    {
+      "key": "vehicle",
+      "type": "text",
+      "label": { "en": "Vehicle number", "hi": "गाड़ी नंबर" },
+      "required": true,
+      "placeholder": "KA 05 MN 4821"
+    },
+    {
+      "key": "dueOn",
+      "type": "date",
+      "label": { "en": "Next service date", "hi": "अगली सर्विस की तारीख़" },
+      "required": true,
+      "role": "primaryDate"
+    },
+    { "key": "centre", "type": "phone", "label": { "en": "Service centre number", "hi": "सर्विस सेंटर नंबर" } },
+    {
+      "key": "odometer",
+      "type": "odometer",
+      "label": { "en": "Odometer at last service", "hi": "पिछली सर्विस पर किलोमीटर" },
+      "since": "1.1"
+    }
+  ],
+  "schedule": { "kind": "repeat", "rrule": "FREQ=MONTHLY;INTERVAL=6", "startFrom": "dueOn" },
+  "alerts": [
+    { "offset": { "days": -7 }, "level": "notify" },
+    { "offset": {}, "level": "notify" }
+  ],
+  "money": null,
+  "action": "done",
+  "title": { "en": "Service · {vehicle}", "hi": "सर्विस · {vehicle}" },
+  "summary": { "en": "Every 6 months", "hi": "हर 6 महीने" }
+}

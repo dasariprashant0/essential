@@ -1,0 +1,42 @@
+{
+  "id": "documents.licence_renewal",
+  "version": 1,
+  "pack": "documents",
+  "name": { "en": "Domain or software licence", "hi": "डोमेन या सॉफ़्टवेयर लाइसेंस" },
+  "keywords": {
+    "en": ["domain", "software", "licence", "license", "subscription", "renewal", "ssl"],
+    "hi": ["डोमेन", "सॉफ़्टवेयर", "लाइसेंस", "रिन्यूअल"]
+  },
+  "fields": [
+    {
+      "key": "what",
+      "type": "text",
+      "label": { "en": "Domain or software", "hi": "डोमेन या सॉफ़्टवेयर" },
+      "required": true,
+      "placeholder": "example.in"
+    },
+    {
+      "key": "expiresOn",
+      "type": "date",
+      "label": { "en": "Expires on", "hi": "समाप्ति तिथि" },
+      "required": true,
+      "role": "primaryDate"
+    },
+    {
+      "key": "amount",
+      "type": "money",
+      "label": { "en": "Renewal cost", "hi": "रिन्यूअल का ख़र्च" },
+      "role": "amount"
+    }
+  ],
+  "schedule": { "kind": "expiry", "from": "expiresOn", "renewEveryMonths": 12 },
+  "alerts": [
+    { "offset": { "days": -30 }, "level": "notify" },
+    { "offset": { "days": -7 }, "level": "notify" },
+    { "offset": { "days": -1 }, "level": "nag" }
+  ],
+  "money": { "direction": "pay", "from": "amount" },
+  "action": "renew",
+  "title": { "en": "{what} renewal", "hi": "{what} रिन्यूअल" },
+  "summary": { "en": "Expires {expiresOn:date}", "hi": "{expiresOn:date} को समाप्त" }
+}

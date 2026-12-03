@@ -20,14 +20,6 @@
     "count_other": "{{count}} things",
     "noneDue": "Nothing due"
   },
-  "money": {
-    "empty": "No bills or dues this month."
-  },
-  "you": {
-    "language": "Language",
-    "english": "English",
-    "hindi": "हिन्दी"
-  },
   "notFound": {
     "title": "This screen doesn't exist.",
     "home": "Go to Today"

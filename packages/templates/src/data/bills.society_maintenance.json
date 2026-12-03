@@ -1,0 +1,39 @@
+{
+  "id": "bills.society_maintenance",
+  "version": 1,
+  "pack": "bills",
+  "name": { "en": "Society maintenance", "hi": "सोसाइटी मेंटेनेंस" },
+  "keywords": { "en": ["society", "maintenance", "apartment", "rwa"], "hi": ["सोसाइटी", "मेंटेनेंस", "रखरखाव"] },
+  "fields": [
+    {
+      "key": "society",
+      "type": "text",
+      "label": { "en": "Society", "hi": "सोसाइटी" },
+      "placeholder": "Green Park Apartments"
+    },
+    {
+      "key": "firstDue",
+      "type": "date",
+      "label": { "en": "Next due date", "hi": "अगली देय तिथि" },
+      "required": true,
+      "role": "primaryDate"
+    },
+    {
+      "key": "amount",
+      "type": "money",
+      "label": { "en": "Maintenance", "hi": "मेंटेनेंस" },
+      "required": true,
+      "role": "amount"
+    },
+    { "key": "flat", "type": "text", "label": { "en": "Flat number", "hi": "फ़्लैट नंबर" }, "role": "reference" }
+  ],
+  "schedule": { "kind": "repeat", "rrule": "FREQ=MONTHLY", "startFrom": "firstDue" },
+  "alerts": [
+    { "offset": { "days": -3 }, "level": "notify" },
+    { "offset": {}, "level": "nag" }
+  ],
+  "money": { "direction": "pay", "from": "amount" },
+  "action": "paid",
+  "title": { "en": "Maintenance · {society}", "hi": "मेंटेनेंस · {society}" },
+  "summary": { "en": "{amount:money} every month", "hi": "हर महीने {amount:money}" }
+}

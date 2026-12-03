@@ -1,0 +1,49 @@
+{
+  "id": "bills.insurance_premium",
+  "version": 1,
+  "pack": "bills",
+  "name": { "en": "Insurance or LIC premium (yearly)", "hi": "बीमा या एलआईसी प्रीमियम (सालाना)" },
+  "keywords": {
+    "en": ["insurance", "lic", "premium", "life insurance", "policy", "yearly", "annual"],
+    "hi": ["बीमा", "एलआईसी", "प्रीमियम", "पॉलिसी", "सालाना"]
+  },
+  "fields": [
+    {
+      "key": "policy",
+      "type": "text",
+      "label": { "en": "Policy", "hi": "पॉलिसी" },
+      "required": true,
+      "placeholder": "LIC Jeevan Anand"
+    },
+    {
+      "key": "firstDue",
+      "type": "date",
+      "label": { "en": "Next premium date", "hi": "अगले प्रीमियम की तारीख़" },
+      "required": true,
+      "role": "primaryDate"
+    },
+    {
+      "key": "amount",
+      "type": "money",
+      "label": { "en": "Premium", "hi": "प्रीमियम" },
+      "required": true,
+      "role": "amount"
+    },
+    {
+      "key": "policyNo",
+      "type": "text",
+      "label": { "en": "Policy number", "hi": "पॉलिसी नंबर" },
+      "role": "reference"
+    }
+  ],
+  "schedule": { "kind": "repeat", "rrule": "FREQ=YEARLY", "startFrom": "firstDue" },
+  "alerts": [
+    { "offset": { "days": -30 }, "level": "notify" },
+    { "offset": { "days": -7 }, "level": "notify" },
+    { "offset": { "days": -1 }, "level": "nag" }
+  ],
+  "money": { "direction": "pay", "from": "amount" },
+  "action": "paid",
+  "title": { "en": "{policy} premium", "hi": "{policy} प्रीमियम" },
+  "summary": { "en": "{amount:money} every year", "hi": "हर साल {amount:money}" }
+}

@@ -1,0 +1,43 @@
+{
+  "id": "dates.travel",
+  "version": 1,
+  "pack": "dates",
+  "name": { "en": "Travel", "hi": "यात्रा" },
+  "keywords": {
+    "en": ["travel", "trip", "flight", "train", "bus", "journey"],
+    "hi": ["यात्रा", "सफ़र", "फ़्लाइट", "ट्रेन", "टिकट"]
+  },
+  "fields": [
+    {
+      "key": "trip",
+      "type": "text",
+      "label": { "en": "Trip", "hi": "यात्रा" },
+      "required": true,
+      "placeholder": "Train to Patna"
+    },
+    {
+      "key": "on",
+      "type": "date",
+      "label": { "en": "Departure date", "hi": "रवाना होने की तारीख़" },
+      "required": true,
+      "role": "primaryDate"
+    },
+    { "key": "at", "type": "time", "label": { "en": "Departure time", "hi": "रवाना होने का समय" } },
+    {
+      "key": "pnr",
+      "type": "text",
+      "label": { "en": "PNR or booking number", "hi": "पीएनआर या बुकिंग नंबर" },
+      "role": "reference"
+    }
+  ],
+  "schedule": { "kind": "once", "from": "on", "atFrom": "at" },
+  "alerts": [
+    { "offset": { "days": -2 }, "level": "notify" },
+    { "offset": { "days": -1 }, "at": "20:00", "level": "notify" },
+    { "offset": { "minutes": -180 }, "level": "ring" }
+  ],
+  "money": null,
+  "action": "done",
+  "title": { "en": "{trip}", "hi": "{trip}" },
+  "summary": { "en": "Leaves {on:date}", "hi": "{on:date} को रवाना" }
+}

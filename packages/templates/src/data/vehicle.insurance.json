@@ -1,0 +1,50 @@
+{
+  "id": "vehicle.insurance",
+  "version": 1,
+  "pack": "vehicle",
+  "name": { "en": "Vehicle insurance", "hi": "गाड़ी का बीमा" },
+  "keywords": {
+    "en": ["insurance", "car insurance", "bike insurance", "motor", "policy"],
+    "hi": ["बीमा", "इंश्योरेंस", "गाड़ी"]
+  },
+  "fields": [
+    {
+      "key": "vehicle",
+      "type": "text",
+      "label": { "en": "Vehicle number", "hi": "गाड़ी नंबर" },
+      "required": true,
+      "placeholder": "KA 05 MN 4821"
+    },
+    {
+      "key": "expiresOn",
+      "type": "date",
+      "label": { "en": "Policy ends on", "hi": "पॉलिसी ख़त्म होने की तारीख़" },
+      "required": true,
+      "role": "primaryDate"
+    },
+    {
+      "key": "insurer",
+      "type": "text",
+      "label": { "en": "Insurer", "hi": "बीमा कंपनी" },
+      "placeholder": "ICICI Lombard"
+    },
+    { "key": "amount", "type": "money", "label": { "en": "Premium", "hi": "प्रीमियम" }, "role": "amount" },
+    {
+      "key": "policyNo",
+      "type": "text",
+      "label": { "en": "Policy number", "hi": "पॉलिसी नंबर" },
+      "role": "reference"
+    }
+  ],
+  "schedule": { "kind": "expiry", "from": "expiresOn", "renewEveryMonths": 12 },
+  "alerts": [
+    { "offset": { "days": -30 }, "level": "notify" },
+    { "offset": { "days": -7 }, "level": "notify" },
+    { "offset": { "days": -1 }, "level": "nag" }
+  ],
+  "money": { "direction": "pay", "from": "amount" },
+  "action": "renew",
+  "title": { "en": "Insurance · {vehicle}", "hi": "बीमा · {vehicle}" },
+  "summary": { "en": "Expires {expiresOn:date}", "hi": "{expiresOn:date} को समाप्त" },
+  "onboarding": { "chip": true, "order": 45 }
+}

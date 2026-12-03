@@ -1,0 +1,43 @@
+{
+  "id": "documents.health_insurance",
+  "version": 1,
+  "pack": "documents",
+  "name": { "en": "Health insurance", "hi": "हेल्थ इंश्योरेंस" },
+  "keywords": {
+    "en": ["health insurance", "mediclaim", "medical", "policy", "renewal"],
+    "hi": ["हेल्थ इंश्योरेंस", "स्वास्थ्य बीमा", "मेडिक्लेम", "पॉलिसी"]
+  },
+  "fields": [
+    {
+      "key": "policy",
+      "type": "text",
+      "label": { "en": "Insurer and plan", "hi": "बीमा कंपनी और प्लान" },
+      "required": true,
+      "placeholder": "Star Health Family Optima"
+    },
+    {
+      "key": "expiresOn",
+      "type": "date",
+      "label": { "en": "Renewal due on", "hi": "रिन्यूअल की तारीख़" },
+      "required": true,
+      "role": "primaryDate"
+    },
+    { "key": "amount", "type": "money", "label": { "en": "Premium", "hi": "प्रीमियम" }, "role": "amount" },
+    {
+      "key": "policyNo",
+      "type": "text",
+      "label": { "en": "Policy number", "hi": "पॉलिसी नंबर" },
+      "role": "reference"
+    }
+  ],
+  "schedule": { "kind": "expiry", "from": "expiresOn", "renewEveryMonths": 12 },
+  "alerts": [
+    { "offset": { "days": -30 }, "level": "notify" },
+    { "offset": { "days": -7 }, "level": "notify" },
+    { "offset": { "days": -1 }, "level": "nag" }
+  ],
+  "money": { "direction": "pay", "from": "amount" },
+  "action": "renew",
+  "title": { "en": "Health insurance · {policy}", "hi": "हेल्थ इंश्योरेंस · {policy}" },
+  "summary": { "en": "Renew by {expiresOn:date}", "hi": "{expiresOn:date} तक रिन्यू करें" }
+}

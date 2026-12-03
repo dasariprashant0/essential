@@ -1,0 +1,32 @@
+{
+  "id": "home.gas_cylinder",
+  "version": 1,
+  "pack": "home",
+  "name": { "en": "Gas cylinder booking", "hi": "गैस सिलेंडर बुकिंग" },
+  "keywords": {
+    "en": ["gas", "cylinder", "lpg", "booking", "indane", "hp", "bharat gas"],
+    "hi": ["गैस", "सिलेंडर", "एलपीजी", "बुकिंग"]
+  },
+  "fields": [
+    {
+      "key": "nextOn",
+      "type": "date",
+      "label": { "en": "Book next on", "hi": "अगली बुकिंग की तारीख़" },
+      "required": true,
+      "role": "primaryDate"
+    },
+    { "key": "distributor", "type": "phone", "label": { "en": "Gas agency number", "hi": "गैस एजेंसी नंबर" } },
+    {
+      "key": "consumerNo",
+      "type": "text",
+      "label": { "en": "Consumer number", "hi": "उपभोक्ता नंबर" },
+      "role": "reference"
+    }
+  ],
+  "schedule": { "kind": "repeat", "rrule": "FREQ=MONTHLY;INTERVAL=2", "startFrom": "nextOn" },
+  "alerts": [{ "offset": {}, "level": "notify" }],
+  "money": null,
+  "action": "done",
+  "title": { "en": "Book gas cylinder", "hi": "गैस सिलेंडर बुक करें" },
+  "summary": { "en": "Every 2 months", "hi": "हर 2 महीने" }
+}

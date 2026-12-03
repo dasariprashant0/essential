@@ -1,0 +1,50 @@
+{
+  "id": "bills.emi",
+  "version": 1,
+  "pack": "bills",
+  "name": { "en": "EMI", "hi": "ईएमआई" },
+  "keywords": {
+    "en": ["emi", "loan", "home loan", "car loan", "instalment"],
+    "hi": ["ईएमआई", "लोन", "किस्त", "क़र्ज़"]
+  },
+  "fields": [
+    {
+      "key": "lender",
+      "type": "text",
+      "label": { "en": "Loan", "hi": "लोन" },
+      "required": true,
+      "placeholder": "SBI home loan"
+    },
+    {
+      "key": "firstDue",
+      "type": "date",
+      "label": { "en": "Next EMI date", "hi": "अगली ईएमआई की तारीख़" },
+      "required": true,
+      "role": "primaryDate"
+    },
+    {
+      "key": "amount",
+      "type": "money",
+      "label": { "en": "EMI amount", "hi": "ईएमआई राशि" },
+      "required": true,
+      "role": "amount"
+    },
+    { "key": "lastEmi", "type": "date", "label": { "en": "Last EMI date", "hi": "आख़िरी ईएमआई की तारीख़" } },
+    {
+      "key": "loanNo",
+      "type": "text",
+      "label": { "en": "Loan account number", "hi": "लोन खाता नंबर" },
+      "role": "reference"
+    }
+  ],
+  "schedule": { "kind": "repeat", "rrule": "FREQ=MONTHLY", "startFrom": "firstDue", "untilFrom": "lastEmi" },
+  "alerts": [
+    { "offset": { "days": -3 }, "level": "notify" },
+    { "offset": { "days": -1 }, "level": "nag" }
+  ],
+  "money": { "direction": "pay", "from": "amount" },
+  "action": "paid",
+  "title": { "en": "{lender} EMI", "hi": "{lender} ईएमआई" },
+  "summary": { "en": "{amount:money} every month", "hi": "हर महीने {amount:money}" },
+  "onboarding": { "chip": true, "order": 32 }
+}

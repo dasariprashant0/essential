@@ -1,0 +1,45 @@
+{
+  "id": "documents.visa",
+  "version": 1,
+  "pack": "documents",
+  "name": { "en": "Visa", "hi": "वीज़ा" },
+  "keywords": { "en": ["visa", "travel", "abroad", "residence"], "hi": ["वीज़ा", "विदेश"] },
+  "fields": [
+    {
+      "key": "holder",
+      "type": "text",
+      "label": { "en": "Whose visa", "hi": "किसका वीज़ा" },
+      "required": true
+    },
+    {
+      "key": "country",
+      "type": "text",
+      "label": { "en": "Country", "hi": "देश" },
+      "required": true,
+      "placeholder": "UAE"
+    },
+    {
+      "key": "expiresOn",
+      "type": "date",
+      "label": { "en": "Expires on", "hi": "समाप्ति तिथि" },
+      "required": true,
+      "role": "primaryDate"
+    },
+    {
+      "key": "number",
+      "type": "text",
+      "label": { "en": "Visa number", "hi": "वीज़ा नंबर" },
+      "role": "reference"
+    }
+  ],
+  "schedule": { "kind": "expiry", "from": "expiresOn" },
+  "alerts": [
+    { "offset": { "days": -90 }, "level": "notify" },
+    { "offset": { "days": -30 }, "level": "notify" },
+    { "offset": { "days": -7 }, "level": "nag" }
+  ],
+  "money": null,
+  "action": "renew",
+  "title": { "en": "{country} visa · {holder}", "hi": "{country} वीज़ा · {holder}" },
+  "summary": { "en": "Expires {expiresOn:date}", "hi": "{expiresOn:date} को समाप्त" }
+}

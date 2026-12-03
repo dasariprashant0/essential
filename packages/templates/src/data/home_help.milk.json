@@ -1,0 +1,32 @@
+{
+  "id": "home_help.milk",
+  "version": 1,
+  "pack": "home_help",
+  "name": { "en": "Milk", "hi": "दूध" },
+  "keywords": { "en": ["milk", "doodh", "milkman", "delivery"], "hi": ["दूध", "दूधवाला"] },
+  "fields": [
+    {
+      "key": "person",
+      "type": "person",
+      "label": { "en": "Milkman", "hi": "दूधवाले" },
+      "role": "counterparty"
+    },
+    {
+      "key": "rate",
+      "type": "money",
+      "label": { "en": "Price per packet", "hi": "एक पैकेट का दाम" },
+      "required": true,
+      "role": "amount"
+    },
+    { "key": "quantity", "type": "number", "label": { "en": "Packets a day", "hi": "रोज़ कितने पैकेट" } },
+    { "key": "at", "type": "time", "label": { "en": "Usually comes at", "hi": "आम तौर पर आते हैं" } }
+  ],
+  "schedule": { "kind": "daily_service", "days": ["MO", "TU", "WE", "TH", "FR", "SA", "SU"], "atFrom": "at" },
+  "alerts": [{ "offset": {}, "at": "20:00", "level": "quiet" }],
+  "money": { "direction": "pay", "from": "rate" },
+  "action": "checkin",
+  "checkin": { "options": ["delivered", "skipped"] },
+  "title": { "en": "Milk", "hi": "दूध" },
+  "summary": { "en": "{rate:money} a packet", "hi": "{rate:money} प्रति पैकेट" },
+  "onboarding": { "chip": true, "order": 65 }
+}

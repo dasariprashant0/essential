@@ -1,0 +1,36 @@
+{
+  "id": "bills.ott_subscription",
+  "version": 1,
+  "pack": "bills",
+  "name": { "en": "OTT subscription (monthly)", "hi": "ओटीटी सब्सक्रिप्शन (महीने का)" },
+  "keywords": {
+    "en": ["ott", "subscription", "netflix", "hotstar", "prime", "spotify", "renewal"],
+    "hi": ["ओटीटी", "सब्सक्रिप्शन", "नेटफ़्लिक्स", "हॉटस्टार"]
+  },
+  "fields": [
+    {
+      "key": "service",
+      "type": "text",
+      "label": { "en": "Service", "hi": "सर्विस" },
+      "required": true,
+      "placeholder": "Netflix"
+    },
+    {
+      "key": "firstDue",
+      "type": "date",
+      "label": { "en": "Next renewal date", "hi": "अगले रिन्यूअल की तारीख़" },
+      "required": true,
+      "role": "primaryDate"
+    },
+    { "key": "amount", "type": "money", "label": { "en": "Price", "hi": "क़ीमत" }, "role": "amount" }
+  ],
+  "schedule": { "kind": "repeat", "rrule": "FREQ=MONTHLY", "startFrom": "firstDue" },
+  "alerts": [
+    { "offset": { "days": -3 }, "level": "notify" },
+    { "offset": { "days": -1 }, "level": "notify" }
+  ],
+  "money": { "direction": "pay", "from": "amount" },
+  "action": "paid",
+  "title": { "en": "{service} subscription", "hi": "{service} सब्सक्रिप्शन" },
+  "summary": { "en": "Renews {firstDue:date}", "hi": "{firstDue:date} को रिन्यू" }
+}
