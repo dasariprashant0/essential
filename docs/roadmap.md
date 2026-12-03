@@ -11,7 +11,7 @@ Goal: the repo shape that every later milestone assumes.
 - [x] Prettier, `no-restricted-imports` layering rules, Vitest in `packages/*`, CI runs `test` alongside typecheck and lint.
 - [x] i18n wiring (`i18next`, `expo-localization`), `en` and `hi` resource files, parity check in CI.
 - [x] `packages/ui` theme provider reading `packages/ui/vendor/monoline/native.json`; DM Mono, Space Mono and a Devanagari font embedded via the `expo-font` plugin.
-- [ ] `eas init`, first development build installed on the maintainer's phone.
+- [x] `eas init`, first EAS build (preview profile) installed on the maintainer's phone.
 - [x] Brand assets: icon master, adaptive layers, notification glyph, splash.
 
 Exit: `npm run check` and tests pass in CI; dev build with the Munshi icon opens to an empty four-tab shell in English and Hindi.

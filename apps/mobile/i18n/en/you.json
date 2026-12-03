@@ -22,5 +22,36 @@
     "title": "About",
     "version": "Version {{version}}",
     "local": "Everything stays on this phone. No account, no ads."
+  },
+  "alarmCheck": {
+    "title": "Alarm check",
+    "link": "Alarm check",
+    "linkHelp": "If an alarm didn't ring, start here.",
+    "native": "Native alarms are on.",
+    "interim": "This build has no native alarms, so alarms only arrive as notifications. Install the preview build.",
+    "lastError": "Last error",
+    "testRing": "Test ring in 10 seconds",
+    "testHelp": "Lock the phone after tapping. It should ring on the alarm volume.",
+    "testTitle": "Test alarm",
+    "testBody": "If you hear this, alarms work.",
+    "testBooked": "Booked ({{mode}}). Lock the phone now.",
+    "permissions": "Permissions",
+    "ok": "OK",
+    "fix": "Fix",
+    "open": "Open",
+    "perm": {
+      "notifications": "Notifications",
+      "exactAlarm": "Alarms and reminders",
+      "fullScreenIntent": "Full-screen alarm",
+      "batteryUnrestricted": "Battery: no restrictions",
+      "ringChannelEnabled": "Alarm sound channel",
+      "autostart": "Autostart"
+    },
+    "autostartHelp": "Xiaomi, Vivo, iQOO and Oppo stop alarms of apps without autostart. Turn it on for Munshi.",
+    "booked_one": "{{count}} alarm booked",
+    "booked_other": "{{count}} alarms booked",
+    "none": "Nothing booked with Android.",
+    "replan": "Book again now",
+    "replanned": "Booked again."
   }
 }

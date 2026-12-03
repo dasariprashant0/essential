@@ -17,6 +17,16 @@ import { alarms, nativeAlarms } from './alarms';
 
 let running: Promise<unknown> = Promise.resolve();
 
+/** The last planner or alarm-sync failure, shown on the alarm check screen. Cleared by the next good run. */
+export let lastAlarmError: { at: number; message: string } | null = null;
+
+function fail(where: string) {
+  return (e: unknown) => {
+    lastAlarmError = { at: Date.now(), message: `${where}: ${e instanceof Error ? e.message : String(e)}` };
+    console.warn(where, e);
+  };
+}
+
 /** Runs the planner. Calls are queued so two runs never diff against the same OS state. */
 export function replan(db: Db): Promise<void> {
   const locale = (i18n.language === 'hi' ? 'hi' : 'en') as Locale;
@@ -29,7 +39,9 @@ export function replan(db: Db): Promise<void> {
       }),
     }),
   );
-  running = next.catch((e: unknown) => console.warn('planner failed', e));
+  running = next.then(() => {
+    lastAlarmError = null;
+  }, fail('planner failed'));
   return next.then(() => undefined);
 }
 
@@ -51,7 +63,7 @@ export function syncAlarms(db: Db, ctx: WriteContext): Promise<void> {
   const next = running.then(async () => {
     if (nativeAlarms) await applyAlarmEvents(db, ctx, alarms, await nativeAlarms.consumeFireEvents());
   });
-  running = next.catch((e: unknown) => console.warn('alarm events failed', e));
+  running = next.catch(fail('alarm events failed'));
   return next.then(() => replan(db));
 }
 

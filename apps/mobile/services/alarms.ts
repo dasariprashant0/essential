@@ -8,6 +8,8 @@ import {
   requestInterimPermission,
   type Alarms,
 } from '@munshi/alarms';
+
+export type { OemProfile, PermissionKind, PermissionState } from '@munshi/alarms';
 import type { AlarmsPort } from '@munshi/core';
 import * as Notifications from 'expo-notifications';
 
