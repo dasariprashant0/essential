@@ -8,7 +8,7 @@ import { useTranslation } from 'react-i18next';
 import { AppState, useColorScheme } from 'react-native';
 
 import { DbContext, openAppDb, type AppDb } from '@/db';
-import { replan } from '@/services/planner';
+import { replan, syncAlarms, watchAlarms } from '@/services/planner';
 import { Text, ThemeProvider, themeForScheme } from '@munshi/ui';
 
 export { ErrorBoundary } from 'expo-router';
@@ -33,11 +33,15 @@ export default function RootLayout() {
   useEffect(() => {
     SplashScreen.hideAsync();
     if (appDb instanceof Error) return;
-    void replan(appDb.db);
+    void syncAlarms(appDb.db, appDb.ctx);
     const sub = AppState.addEventListener('change', (s) => {
-      if (s === 'active') void replan(appDb.db);
+      if (s === 'active') void syncAlarms(appDb.db, appDb.ctx);
     });
-    return () => sub.remove();
+    const unwatch = watchAlarms(appDb.db, appDb.ctx);
+    return () => {
+      sub.remove();
+      unwatch();
+    };
   }, [appDb]);
 
   // Replan on language change so notification text follows the app language.

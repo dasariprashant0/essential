@@ -2,11 +2,18 @@
 // always match the database (docs/architecture/overview.md#the-scheduling-pipeline).
 
 import { formatDate, type Locale } from '@munshi/core';
-import { answerOccurrence, runPlanner, type Db, type NewRow, type WriteContext } from '@munshi/db';
+import {
+  answerOccurrence,
+  applyAlarmEvents,
+  runPlanner,
+  type Db,
+  type NewRow,
+  type WriteContext,
+} from '@munshi/db';
 
 import i18n from '@/i18n';
 
-import { alarms } from './alarms';
+import { alarms, nativeAlarms } from './alarms';
 
 let running: Promise<unknown> = Promise.resolve();
 
@@ -34,4 +41,22 @@ export async function answer(
 ): Promise<void> {
   await answerOccurrence(db, ctx, alarms, entry);
   await replan(db);
+}
+
+/**
+ * Applies what the alarms module recorded while the app wasn't looking (fires, Stop, Mark done, missed
+ * while off), then replans. Run on open and on resume.
+ */
+export function syncAlarms(db: Db, ctx: WriteContext): Promise<void> {
+  const next = running.then(async () => {
+    if (nativeAlarms) await applyAlarmEvents(db, ctx, alarms, await nativeAlarms.consumeFireEvents());
+  });
+  running = next.catch((e: unknown) => console.warn('alarm events failed', e));
+  return next.then(() => replan(db));
+}
+
+/** Live events while the app is up, so a nag fired in the foreground chains at once. */
+export function watchAlarms(db: Db, ctx: WriteContext): () => void {
+  if (!nativeAlarms) return () => {};
+  return nativeAlarms.onEvent(() => void syncAlarms(db, ctx));
 }
