@@ -8,6 +8,8 @@ const VARIANT = (process.env.APP_VARIANT ?? 'development') as Variant;
 
 // Decided 2 Dec 2026. PERMANENT once uploaded to Google Play. See docs/decisions/0011-name-and-package-id.md.
 const PACKAGE_ID = 'com.prashantdasari.munshi';
+// Not secret; defaults let builds work without .env.local (docs/engineering/config.md).
+const EAS_PROJECT_ID = process.env.EAS_PROJECT_ID ?? '171414c8-6002-4265-8703-f027f9e4f0b0';
 
 const VARIANTS: Record<Variant, { name: string; packageSuffix: string; scheme: string }> = {
   development: { name: 'Munshi (Dev)', packageSuffix: '.dev', scheme: 'munshi-dev' },
@@ -31,7 +33,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   ...config,
   name: v.name,
   slug: 'munshi',
-  owner: process.env.EXPO_OWNER || undefined,
+  owner: process.env.EXPO_OWNER || 'dasariprashant0',
   version: '0.1.0',
   orientation: 'portrait',
   icon: './assets/images/icon.png',
@@ -72,6 +74,6 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   },
   extra: {
     variant: VARIANT,
-    eas: process.env.EAS_PROJECT_ID ? { projectId: process.env.EAS_PROJECT_ID } : undefined,
+    eas: { projectId: EAS_PROJECT_ID },
   },
 });
