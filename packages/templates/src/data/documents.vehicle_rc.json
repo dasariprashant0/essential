@@ -1,0 +1,36 @@
+{
+  "id": "documents.vehicle_rc",
+  "version": 1,
+  "pack": "documents",
+  "name": { "en": "Vehicle RC", "hi": "गाड़ी की आरसी" },
+  "keywords": {
+    "en": ["rc", "registration", "vehicle", "car", "bike", "renewal"],
+    "hi": ["आरसी", "रजिस्ट्रेशन", "गाड़ी"]
+  },
+  "fields": [
+    {
+      "key": "vehicle",
+      "type": "text",
+      "label": { "en": "Vehicle number", "hi": "गाड़ी नंबर" },
+      "required": true,
+      "placeholder": "KA 05 MN 4821"
+    },
+    {
+      "key": "expiresOn",
+      "type": "date",
+      "label": { "en": "RC valid till", "hi": "आरसी कब तक मान्य" },
+      "required": true,
+      "role": "primaryDate"
+    }
+  ],
+  "schedule": { "kind": "expiry", "from": "expiresOn" },
+  "alerts": [
+    { "offset": { "days": -60 }, "level": "notify" },
+    { "offset": { "days": -30 }, "level": "notify" },
+    { "offset": { "days": -7 }, "level": "nag" }
+  ],
+  "money": null,
+  "action": "renew",
+  "title": { "en": "RC · {vehicle}", "hi": "आरसी · {vehicle}" },
+  "summary": { "en": "Expires {expiresOn:date}", "hi": "{expiresOn:date} को समाप्त" }
+}

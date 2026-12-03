@@ -1,0 +1,28 @@
+{
+  "id": "vehicle.fastag",
+  "version": 1,
+  "pack": "vehicle",
+  "name": { "en": "FASTag top-up", "hi": "फ़ास्टैग टॉप-अप" },
+  "keywords": { "en": ["fastag", "toll", "top-up", "recharge"], "hi": ["फ़ास्टैग", "टोल", "रिचार्ज", "टॉप-अप"] },
+  "fields": [
+    {
+      "key": "vehicle",
+      "type": "text",
+      "label": { "en": "Vehicle number", "hi": "गाड़ी नंबर" },
+      "required": true,
+      "placeholder": "KA 05 MN 4821"
+    },
+    {
+      "key": "amount",
+      "type": "money",
+      "label": { "en": "Usual top-up", "hi": "आम टॉप-अप" },
+      "role": "amount"
+    }
+  ],
+  "schedule": { "kind": "repeat", "rrule": "FREQ=MONTHLY" },
+  "alerts": [{ "offset": {}, "level": "notify" }],
+  "money": { "direction": "pay", "from": "amount" },
+  "action": "paid",
+  "title": { "en": "FASTag · {vehicle}", "hi": "फ़ास्टैग · {vehicle}" },
+  "summary": { "en": "Check the balance every month", "hi": "हर महीने बैलेंस देखें" }
+}

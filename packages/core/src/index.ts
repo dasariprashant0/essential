@@ -14,3 +14,5 @@ export * from './template';
 export * from './item';
 export * from './planner';
 export * from './agenda';
+export * from './salary';
+export * from './nudge';

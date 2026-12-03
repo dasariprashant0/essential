@@ -1,0 +1,31 @@
+{
+  "id": "home_help.newspaper",
+  "version": 1,
+  "pack": "home_help",
+  "name": { "en": "Newspaper", "hi": "अख़बार" },
+  "keywords": { "en": ["newspaper", "paper", "akhbar", "delivery"], "hi": ["अख़बार", "पेपर", "पेपरवाला"] },
+  "fields": [
+    {
+      "key": "person",
+      "type": "person",
+      "label": { "en": "Paperwala", "hi": "अख़बार वाले" },
+      "role": "counterparty"
+    },
+    {
+      "key": "rate",
+      "type": "money",
+      "label": { "en": "Price per paper", "hi": "एक अख़बार का दाम" },
+      "required": true,
+      "role": "amount"
+    },
+    { "key": "quantity", "type": "number", "label": { "en": "Papers a day", "hi": "रोज़ कितने अख़बार" } },
+    { "key": "at", "type": "time", "label": { "en": "Usually comes at", "hi": "आम तौर पर आते हैं" } }
+  ],
+  "schedule": { "kind": "daily_service", "days": ["MO", "TU", "WE", "TH", "FR", "SA", "SU"], "atFrom": "at" },
+  "alerts": [{ "offset": {}, "at": "20:00", "level": "quiet" }],
+  "money": { "direction": "pay", "from": "rate" },
+  "action": "checkin",
+  "checkin": { "options": ["delivered", "skipped"] },
+  "title": { "en": "Newspaper", "hi": "अख़बार" },
+  "summary": { "en": "{rate:money} a paper", "hi": "{rate:money} प्रति अख़बार" }
+}

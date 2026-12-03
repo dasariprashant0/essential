@@ -1,0 +1,36 @@
+{
+  "id": "dates.countdown",
+  "version": 1,
+  "pack": "dates",
+  "name": { "en": "Countdown", "hi": "उलटी गिनती" },
+  "keywords": {
+    "en": ["countdown", "days left", "event", "trip", "wedding"],
+    "hi": ["उलटी गिनती", "कितने दिन बाकी", "शादी"]
+  },
+  "fields": [
+    {
+      "key": "label",
+      "type": "text",
+      "label": { "en": "Counting down to", "hi": "किसकी उलटी गिनती" },
+      "required": true,
+      "placeholder": "Goa trip"
+    },
+    {
+      "key": "on",
+      "type": "date",
+      "label": { "en": "Date", "hi": "तारीख़" },
+      "required": true,
+      "role": "primaryDate"
+    }
+  ],
+  "schedule": { "kind": "once", "from": "on" },
+  "alerts": [
+    { "offset": { "days": -30 }, "level": "notify" },
+    { "offset": { "days": -7 }, "level": "notify" },
+    { "offset": {}, "at": "08:00", "level": "notify" }
+  ],
+  "money": null,
+  "action": "done",
+  "title": { "en": "{label}", "hi": "{label}" },
+  "summary": { "en": "Counting down to {on:date}", "hi": "{on:date} तक उलटी गिनती" }
+}

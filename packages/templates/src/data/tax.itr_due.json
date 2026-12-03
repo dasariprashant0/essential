@@ -1,0 +1,24 @@
+{
+  "id": "tax.itr_due",
+  "version": 1,
+  "pack": "tax",
+  "name": { "en": "ITR due date", "hi": "आईटीआर की आख़िरी तारीख़" },
+  "keywords": {
+    "en": ["itr", "income tax return", "tax return", "filing"],
+    "hi": ["आईटीआर", "इनकम टैक्स रिटर्न", "रिटर्न"]
+  },
+  "fields": [{ "key": "name", "type": "text", "label": { "en": "Whose return", "hi": "किसका रिटर्न" } }],
+  "schedule": { "kind": "repeat", "rrule": "FREQ=YEARLY;BYMONTH=7;BYMONTHDAY=31" },
+  "alerts": [
+    { "offset": { "days": -30 }, "level": "notify" },
+    { "offset": { "days": -7 }, "level": "notify" },
+    { "offset": { "days": -1 }, "level": "nag" }
+  ],
+  "money": null,
+  "action": "done",
+  "title": { "en": "ITR due · {name}", "hi": "आईटीआर की आख़िरी तारीख़ · {name}" },
+  "summary": {
+    "en": "31 Jul every year, unless extended or audited",
+    "hi": "हर साल 31 जुलाई, जब तक बढ़ाई न जाए या ऑडिट न हो"
+  }
+}

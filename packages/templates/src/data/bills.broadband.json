@@ -1,0 +1,44 @@
+{
+  "id": "bills.broadband",
+  "version": 1,
+  "pack": "bills",
+  "name": { "en": "Broadband", "hi": "ब्रॉडबैंड" },
+  "keywords": { "en": ["broadband", "wifi", "internet", "fibre"], "hi": ["ब्रॉडबैंड", "वाईफ़ाई", "इंटरनेट"] },
+  "fields": [
+    {
+      "key": "provider",
+      "type": "text",
+      "label": { "en": "Provider", "hi": "कंपनी" },
+      "required": true,
+      "placeholder": "Airtel Xstream"
+    },
+    {
+      "key": "firstDue",
+      "type": "date",
+      "label": { "en": "Next due date", "hi": "अगली देय तिथि" },
+      "required": true,
+      "role": "primaryDate"
+    },
+    {
+      "key": "amount",
+      "type": "money",
+      "label": { "en": "Usual amount", "hi": "आम राशि" },
+      "role": "amount"
+    },
+    {
+      "key": "accountNo",
+      "type": "text",
+      "label": { "en": "Account ID", "hi": "अकाउंट आईडी" },
+      "role": "reference"
+    }
+  ],
+  "schedule": { "kind": "repeat", "rrule": "FREQ=MONTHLY", "startFrom": "firstDue" },
+  "alerts": [
+    { "offset": { "days": -3 }, "level": "notify" },
+    { "offset": { "days": -1 }, "level": "nag" }
+  ],
+  "money": { "direction": "pay", "from": "amount" },
+  "action": "paid",
+  "title": { "en": "{provider} broadband", "hi": "{provider} ब्रॉडबैंड" },
+  "summary": { "en": "Due {firstDue:date}", "hi": "{firstDue:date} तक देय" }
+}

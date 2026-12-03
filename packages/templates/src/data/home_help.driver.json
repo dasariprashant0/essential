@@ -1,0 +1,31 @@
+{
+  "id": "home_help.driver",
+  "version": 1,
+  "pack": "home_help",
+  "name": { "en": "Driver", "hi": "ड्राइवर" },
+  "keywords": { "en": ["driver", "chauffeur", "attendance", "salary"], "hi": ["ड्राइवर", "हाज़िरी", "तनख़्वाह"] },
+  "fields": [
+    {
+      "key": "person",
+      "type": "person",
+      "label": { "en": "Name", "hi": "नाम" },
+      "required": true,
+      "role": "counterparty"
+    },
+    {
+      "key": "salary",
+      "type": "money",
+      "label": { "en": "Monthly salary", "hi": "महीने की तनख़्वाह" },
+      "required": true,
+      "role": "amount"
+    },
+    { "key": "at", "type": "time", "label": { "en": "Usually comes at", "hi": "आम तौर पर आते हैं" } }
+  ],
+  "schedule": { "kind": "daily_service", "days": ["MO", "TU", "WE", "TH", "FR", "SA"], "atFrom": "at" },
+  "alerts": [{ "offset": {}, "at": "20:00", "level": "quiet" }],
+  "money": { "direction": "pay", "from": "salary" },
+  "action": "checkin",
+  "checkin": { "options": ["came", "half_day", "leave", "holiday"] },
+  "title": { "en": "Driver", "hi": "ड्राइवर" },
+  "summary": { "en": "{salary:money} a month", "hi": "{salary:money} महीना" }
+}

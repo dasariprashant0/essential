@@ -1,0 +1,37 @@
+{
+  "id": "bills.mobile_postpaid",
+  "version": 1,
+  "pack": "bills",
+  "name": { "en": "Mobile postpaid bill", "hi": "मोबाइल पोस्टपेड बिल" },
+  "keywords": {
+    "en": ["mobile", "postpaid", "phone bill", "jio", "airtel", "vi"],
+    "hi": ["मोबाइल", "पोस्टपेड", "फ़ोन बिल"]
+  },
+  "fields": [
+    {
+      "key": "number",
+      "type": "phone",
+      "label": { "en": "Mobile number", "hi": "मोबाइल नंबर" },
+      "required": true,
+      "role": "reference"
+    },
+    { "key": "operator", "type": "text", "label": { "en": "Operator", "hi": "ऑपरेटर" }, "placeholder": "Jio" },
+    {
+      "key": "firstDue",
+      "type": "date",
+      "label": { "en": "Next due date", "hi": "अगली देय तिथि" },
+      "required": true,
+      "role": "primaryDate"
+    },
+    { "key": "amount", "type": "money", "label": { "en": "Usual amount", "hi": "आम राशि" }, "role": "amount" }
+  ],
+  "schedule": { "kind": "repeat", "rrule": "FREQ=MONTHLY", "startFrom": "firstDue" },
+  "alerts": [
+    { "offset": { "days": -3 }, "level": "notify" },
+    { "offset": { "days": -1 }, "level": "nag" }
+  ],
+  "money": { "direction": "pay", "from": "amount" },
+  "action": "paid",
+  "title": { "en": "Mobile bill · {operator}", "hi": "मोबाइल बिल · {operator}" },
+  "summary": { "en": "Due {firstDue:date}", "hi": "{firstDue:date} तक देय" }
+}

@@ -48,11 +48,16 @@ describe('bundled templates', () => {
 
   it('has unique ids', () => {
     expect(new Set(templates.map((t) => t.id)).size).toBe(templates.length);
-    expect(templates.length).toBeGreaterThanOrEqual(10);
+    expect(templates.length).toBeGreaterThanOrEqual(40);
   });
 
   it('covers every v1 pack', () => {
     expect(new Set(templates.map((t) => t.pack))).toEqual(packIds);
+  });
+
+  it.each(packs.map((p) => [p.id] as const))('pack %s has enough templates', (id) => {
+    const count = templates.filter((t) => t.pack === id).length;
+    expect(count).toBeGreaterThanOrEqual(id === 'lent' ? 2 : 3);
   });
 
   it.each(templates.map((t) => [t.id, t] as const))('%s passes the checks', (_, t) => {

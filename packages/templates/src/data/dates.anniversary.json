@@ -1,0 +1,34 @@
+{
+  "id": "dates.anniversary",
+  "version": 1,
+  "pack": "dates",
+  "name": { "en": "Anniversary", "hi": "सालगिरह" },
+  "keywords": {
+    "en": ["anniversary", "wedding anniversary"],
+    "hi": ["सालगिरह", "शादी की सालगिरह", "एनिवर्सरी"]
+  },
+  "fields": [
+    {
+      "key": "name",
+      "type": "text",
+      "label": { "en": "Whose anniversary", "hi": "किसकी सालगिरह" },
+      "required": true,
+      "placeholder": "Mummy and Papa"
+    },
+    {
+      "key": "date",
+      "type": "date",
+      "label": { "en": "Date", "hi": "तारीख़" },
+      "required": true,
+      "role": "primaryDate"
+    }
+  ],
+  "schedule": { "kind": "repeat", "rrule": "FREQ=YEARLY", "startFrom": "date" },
+  "alerts": [
+    { "offset": { "days": -1 }, "at": "20:00", "level": "notify" },
+    { "offset": {}, "at": "08:00", "level": "notify" }
+  ],
+  "money": null,
+  "action": "none",
+  "title": { "en": "{name}'s anniversary", "hi": "{name} की सालगिरह" }
+}

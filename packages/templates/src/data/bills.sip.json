@@ -1,0 +1,45 @@
+{
+  "id": "bills.sip",
+  "version": 1,
+  "pack": "bills",
+  "name": { "en": "SIP", "hi": "एसआईपी" },
+  "keywords": {
+    "en": ["sip", "mutual fund", "investment", "auto debit"],
+    "hi": ["एसआईपी", "म्यूचुअल फ़ंड", "निवेश"]
+  },
+  "fields": [
+    {
+      "key": "fund",
+      "type": "text",
+      "label": { "en": "Fund", "hi": "फ़ंड" },
+      "required": true,
+      "placeholder": "Parag Parikh Flexi Cap"
+    },
+    {
+      "key": "firstDue",
+      "type": "date",
+      "label": { "en": "Next SIP date", "hi": "अगली एसआईपी की तारीख़" },
+      "required": true,
+      "role": "primaryDate"
+    },
+    {
+      "key": "amount",
+      "type": "money",
+      "label": { "en": "SIP amount", "hi": "एसआईपी राशि" },
+      "required": true,
+      "role": "amount"
+    },
+    {
+      "key": "folio",
+      "type": "text",
+      "label": { "en": "Folio number", "hi": "फ़ोलियो नंबर" },
+      "role": "reference"
+    }
+  ],
+  "schedule": { "kind": "repeat", "rrule": "FREQ=MONTHLY", "startFrom": "firstDue" },
+  "alerts": [{ "offset": { "days": -2 }, "level": "notify" }],
+  "money": { "direction": "pay", "from": "amount" },
+  "action": "paid",
+  "title": { "en": "{fund} SIP", "hi": "{fund} एसआईपी" },
+  "summary": { "en": "{amount:money} every month", "hi": "हर महीने {amount:money}" }
+}

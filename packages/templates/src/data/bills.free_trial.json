@@ -1,0 +1,44 @@
+{
+  "id": "bills.free_trial",
+  "version": 1,
+  "pack": "bills",
+  "name": { "en": "Free trial ending", "hi": "फ़्री ट्रायल ख़त्म" },
+  "keywords": {
+    "en": ["free trial", "trial", "cancel", "subscription"],
+    "hi": ["फ़्री ट्रायल", "ट्रायल", "रद्द", "सब्सक्रिप्शन"]
+  },
+  "fields": [
+    {
+      "key": "service",
+      "type": "text",
+      "label": { "en": "Service", "hi": "सर्विस" },
+      "required": true,
+      "placeholder": "YouTube Premium"
+    },
+    {
+      "key": "endsOn",
+      "type": "date",
+      "label": { "en": "Trial ends on", "hi": "ट्रायल ख़त्म होने की तारीख़" },
+      "required": true,
+      "role": "primaryDate"
+    },
+    {
+      "key": "amount",
+      "type": "money",
+      "label": { "en": "Charge after the trial", "hi": "ट्रायल के बाद कटने वाली राशि" },
+      "role": "amount"
+    }
+  ],
+  "schedule": { "kind": "once", "from": "endsOn" },
+  "alerts": [
+    { "offset": { "days": -3 }, "level": "notify" },
+    { "offset": { "days": -1 }, "level": "nag" }
+  ],
+  "money": null,
+  "action": "done",
+  "title": { "en": "{service} trial ends", "hi": "{service} ट्रायल ख़त्म" },
+  "summary": {
+    "en": "Cancel before {endsOn:date} if you don't want it",
+    "hi": "नहीं चाहिए तो {endsOn:date} से पहले रद्द करें"
+  }
+}

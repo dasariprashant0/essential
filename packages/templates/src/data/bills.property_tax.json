@@ -1,0 +1,47 @@
+{
+  "id": "bills.property_tax",
+  "version": 1,
+  "pack": "bills",
+  "name": { "en": "Property tax", "hi": "प्रॉपर्टी टैक्स" },
+  "keywords": {
+    "en": ["property tax", "house tax", "municipal tax"],
+    "hi": ["प्रॉपर्टी टैक्स", "गृह कर", "हाउस टैक्स", "नगर निगम"]
+  },
+  "fields": [
+    {
+      "key": "municipality",
+      "type": "text",
+      "label": { "en": "Municipality", "hi": "नगर निगम" },
+      "placeholder": "BBMP"
+    },
+    {
+      "key": "firstDue",
+      "type": "date",
+      "label": { "en": "Due date", "hi": "देय तिथि" },
+      "required": true,
+      "role": "primaryDate"
+    },
+    {
+      "key": "amount",
+      "type": "money",
+      "label": { "en": "Usual amount", "hi": "आम राशि" },
+      "role": "amount"
+    },
+    {
+      "key": "propertyId",
+      "type": "text",
+      "label": { "en": "Property ID", "hi": "प्रॉपर्टी आईडी" },
+      "role": "reference"
+    }
+  ],
+  "schedule": { "kind": "repeat", "rrule": "FREQ=YEARLY", "startFrom": "firstDue" },
+  "alerts": [
+    { "offset": { "days": -30 }, "level": "notify" },
+    { "offset": { "days": -7 }, "level": "notify" },
+    { "offset": { "days": -1 }, "level": "nag" }
+  ],
+  "money": { "direction": "pay", "from": "amount" },
+  "action": "paid",
+  "title": { "en": "Property tax · {municipality}", "hi": "प्रॉपर्टी टैक्स · {municipality}" },
+  "summary": { "en": "Due {firstDue:date} every year", "hi": "हर साल {firstDue:date} तक देय" }
+}

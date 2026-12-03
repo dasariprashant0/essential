@@ -1,1 +1,58 @@
-{}
+{
+  "months": [
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December"
+  ],
+  "monthTitle": "{{month}} {{year}}",
+  "previousMonth": "Previous month",
+  "nextMonth": "Next month",
+  "totals": {
+    "due": "Due",
+    "paid": "Paid",
+    "owedToYou": "Owed to you",
+    "youOwe": "You owe"
+  },
+  "sections": {
+    "bills": "Bills and dues",
+    "homeHelp": "Home help",
+    "owedToYou": "Owed to you",
+    "youOwe": "You owe"
+  },
+  "state": {
+    "due": "Due {{date}}",
+    "overdue": "Overdue since {{date}}",
+    "paid": "Paid · {{date}}"
+  },
+  "iou": {
+    "due": "Promised by {{date}}",
+    "overdue": "Was due {{date}}",
+    "noDate": "No date",
+    "part": "{{settled}} of {{amount}} back",
+    "someone": "Someone"
+  },
+  "help": {
+    "salary": "{{came}} came · {{leaves}} leave · {{advance}} advance",
+    "salaryNoAdvance": "{{came}} came · {{leaves}} leave",
+    "delivery": "{{count}} delivered",
+    "paid": "Paid {{amount}}"
+  },
+  "actions": {
+    "remind": "Remind on WhatsApp",
+    "pay": "Pay by UPI"
+  },
+  "nudge": {
+    "noUpi": "Add your UPI id in You so reminders include a pay link."
+  },
+  "empty": "No bills, salaries or money lent this month.",
+  "openFailed": "Couldn't open {{app}}."
+}

@@ -1,0 +1,23 @@
+{
+  "id": "home.chimney_cleaning",
+  "version": 1,
+  "pack": "home",
+  "name": { "en": "Chimney cleaning", "hi": "चिमनी की सफ़ाई" },
+  "keywords": { "en": ["chimney", "kitchen", "cleaning", "filter"], "hi": ["चिमनी", "रसोई", "सफ़ाई"] },
+  "fields": [
+    {
+      "key": "nextOn",
+      "type": "date",
+      "label": { "en": "Next cleaning", "hi": "अगली सफ़ाई" },
+      "required": true,
+      "role": "primaryDate"
+    },
+    { "key": "technician", "type": "phone", "label": { "en": "Service number", "hi": "सर्विस नंबर" } }
+  ],
+  "schedule": { "kind": "repeat", "rrule": "FREQ=MONTHLY;INTERVAL=6", "startFrom": "nextOn" },
+  "alerts": [{ "offset": { "days": -3 }, "level": "notify" }],
+  "money": null,
+  "action": "done",
+  "title": { "en": "Chimney cleaning", "hi": "चिमनी की सफ़ाई" },
+  "summary": { "en": "Every 6 months", "hi": "हर 6 महीने" }
+}

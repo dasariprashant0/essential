@@ -1,0 +1,36 @@
+{
+  "id": "documents.driving_licence",
+  "version": 1,
+  "pack": "documents",
+  "name": { "en": "Driving licence", "hi": "ड्राइविंग लाइसेंस" },
+  "keywords": {
+    "en": ["driving licence", "license", "dl", "renewal"],
+    "hi": ["ड्राइविंग लाइसेंस", "डीएल", "लाइसेंस"]
+  },
+  "fields": [
+    {
+      "key": "holder",
+      "type": "text",
+      "label": { "en": "Whose licence", "hi": "किसका लाइसेंस" },
+      "required": true
+    },
+    {
+      "key": "expiresOn",
+      "type": "date",
+      "label": { "en": "Expires on", "hi": "समाप्ति तिथि" },
+      "required": true,
+      "role": "primaryDate"
+    },
+    { "key": "number", "type": "text", "label": { "en": "DL number", "hi": "डीएल नंबर" }, "role": "reference" }
+  ],
+  "schedule": { "kind": "expiry", "from": "expiresOn" },
+  "alerts": [
+    { "offset": { "days": -60 }, "level": "notify" },
+    { "offset": { "days": -30 }, "level": "notify" },
+    { "offset": { "days": -7 }, "level": "nag" }
+  ],
+  "money": null,
+  "action": "renew",
+  "title": { "en": "Driving licence · {holder}", "hi": "ड्राइविंग लाइसेंस · {holder}" },
+  "summary": { "en": "Expires {expiresOn:date}", "hi": "{expiresOn:date} को समाप्त" }
+}
