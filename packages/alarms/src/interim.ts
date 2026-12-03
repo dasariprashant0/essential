@@ -17,6 +17,8 @@ const isData = (d: unknown): d is Data =>
   typeof (d as Data).requestCode === 'number';
 
 let ready: Promise<void> | undefined;
+// Expo Go can reject custom channels; then notifications go to its default channel.
+let channelId: string | undefined;
 
 function setup(): Promise<void> {
   ready ??= (async () => {
@@ -28,10 +30,15 @@ function setup(): Promise<void> {
         shouldShowList: true,
       }),
     });
-    await Notifications.setNotificationChannelAsync(CHANNEL, {
-      name: 'Reminders',
-      importance: AndroidImportance.HIGH,
-    });
+    try {
+      await Notifications.setNotificationChannelAsync(CHANNEL, {
+        name: 'Reminders',
+        importance: AndroidImportance.HIGH,
+      });
+      channelId = CHANNEL;
+    } catch (e) {
+      console.warn('interim alarms: using the default channel', e);
+    }
   })();
   return ready;
 }
@@ -64,7 +71,7 @@ export function createInterimAlarms(): AlarmsPort {
       await Notifications.scheduleNotificationAsync({
         identifier: alarm.key,
         content: { title: alarm.title, body: alarm.body || undefined, data },
-        trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: at, channelId: CHANNEL },
+        trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: at, channelId },
       });
     },
     async cancel(requestCode) {
