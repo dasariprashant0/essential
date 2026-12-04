@@ -71,6 +71,7 @@ export default function RootLayout() {
               <Stack.Screen name="(tabs)" />
               <Stack.Screen name="onboarding" />
               <Stack.Screen name="add/index" options={{ presentation: 'modal' }} />
+              <Stack.Screen name="add/quick" />
               <Stack.Screen name="add/[templateId]" />
               <Stack.Screen name="item/[id]" />
               <Stack.Screen name="alarm-check" />

@@ -1,0 +1,1240 @@
+[
+  {
+    "text": "Wake me up at 6 am tomorrow",
+    "template": "dates.alarm",
+    "date": "2026-12-05",
+    "time": "06:00"
+  },
+  {
+    "text": "Alarm for 5:30 am on 14 Jan",
+    "template": "dates.alarm",
+    "date": "2027-01-14",
+    "time": "05:30"
+  },
+  {
+    "text": "Set an alarm for 7 pm today",
+    "template": "dates.alarm",
+    "date": "2026-12-04",
+    "time": "19:00"
+  },
+  {
+    "text": "alarm 6am day after tomorrow",
+    "template": "dates.alarm",
+    "date": "2026-12-06",
+    "time": "06:00"
+  },
+  {
+    "text": "Wake me at 4:45 am on Monday",
+    "template": "dates.alarm",
+    "date": "2026-12-07",
+    "time": "04:45"
+  },
+  {
+    "text": "Alarm 3 March 2027 at 8 am for the board meeting",
+    "template": "dates.alarm",
+    "date": "2027-03-03",
+    "time": "08:00"
+  },
+  {
+    "text": "Remind me to call mom on Sunday at 11 am",
+    "template": "dates.alarm",
+    "date": "2026-12-06",
+    "time": "11:00"
+  },
+  {
+    "text": "Remind me to pay the plumber tomorrow at 6 pm",
+    "template": "dates.alarm",
+    "date": "2026-12-05",
+    "time": "18:00"
+  },
+  {
+    "text": "Alarm on 31 Dec at 11:55 pm",
+    "template": "dates.alarm",
+    "date": "2026-12-31",
+    "time": "23:55"
+  },
+  {
+    "text": "Wake up call 5 am on 20th December",
+    "template": "dates.alarm",
+    "date": "2026-12-20",
+    "time": "05:00"
+  },
+  {
+    "text": "alarm at 9:15 tonight",
+    "template": "dates.alarm",
+    "date": "2026-12-04",
+    "time": "21:15"
+  },
+  {
+    "text": "Set alarm for 6:30 in the morning on 1 Feb",
+    "template": "dates.alarm",
+    "date": "2027-02-01",
+    "time": "06:30"
+  },
+  {
+    "text": "Alarm in 10 days at 7 am to renew gym membership",
+    "template": "dates.alarm",
+    "date": "2026-12-14",
+    "time": "07:00"
+  },
+  {
+    "text": "wake me up next Saturday at 5 am for the trek",
+    "template": "dates.alarm",
+    "date": "2026-12-05",
+    "time": "05:00"
+  },
+  {
+    "text": "Alarm on 15/01/2027 at 10 am",
+    "template": "dates.alarm",
+    "date": "2027-01-15",
+    "time": "10:00"
+  },
+  {
+    "text": "Remind me at 8 pm to take medicine",
+    "template": "dates.alarm",
+    "date": "2026-12-04",
+    "time": "20:00"
+  },
+  {
+    "text": "Remind me tomorrow at noon to submit the form",
+    "template": "dates.alarm",
+    "date": "2026-12-05",
+    "time": "12:00"
+  },
+  {
+    "text": "Alarm on 2 April at 6 am for Ram Navami pooja",
+    "template": "dates.alarm",
+    "date": "2027-04-02",
+    "time": "06:00"
+  },
+  {
+    "text": "wake me at 3 am on 26 Jan to catch the flight",
+    "template": "dates.alarm",
+    "date": "2027-01-26",
+    "time": "03:00"
+  },
+  {
+    "text": "Alarm for Monday 6 am gym",
+    "template": "dates.alarm",
+    "date": "2026-12-07",
+    "time": "06:00"
+  },
+  {
+    "text": "Wake me up at 5",
+    "template": "dates.alarm",
+    "date": "2026-12-05",
+    "time": "05:00"
+  },
+  {
+    "text": "Doctor appointment on 18 Dec at 5:30 pm",
+    "template": "dates.alarm",
+    "date": "2026-12-18",
+    "time": "17:30"
+  },
+  {
+    "text": "Call the bank at 11 am on Monday",
+    "template": "dates.alarm",
+    "date": "2026-12-07",
+    "time": "11:00"
+  },
+  {
+    "text": "Parent teacher meeting Saturday 10 am",
+    "template": "dates.alarm",
+    "date": "2026-12-05",
+    "time": "10:00"
+  },
+  {
+    "text": "Pick up Riya from school at 3:30 pm tomorrow",
+    "template": "dates.alarm",
+    "date": "2026-12-05",
+    "time": "15:30"
+  },
+  {
+    "text": "Remind me to take BP medicine at 9 pm",
+    "template": "dates.alarm",
+    "date": "2026-12-04",
+    "time": "21:00"
+  },
+  {
+    "text": "Gym at 6 am tomorrow, wake me",
+    "template": "dates.alarm",
+    "date": "2026-12-05",
+    "time": "06:00"
+  },
+  {
+    "text": "Mom's birthday on 12 March",
+    "template": "dates.birthday",
+    "date": "2027-03-12"
+  },
+  {
+    "text": "Rahul's birthday 25 Dec",
+    "template": "dates.birthday",
+    "date": "2026-12-25"
+  },
+  {
+    "text": "Dad birthday 3rd January",
+    "template": "dates.birthday",
+    "date": "2027-01-03"
+  },
+  {
+    "text": "Priya bday 14/2",
+    "template": "dates.birthday",
+    "date": "2027-02-14"
+  },
+  {
+    "text": "Birthday of my niece Anaya on 9 August",
+    "template": "dates.birthday",
+    "date": "2027-08-09"
+  },
+  {
+    "text": "Wife's birthday is on 18th June",
+    "template": "dates.birthday",
+    "date": "2027-06-18"
+  },
+  {
+    "text": "Grandpa turns 80 on 5 May, birthday",
+    "template": "dates.birthday",
+    "date": "2027-05-05"
+  },
+  {
+    "text": "Sister's birthday 30 Dec",
+    "template": "dates.birthday",
+    "date": "2026-12-30"
+  },
+  {
+    "text": "Boss birthday tomorrow",
+    "template": "dates.birthday",
+    "date": "2026-12-05"
+  },
+  {
+    "text": "Birthday Arjun 22 Nov",
+    "template": "dates.birthday",
+    "date": "2027-11-22"
+  },
+  {
+    "text": "Best friend Kavya's birthday on 7th of April",
+    "template": "dates.birthday",
+    "date": "2027-04-07"
+  },
+  {
+    "text": "Son's birthday 10 October 2027",
+    "template": "dates.birthday",
+    "date": "2027-10-10"
+  },
+  {
+    "text": "Wedding anniversary 21 Feb",
+    "template": "dates.anniversary",
+    "date": "2027-02-21"
+  },
+  {
+    "text": "Parents' anniversary on 15th May",
+    "template": "dates.anniversary",
+    "date": "2027-05-15"
+  },
+  {
+    "text": "Our anniversary is 9 December",
+    "template": "dates.anniversary",
+    "date": "2026-12-09"
+  },
+  {
+    "text": "Anniversary of Raj and Simran on 3 Jan",
+    "template": "dates.anniversary",
+    "date": "2027-01-03"
+  },
+  {
+    "text": "Marriage anniversary 28/11",
+    "template": "dates.anniversary",
+    "date": "2027-11-28"
+  },
+  {
+    "text": "Mom and dad anniversary 1 March",
+    "template": "dates.anniversary",
+    "date": "2027-03-01"
+  },
+  {
+    "text": "Countdown to Goa trip on 20 Jan",
+    "template": "dates.countdown",
+    "date": "2027-01-20"
+  },
+  {
+    "text": "Cousin's wedding on 14 Feb 2027",
+    "template": "dates.countdown",
+    "date": "2027-02-14"
+  },
+  {
+    "text": "Days left for Kavya's wedding 8 March",
+    "template": "dates.countdown",
+    "date": "2027-03-08"
+  },
+  {
+    "text": "Countdown to new year 1 Jan",
+    "template": "dates.countdown",
+    "date": "2027-01-01"
+  },
+  {
+    "text": "Brother's wedding 22 January",
+    "template": "dates.countdown",
+    "date": "2027-01-22"
+  },
+  {
+    "text": "Countdown for baby due date 10 April",
+    "template": "dates.countdown",
+    "date": "2027-04-10"
+  },
+  {
+    "text": "Housewarming countdown 18 Dec",
+    "template": "dates.countdown",
+    "date": "2026-12-18"
+  },
+  {
+    "text": "Exam on 15 March at 10 am",
+    "template": "dates.exam",
+    "date": "2027-03-15",
+    "time": "10:00"
+  },
+  {
+    "text": "CAT exam 29 Nov",
+    "template": "dates.exam",
+    "date": "2027-11-29"
+  },
+  {
+    "text": "Riya's board exam on 2nd March",
+    "template": "dates.exam",
+    "date": "2027-03-02"
+  },
+  {
+    "text": "NEET exam 3 May 2027 at 2 pm",
+    "template": "dates.exam",
+    "date": "2027-05-03",
+    "time": "14:00"
+  },
+  {
+    "text": "Maths test next Monday",
+    "template": "dates.exam",
+    "date": "2026-12-07"
+  },
+  {
+    "text": "Chemistry paper on 12 December",
+    "template": "dates.exam",
+    "date": "2026-12-12"
+  },
+  {
+    "text": "UPSC prelims on 24 May 2027",
+    "template": "dates.exam",
+    "date": "2027-05-24"
+  },
+  {
+    "text": "Entrance exam in 2 weeks",
+    "template": "dates.exam",
+    "date": "2026-12-18"
+  },
+  {
+    "text": "Physics practical exam on 8 Jan at 9:30 am",
+    "template": "dates.exam",
+    "date": "2027-01-08",
+    "time": "09:30"
+  },
+  {
+    "text": "Flight to Delhi on 20 Dec at 6:40 am",
+    "template": "dates.travel",
+    "date": "2026-12-20",
+    "time": "06:40"
+  },
+  {
+    "text": "Train to Pune tomorrow at 7 pm",
+    "template": "dates.travel",
+    "date": "2026-12-05",
+    "time": "19:00"
+  },
+  {
+    "text": "Bus to Shimla on 2 Jan 10 pm",
+    "template": "dates.travel",
+    "date": "2027-01-02",
+    "time": "22:00"
+  },
+  {
+    "text": "Goa trip 27 Dec",
+    "template": "dates.travel",
+    "date": "2026-12-27"
+  },
+  {
+    "text": "Flight to Bangalore 6E 204 on 15 Jan at 5:50 pm",
+    "template": "dates.travel",
+    "date": "2027-01-15",
+    "time": "17:50"
+  },
+  {
+    "text": "Rajdhani to Mumbai on Friday 4:30 pm",
+    "template": "dates.travel",
+    "date": "2026-12-11",
+    "time": "16:30"
+  },
+  {
+    "text": "Train ticket for Varanasi 18 Feb",
+    "template": "dates.travel",
+    "date": "2027-02-18"
+  },
+  {
+    "text": "Trip to Kerala from 23 Dec",
+    "template": "dates.travel",
+    "date": "2026-12-23"
+  },
+  {
+    "text": "Journey to Jaipur next Saturday",
+    "template": "dates.travel",
+    "date": "2026-12-05"
+  },
+  {
+    "text": "Flight to Singapore on 10/02/2027 at 9 am",
+    "template": "dates.travel",
+    "date": "2027-02-10",
+    "time": "09:00"
+  },
+  {
+    "text": "Credit card bill due 18th",
+    "template": "bills.credit_card",
+    "date": "2026-12-18"
+  },
+  {
+    "text": "HDFC credit card payment ₹23,400 due on 5 Jan",
+    "template": "bills.credit_card",
+    "date": "2027-01-05"
+  },
+  {
+    "text": "Pay SBI card bill 12,000 by 20th",
+    "template": "bills.credit_card",
+    "date": "2026-12-20"
+  },
+  {
+    "text": "Amex bill due 2 Jan",
+    "template": "bills.credit_card",
+    "date": "2027-01-02"
+  },
+  {
+    "text": "ICICI credit card due 22 Dec",
+    "template": "bills.credit_card",
+    "date": "2026-12-22"
+  },
+  {
+    "text": "Card bill 8500 on 15th",
+    "template": "bills.credit_card",
+    "date": "2026-12-15"
+  },
+  {
+    "text": "Rent 25000 due on 1st",
+    "template": "bills.rent",
+    "date": "2027-01-01"
+  },
+  {
+    "text": "Pay rent to Mr Sharma on 5th",
+    "template": "bills.rent",
+    "date": "2026-12-05"
+  },
+  {
+    "text": "House rent ₹18,000 on 3rd of every month",
+    "template": "bills.rent",
+    "date": "2027-01-03"
+  },
+  {
+    "text": "Rent due 7 Dec 22000",
+    "template": "bills.rent",
+    "date": "2026-12-07"
+  },
+  {
+    "text": "Flat rent next month 5th",
+    "template": "bills.rent",
+    "date": "2027-01-05"
+  },
+  {
+    "text": "Office rent 40k due 10th",
+    "template": "bills.rent",
+    "date": "2026-12-10"
+  },
+  {
+    "text": "Home loan EMI 32,500 on 5th",
+    "template": "bills.emi",
+    "date": "2026-12-05"
+  },
+  {
+    "text": "Car loan EMI due 10 Jan",
+    "template": "bills.emi",
+    "date": "2027-01-10"
+  },
+  {
+    "text": "EMI of 15000 every month on 7th",
+    "template": "bills.emi",
+    "date": "2026-12-07"
+  },
+  {
+    "text": "Personal loan instalment 9,800 due 12th",
+    "template": "bills.emi",
+    "date": "2026-12-12"
+  },
+  {
+    "text": "Bajaj EMI 2,499 on 3rd",
+    "template": "bills.emi",
+    "date": "2027-01-03"
+  },
+  {
+    "text": "Phone EMI 4000 due tomorrow",
+    "template": "bills.emi",
+    "date": "2026-12-05"
+  },
+  {
+    "text": "SIP 5000 on 10th",
+    "template": "bills.sip",
+    "date": "2026-12-10"
+  },
+  {
+    "text": "Mutual fund SIP of ₹2,000 on 15th",
+    "template": "bills.sip",
+    "date": "2026-12-15"
+  },
+  {
+    "text": "Axis bluechip SIP 3k on 1st",
+    "template": "bills.sip",
+    "date": "2027-01-01"
+  },
+  {
+    "text": "SIP auto debit 5 Jan",
+    "template": "bills.sip",
+    "date": "2027-01-05"
+  },
+  {
+    "text": "LIC premium 18,500 due 28 Feb",
+    "template": "bills.insurance_premium",
+    "date": "2027-02-28"
+  },
+  {
+    "text": "Term insurance premium due 10 March",
+    "template": "bills.insurance_premium",
+    "date": "2027-03-10"
+  },
+  {
+    "text": "Life insurance premium 24000 on 2 April",
+    "template": "bills.insurance_premium",
+    "date": "2027-04-02"
+  },
+  {
+    "text": "LIC policy due 15th",
+    "template": "bills.insurance_premium",
+    "date": "2026-12-15"
+  },
+  {
+    "text": "Pay Max Life premium on 20 Jan",
+    "template": "bills.insurance_premium",
+    "date": "2027-01-20"
+  },
+  {
+    "text": "Electricity bill 2300 due 18th",
+    "template": "bills.electricity",
+    "date": "2026-12-18"
+  },
+  {
+    "text": "Light bill on 10th",
+    "template": "bills.electricity",
+    "date": "2026-12-10"
+  },
+  {
+    "text": "BESCOM bill due 25 Dec",
+    "template": "bills.electricity",
+    "date": "2026-12-25"
+  },
+  {
+    "text": "Pay power bill tomorrow",
+    "template": "bills.electricity",
+    "date": "2026-12-05"
+  },
+  {
+    "text": "Electricity bill ₹1,850 on 7 Jan",
+    "template": "bills.electricity",
+    "date": "2027-01-07"
+  },
+  {
+    "text": "Wifi bill 999 on 12th",
+    "template": "bills.broadband",
+    "date": "2026-12-12"
+  },
+  {
+    "text": "Airtel broadband due 5 Jan",
+    "template": "bills.broadband",
+    "date": "2027-01-05"
+  },
+  {
+    "text": "Internet bill due 20th",
+    "template": "bills.broadband",
+    "date": "2026-12-20"
+  },
+  {
+    "text": "JioFiber 1,178 due on 8th",
+    "template": "bills.broadband",
+    "date": "2026-12-08"
+  },
+  {
+    "text": "ACT Fibernet renewal 14 Jan",
+    "template": "bills.broadband",
+    "date": "2027-01-14"
+  },
+  {
+    "text": "Phone bill 599 due 21st",
+    "template": "bills.mobile_postpaid",
+    "date": "2026-12-21"
+  },
+  {
+    "text": "Jio postpaid bill on 9th",
+    "template": "bills.mobile_postpaid",
+    "date": "2026-12-09"
+  },
+  {
+    "text": "Mobile bill due 3 Jan",
+    "template": "bills.mobile_postpaid",
+    "date": "2027-01-03"
+  },
+  {
+    "text": "Airtel postpaid ₹749 due 26th",
+    "template": "bills.mobile_postpaid",
+    "date": "2026-12-26"
+  },
+  {
+    "text": "Dad's phone bill 399 on 15th",
+    "template": "bills.mobile_postpaid",
+    "date": "2026-12-15"
+  },
+  {
+    "text": "Netflix renews 14 Jan",
+    "template": "bills.ott_subscription",
+    "date": "2027-01-14"
+  },
+  {
+    "text": "Hotstar 299 on 2nd",
+    "template": "bills.ott_subscription",
+    "date": "2027-01-02"
+  },
+  {
+    "text": "Spotify subscription renews 19th",
+    "template": "bills.ott_subscription",
+    "date": "2026-12-19"
+  },
+  {
+    "text": "Amazon Prime renewal 5 March 1499",
+    "template": "bills.ott_subscription",
+    "date": "2027-03-05"
+  },
+  {
+    "text": "YouTube Premium due 11th",
+    "template": "bills.ott_subscription",
+    "date": "2026-12-11"
+  },
+  {
+    "text": "Free trial ends 10 Dec",
+    "template": "bills.free_trial",
+    "date": "2026-12-10"
+  },
+  {
+    "text": "Cancel Zee5 trial before 15th",
+    "template": "bills.free_trial",
+    "date": "2026-12-15"
+  },
+  {
+    "text": "Canva free trial ending on 20 Dec",
+    "template": "bills.free_trial",
+    "date": "2026-12-20"
+  },
+  {
+    "text": "Trial of Kindle Unlimited ends in 7 days",
+    "template": "bills.free_trial",
+    "date": "2026-12-11"
+  },
+  {
+    "text": "Property tax due 31 March",
+    "template": "bills.property_tax",
+    "date": "2027-03-31"
+  },
+  {
+    "text": "House tax 12,000 by 30 June",
+    "template": "bills.property_tax",
+    "date": "2027-06-30"
+  },
+  {
+    "text": "Municipal tax payment on 15 Jan",
+    "template": "bills.property_tax",
+    "date": "2027-01-15"
+  },
+  {
+    "text": "Society maintenance 3500 on 5th",
+    "template": "bills.society_maintenance",
+    "date": "2026-12-05"
+  },
+  {
+    "text": "Maintenance charges due 10th",
+    "template": "bills.society_maintenance",
+    "date": "2026-12-10"
+  },
+  {
+    "text": "RWA dues 2000 by 15th",
+    "template": "bills.society_maintenance",
+    "date": "2026-12-15"
+  },
+  {
+    "text": "Pay society maintenance 4,200 on 1 Jan",
+    "template": "bills.society_maintenance",
+    "date": "2027-01-01"
+  },
+  {
+    "text": "Passport expires 12 Aug 2028",
+    "template": "documents.passport",
+    "date": "2028-08-12"
+  },
+  {
+    "text": "Mom's passport renewal 3 Feb 2027",
+    "template": "documents.passport",
+    "date": "2027-02-03"
+  },
+  {
+    "text": "Passport expiry on 15/06/2029",
+    "template": "documents.passport",
+    "date": "2029-06-15"
+  },
+  {
+    "text": "Renew passport before March 2027",
+    "template": "documents.passport",
+    "date": "2027-03-01"
+  },
+  {
+    "text": "Dad's passport expires 20 Nov 2027",
+    "template": "documents.passport",
+    "date": "2027-11-20"
+  },
+  {
+    "text": "Driving licence expires 4 July 2030",
+    "template": "documents.driving_licence",
+    "date": "2030-07-04"
+  },
+  {
+    "text": "DL renewal due 9 Sep 2027",
+    "template": "documents.driving_licence",
+    "date": "2027-09-09"
+  },
+  {
+    "text": "My driving license expires on 18/10/2028",
+    "template": "documents.driving_licence",
+    "date": "2028-10-18"
+  },
+  {
+    "text": "Wife's driving licence renewal 22 Jan 2027",
+    "template": "documents.driving_licence",
+    "date": "2027-01-22"
+  },
+  {
+    "text": "Car RC expires 14 May 2031",
+    "template": "documents.vehicle_rc",
+    "date": "2031-05-14"
+  },
+  {
+    "text": "Bike RC renewal on 2 Feb 2028",
+    "template": "documents.vehicle_rc",
+    "date": "2028-02-02"
+  },
+  {
+    "text": "Registration certificate of Activa expires 30 Sep 2027",
+    "template": "documents.vehicle_rc",
+    "date": "2027-09-30"
+  },
+  {
+    "text": "US visa expires 10 Oct 2028",
+    "template": "documents.visa",
+    "date": "2028-10-10"
+  },
+  {
+    "text": "Visa renewal for Dubai on 15 March",
+    "template": "documents.visa",
+    "date": "2027-03-15"
+  },
+  {
+    "text": "Schengen visa valid till 20 Jan",
+    "template": "documents.visa",
+    "date": "2027-01-20"
+  },
+  {
+    "text": "Health insurance renews 1 April",
+    "template": "documents.health_insurance",
+    "date": "2027-04-01"
+  },
+  {
+    "text": "Star Health policy renewal 18 Feb 2027",
+    "template": "documents.health_insurance",
+    "date": "2027-02-18"
+  },
+  {
+    "text": "Mediclaim for parents due 25 Dec",
+    "template": "documents.health_insurance",
+    "date": "2026-12-25"
+  },
+  {
+    "text": "Family floater health insurance ₹28,000 renews on 9 Jan",
+    "template": "documents.health_insurance",
+    "date": "2027-01-09"
+  },
+  {
+    "text": "Parents' medical insurance expires 31 Jan",
+    "template": "documents.health_insurance",
+    "date": "2027-01-31"
+  },
+  {
+    "text": "Domain renewal on 22 Jan",
+    "template": "documents.licence_renewal",
+    "date": "2027-01-22"
+  },
+  {
+    "text": "SSL certificate expires 5 Feb",
+    "template": "documents.licence_renewal",
+    "date": "2027-02-05"
+  },
+  {
+    "text": "Antivirus licence expires 30 Dec",
+    "template": "documents.licence_renewal",
+    "date": "2026-12-30"
+  },
+  {
+    "text": "Microsoft 365 renewal 12 March ₹6,199",
+    "template": "documents.licence_renewal",
+    "date": "2027-03-12"
+  },
+  {
+    "text": "Website hosting renews 1 June",
+    "template": "documents.licence_renewal",
+    "date": "2027-06-01"
+  },
+  {
+    "text": "Link PAN with Aadhaar by 31 March",
+    "template": "documents.pan_aadhaar",
+    "date": "2027-03-31"
+  },
+  {
+    "text": "Update Aadhaar address next week",
+    "template": "documents.pan_aadhaar",
+    "date": "2026-12-11"
+  },
+  {
+    "text": "KYC update for bank by 15th",
+    "template": "documents.pan_aadhaar",
+    "date": "2026-12-15"
+  },
+  {
+    "text": "PAN card correction on Monday",
+    "template": "documents.pan_aadhaar",
+    "date": "2026-12-07"
+  },
+  {
+    "text": "AC service on 15 April",
+    "template": "home.ac_service",
+    "date": "2027-04-15"
+  },
+  {
+    "text": "Bedroom AC servicing next Saturday",
+    "template": "home.ac_service",
+    "date": "2026-12-05"
+  },
+  {
+    "text": "AC gas refill and service on 10 March",
+    "template": "home.ac_service",
+    "date": "2027-03-10"
+  },
+  {
+    "text": "Chimney cleaning on 20th",
+    "template": "home.chimney_cleaning",
+    "date": "2026-12-20"
+  },
+  {
+    "text": "Kitchen chimney filter cleaning 5 Jan",
+    "template": "home.chimney_cleaning",
+    "date": "2027-01-05"
+  },
+  {
+    "text": "Book gas cylinder on 12th",
+    "template": "home.gas_cylinder",
+    "date": "2026-12-12"
+  },
+  {
+    "text": "LPG booking due in 2 months",
+    "template": "home.gas_cylinder",
+    "date": "2027-02-04"
+  },
+  {
+    "text": "Gas refill booking tomorrow",
+    "template": "home.gas_cylinder",
+    "date": "2026-12-05"
+  },
+  {
+    "text": "Indane cylinder booking on 3 Jan",
+    "template": "home.gas_cylinder",
+    "date": "2027-01-03"
+  },
+  {
+    "text": "Pest control on 28 Dec",
+    "template": "home.pest_control",
+    "date": "2026-12-28"
+  },
+  {
+    "text": "Termite treatment next month",
+    "template": "home.pest_control",
+    "date": "2027-01-04"
+  },
+  {
+    "text": "Cockroach spray Sunday",
+    "template": "home.pest_control",
+    "date": "2026-12-06"
+  },
+  {
+    "text": "RO filter change on 1 Feb",
+    "template": "home.water_purifier",
+    "date": "2027-02-01"
+  },
+  {
+    "text": "Water purifier service due 18th",
+    "template": "home.water_purifier",
+    "date": "2026-12-18"
+  },
+  {
+    "text": "Change Aquaguard filter in 3 months",
+    "template": "home.water_purifier",
+    "date": "2027-03-04"
+  },
+  {
+    "text": "Maid Sunita salary 8000",
+    "template": "home_help.maid"
+  },
+  {
+    "text": "Cook Ramesh comes at 7 am, salary 6000",
+    "template": "home_help.cook",
+    "time": "07:00"
+  },
+  {
+    "text": "Driver Raju 15000 per month",
+    "template": "home_help.driver"
+  },
+  {
+    "text": "Milk 2 litres daily at 6:30 am ₹60",
+    "template": "home_help.milk",
+    "time": "06:30"
+  },
+  {
+    "text": "Newspaper delivery Times of India 300 a month",
+    "template": "home_help.newspaper"
+  },
+  {
+    "text": "Bisleri water can 40 rupees",
+    "template": "home_help.water_can"
+  },
+  {
+    "text": "Nanny Kamla 12000 salary from Monday",
+    "template": "home_help.nanny"
+  },
+  {
+    "text": "New maid Geeta starts tomorrow, 5000 per month",
+    "template": "home_help.maid"
+  },
+  {
+    "text": "Milkman Raju ₹56 per litre",
+    "template": "home_help.milk"
+  },
+  {
+    "text": "Cook comes at 8:30 am",
+    "template": "home_help.cook",
+    "time": "08:30"
+  },
+  {
+    "text": "House help Lakshmi salary 7,500",
+    "template": "home_help.maid"
+  },
+  {
+    "text": "Car driver salary ₹18,000",
+    "template": "home_help.driver"
+  },
+  {
+    "text": "Lent Rahul 2000 till 15 Jan",
+    "template": "lent.money_lent",
+    "date": "2027-01-15"
+  },
+  {
+    "text": "Gave Amit 5000, he will return by 10th",
+    "template": "lent.money_lent",
+    "date": "2026-12-10"
+  },
+  {
+    "text": "Lent ₹1,500 to Priya, due next Friday",
+    "template": "lent.money_lent",
+    "date": "2026-12-11"
+  },
+  {
+    "text": "Neha owes me 3000 by 31 Dec",
+    "template": "lent.money_lent",
+    "date": "2026-12-31"
+  },
+  {
+    "text": "Lent 10k to Vikram on 1st, get back by 1 Feb",
+    "template": "lent.money_lent",
+    "date": "2027-02-01"
+  },
+  {
+    "text": "Lent cousin 25000 for 3 months",
+    "template": "lent.money_lent",
+    "date": "2027-03-04"
+  },
+  {
+    "text": "Borrowed 5000 from Suresh, repay by 20 Dec",
+    "template": "lent.money_borrowed",
+    "date": "2026-12-20"
+  },
+  {
+    "text": "I owe Anil 1200, pay back on Sunday",
+    "template": "lent.money_borrowed",
+    "date": "2026-12-06"
+  },
+  {
+    "text": "Took 20k from Dad, return by March 2027",
+    "template": "lent.money_borrowed",
+    "date": "2027-03-01"
+  },
+  {
+    "text": "Borrowed ₹800 from Meena till tomorrow",
+    "template": "lent.money_borrowed",
+    "date": "2026-12-05"
+  },
+  {
+    "text": "Owe Ravi 3,500 by 15th",
+    "template": "lent.money_borrowed",
+    "date": "2026-12-15"
+  },
+  {
+    "text": "Advance tax instalment ₹45,000",
+    "template": "tax.advance_tax"
+  },
+  {
+    "text": "Pay advance tax by 15 March",
+    "template": "tax.advance_tax"
+  },
+  {
+    "text": "FD matures on 20 June 2027",
+    "template": "tax.fd_maturity",
+    "date": "2027-06-20"
+  },
+  {
+    "text": "SBI fixed deposit maturity 5 Jan",
+    "template": "tax.fd_maturity",
+    "date": "2027-01-05"
+  },
+  {
+    "text": "HDFC FD of 2 lakh matures in 6 months",
+    "template": "tax.fd_maturity",
+    "date": "2027-06-04"
+  },
+  {
+    "text": "Submit 80C proofs to office by 15 Jan",
+    "template": "tax.investment_proof"
+  },
+  {
+    "text": "Investment proof submission deadline",
+    "template": "tax.investment_proof"
+  },
+  {
+    "text": "File ITR by 31 July",
+    "template": "tax.itr_due"
+  },
+  {
+    "text": "Income tax return filing for Mom",
+    "template": "tax.itr_due"
+  },
+  {
+    "text": "FASTag recharge 500",
+    "template": "vehicle.fastag"
+  },
+  {
+    "text": "Top up FASTag for the car ₹1000",
+    "template": "vehicle.fastag"
+  },
+  {
+    "text": "Car insurance renews 14 Mar 2027",
+    "template": "vehicle.insurance",
+    "date": "2027-03-14"
+  },
+  {
+    "text": "Bike insurance expires 3 Feb",
+    "template": "vehicle.insurance",
+    "date": "2027-02-03"
+  },
+  {
+    "text": "Insurance for my Activa due 21 Dec",
+    "template": "vehicle.insurance",
+    "date": "2026-12-21"
+  },
+  {
+    "text": "Renew motor insurance of Creta on 9 April",
+    "template": "vehicle.insurance",
+    "date": "2027-04-09"
+  },
+  {
+    "text": "Swift car insurance 12,400 due 18 Jan",
+    "template": "vehicle.insurance",
+    "date": "2027-01-18"
+  },
+  {
+    "text": "PUC expires 22 Dec",
+    "template": "vehicle.puc",
+    "date": "2026-12-22"
+  },
+  {
+    "text": "Pollution certificate for bike due 6 Jan",
+    "template": "vehicle.puc",
+    "date": "2027-01-06"
+  },
+  {
+    "text": "Car PUC renewal in 6 months",
+    "template": "vehicle.puc",
+    "date": "2027-06-04"
+  },
+  {
+    "text": "Car service due 15 Jan",
+    "template": "vehicle.service",
+    "date": "2027-01-15"
+  },
+  {
+    "text": "Bike servicing next Sunday",
+    "template": "vehicle.service",
+    "date": "2026-12-06"
+  },
+  {
+    "text": "Oil change for car on 2 March",
+    "template": "vehicle.service",
+    "date": "2027-03-02"
+  },
+  {
+    "text": "Activa service on 20th",
+    "template": "vehicle.service",
+    "date": "2026-12-20"
+  },
+  {
+    "text": "Pay electricity bill before the 25th",
+    "template": "bills.electricity",
+    "date": "2026-12-25"
+  },
+  {
+    "text": "Rent of ₹15,000 due on the 1st of every month",
+    "template": "bills.rent",
+    "date": "2027-01-01"
+  },
+  {
+    "text": "Remind me about Papa's birthday on 2 Feb",
+    "template": "dates.birthday",
+    "date": "2027-02-02"
+  },
+  {
+    "text": "My Honda City insurance expires on 30th November 2027",
+    "template": "vehicle.insurance",
+    "date": "2027-11-30"
+  },
+  {
+    "text": "Book Indane gas in 2 weeks",
+    "template": "home.gas_cylinder",
+    "date": "2026-12-18"
+  },
+  {
+    "text": "Kid's school exam starts 9 March",
+    "template": "dates.exam",
+    "date": "2027-03-09"
+  },
+  {
+    "text": "Train to Chennai on 29th December at 8:15 pm",
+    "template": "dates.travel",
+    "date": "2026-12-29",
+    "time": "20:15"
+  },
+  {
+    "text": "Pay maintenance of ₹3,000 by the 10th",
+    "template": "bills.society_maintenance",
+    "date": "2026-12-10"
+  },
+  {
+    "text": "Netflix subscription of 649 renews on 23rd",
+    "template": "bills.ott_subscription",
+    "date": "2026-12-23"
+  },
+  {
+    "text": "Grandma's passport expires 1 Sep 2028",
+    "template": "documents.passport",
+    "date": "2028-09-01"
+  },
+  {
+    "text": "Need to renew my car insurance before 5th Feb",
+    "template": "vehicle.insurance",
+    "date": "2027-02-05"
+  },
+  {
+    "text": "Aadhaar update appointment on Tuesday at 11:30 am",
+    "template": "dates.alarm",
+    "date": "2026-12-08",
+    "time": "11:30"
+  },
+  {
+    "text": "Maid's salary 9000, comes at 9 am",
+    "template": "home_help.maid",
+    "time": "09:00"
+  },
+  {
+    "text": "Tata Power bill of 3,100 due on 21 Dec",
+    "template": "bills.electricity",
+    "date": "2026-12-21"
+  },
+  {
+    "text": "My Jio bill is due day after tomorrow",
+    "template": "bills.mobile_postpaid",
+    "date": "2026-12-06"
+  },
+  {
+    "text": "Sunday 7 am alarm for morning walk",
+    "template": "dates.alarm",
+    "date": "2026-12-06",
+    "time": "07:00"
+  },
+  {
+    "text": "ICICI home loan EMI 41,000 on the 4th",
+    "template": "bills.emi",
+    "date": "2026-12-04"
+  },
+  {
+    "text": "Wife's passport renewal in 3 months",
+    "template": "documents.passport",
+    "date": "2027-03-04"
+  },
+  {
+    "text": "Lent 3000 to Raju on Monday",
+    "template": "lent.money_lent",
+    "date": "2026-12-07"
+  },
+  {
+    "text": "Car service at 10 am on Saturday",
+    "template": "vehicle.service",
+    "date": "2026-12-05"
+  },
+  {
+    "text": "Book cylinder next Thursday",
+    "template": "home.gas_cylinder",
+    "date": "2026-12-10"
+  },
+  {
+    "text": "Electricity bill due in 5 days",
+    "template": "bills.electricity",
+    "date": "2026-12-09"
+  },
+  {
+    "text": "Anniversary dinner on 14 Feb at 8 pm",
+    "template": "dates.alarm",
+    "date": "2027-02-14",
+    "time": "20:00"
+  },
+  {
+    "text": "Pooja's birthday on 1/1",
+    "template": "dates.birthday",
+    "date": "2027-01-01"
+  }
+]

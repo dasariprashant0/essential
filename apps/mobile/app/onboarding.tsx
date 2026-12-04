@@ -119,7 +119,9 @@ export default function Onboarding() {
                 title={tpl.name[lang]}
                 trailing={done ? t('onboarding.added') : t('onboarding.fill')}
                 trailingColor={done ? 'ok' : 'accent'}
-                onPress={() => router.push(`/add/${id}`)}
+                onPress={() =>
+                  router.push({ pathname: '/add/[templateId]', params: { templateId: id, back: '1' } })
+                }
               />
             );
           })}

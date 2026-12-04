@@ -10,20 +10,19 @@ import {
   type Paise,
   type TemplateField,
 } from '@munshi/core';
-import { createItem, getItem, insertRow, updateItem } from '@munshi/db';
+import { getItem } from '@munshi/db';
 import { getTemplate } from '@munshi/templates';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Alert, View } from 'react-native';
+import { View } from 'react-native';
 
 import { PickerField } from '@/components/PickerField';
 import { Screen } from '@/components/Screen';
 import { useDb } from '@/db';
 import { date, deviceTimeZone, locale, rupees } from '@/lib/format';
 import { useNow } from '@/lib/useNow';
-import { requestAlarmPermission } from '@/services/alarms';
-import { lastAlarmError, replan } from '@/services/planner';
+import { saveItem } from '@/lib/saveItem';
 import { Button, Chip, ChipGroup, Field, Text, useTheme } from '@munshi/ui';
 
 type Raw = Record<string, string>;
@@ -74,8 +73,27 @@ function fromValues(fields: TemplateField[], values: Record<string, FieldValue>)
   return raw;
 }
 
+function prefill(json: string | undefined): Record<string, FieldValue> {
+  if (!json) return {};
+  try {
+    const parsed: unknown = JSON.parse(json);
+    return parsed && typeof parsed === 'object' && !Array.isArray(parsed)
+      ? (parsed as Record<string, FieldValue>)
+      : {};
+  } catch {
+    return {};
+  }
+}
+
 export default function ItemForm() {
-  const { templateId, itemId } = useLocalSearchParams<{ templateId: string; itemId?: string }>();
+  // `values` prefills a new item: JSON of field values, as quick add sends them.
+  // `back` returns to the caller after saving (onboarding) instead of opening the new item.
+  const { templateId, itemId, values, back } = useLocalSearchParams<{
+    templateId: string;
+    itemId?: string;
+    values?: string;
+    back?: string;
+  }>();
   const { t } = useTranslation();
   const router = useRouter();
   const theme = useTheme();
@@ -88,7 +106,9 @@ export default function ItemForm() {
     () => (template ? activeFields(template).filter((f) => SUPPORTED.has(f.type)) : []),
     [template],
   );
-  const [raw, setRaw] = useState<Raw>(() => (existing ? fromValues(fields, existing.fields) : {}));
+  const [raw, setRaw] = useState<Raw>(() =>
+    existing ? fromValues(fields, existing.fields) : fromValues(fields, prefill(values)),
+  );
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [saving, setSaving] = useState(false);
 
@@ -148,39 +168,9 @@ export default function ItemForm() {
     if (!draft) return;
     setSaving(true);
     try {
-      const personField = fields.find((f) => f.type === 'person');
-      const personName = personField ? draft.fields[personField.key] : undefined;
-      if (typeof personName === 'string' && personName) {
-        if (existing?.personId && existing.fields[personField!.key] === personName)
-          draft.personId = existing.personId;
-        else {
-          const person = insertRow(db, ctx, 'people', {
-            name: personName,
-            relation: template.pack === 'home_help' ? 'home_help' : 'other',
-            phone: null,
-            upiId: null,
-            userId: null,
-          });
-          draft.personId = person.id;
-        }
-      }
-      const item = existing
-        ? updateItem(db, ctx, existing.id, {
-            title: draft.title,
-            fields: draft.fields,
-            schedule: draft.schedule,
-            amountPaise: draft.amountPaise,
-            personId: draft.personId,
-          })
-        : createItem(db, ctx, draft);
-      await requestAlarmPermission().catch(() => false);
-      await replan(db).catch(() =>
-        Alert.alert(
-          t('form.alarmFailedTitle'),
-          `${t('form.alarmFailedBody')}\n\n${lastAlarmError?.message ?? ''}`,
-        ),
-      );
-      router.dismissTo(`/item/${item.id}`);
+      const item = await saveItem(db, ctx, template, draft, existing);
+      if (back) router.back();
+      else router.dismissTo(`/item/${item.id}`);
     } finally {
       setSaving(false);
     }
