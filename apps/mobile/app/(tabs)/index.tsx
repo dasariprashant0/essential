@@ -66,7 +66,12 @@ export default function TodayScreen() {
     <Screen
       eyebrow={date(today)}
       title={t('tabs.today')}
-      action={<Button variant="solid" label={t('common.add')} onPress={() => router.push('/add')} />}>
+      action={
+        <View style={{ flexDirection: 'row', gap: theme.values.s2 }}>
+          <Button variant="ghost" label={t('today.quickAdd')} onPress={() => router.push('/add/quick')} />
+          <Button variant="solid" label={t('common.add')} onPress={() => router.push('/add')} />
+        </View>
+      }>
       {needsYou.length > 0 ? (
         <View>
           <Text variant="label">{t('today.needsYou')}</Text>

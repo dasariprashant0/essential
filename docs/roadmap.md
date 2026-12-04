@@ -50,10 +50,10 @@ Exit: maintainer uses it as their only reminder app for 2 weeks with no missed a
 
 Runs alongside M3 or after it; must not hold up M2 or M3.
 
-- [ ] Phrase corpora: 200+ real phrasings each for English, Hindi and Hinglish, with expected parses, as test fixtures.
-- [ ] Rule-based parsers in `packages/core/quick-add/`, shared output shape with per-field confidence.
+- [x] Phrase corpora: 200+ real phrasings each for English, Hindi and Hinglish, with expected parses, as test fixtures (`packages/core/src/quick-add/corpus/`). Written by the parser's author, so the pass rate overstates real use; add phrasings from beta users as they come in.
+- [x] Rule-based parsers in `packages/core/quick-add/`, shared output shape with per-field confidence. A clock time on a template with no time field becomes an alarm about it; "kal" is tomorrow unless the phrase is in the past tense.
 - [ ] Voice input via on-device `SpeechRecognizer` (`hi-IN`, `en-IN`), offline-first, with a check for the offline Hindi pack.
-- [ ] QuickAdd screen with editable "We understood" lines.
+- [x] QuickAdd screen with editable "We understood" lines (a tap opens the template form prefilled).
 
 Exit: ≥ 85% of corpus phrases parse to the right template and date with no edits; voice works offline on both test phones with language packs installed.
 

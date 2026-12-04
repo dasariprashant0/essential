@@ -35,6 +35,12 @@ export default function AddPicker() {
         onChangeText={setQuery}
         autoFocus
       />
+      <Row
+        title={t('add.quick')}
+        onPress={() =>
+          router.replace({ pathname: '/add/quick', params: query.trim() ? { text: query } : {} })
+        }
+      />
       {q ? (
         <View>
           {found.map(row)}

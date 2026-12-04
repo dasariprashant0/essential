@@ -12,7 +12,8 @@
     "checkIn": "Check in",
     "next7": "Next 7 days",
     "start": "Add the first thing you never want to forget: a renewal, a bill, a birthday or an alarm months away.",
-    "addFirst": "Add something"
+    "addFirst": "Add something",
+    "quickAdd": "Type it"
   },
   "things": {
     "empty": "Nothing tracked yet.",
@@ -62,7 +63,26 @@
     "title": "Add",
     "search": "What do you want to track?",
     "searchHint": "Rent, passport, birthday, alarm",
-    "noMatch": "Nothing matches. Try another word."
+    "noMatch": "Nothing matches. Try another word.",
+    "quick": "Or type it in plain words"
+  },
+  "quick": {
+    "title": "Quick add",
+    "inputLabel": "Say it in your words",
+    "placeholder": "Car insurance renews 14 Mar 2027",
+    "hint": "Hindi, English or both. Works offline.",
+    "understood": "We understood",
+    "template": "What",
+    "noTemplate": "Not sure. Pick a template.",
+    "date": "Date",
+    "time": "Time",
+    "amount": "Amount",
+    "person": "Person",
+    "label": "Name",
+    "check": "check this",
+    "tapToChange": "Tap a line to change it.",
+    "fillRest": "Fill in the rest",
+    "pickTemplate": "Pick a template instead"
   },
   "form": {
     "invalid": "Check this value",

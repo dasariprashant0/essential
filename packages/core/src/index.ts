@@ -16,3 +16,4 @@ export * from './planner';
 export * from './agenda';
 export * from './salary';
 export * from './nudge';
+export * from './quick-add';
