@@ -50,7 +50,12 @@ export default function Onboarding() {
     return (
       <Screen
         title={t('appName')}
-        footer={<Button variant="solid" label={t('onboarding.start')} onPress={() => setStep('pick')} />}>
+        footer={
+          <View style={{ gap: theme.values.s2 }}>
+            <Button variant="solid" label={t('onboarding.start')} onPress={() => setStep('pick')} />
+            <Button variant="ghost" label={t('onboarding.restore')} onPress={() => router.push('/backup')} />
+          </View>
+        }>
         <View style={{ gap: theme.values.s2 }}>
           <Text>{t('onboarding.pitch1')}</Text>
           <Text>{t('onboarding.pitch2')}</Text>

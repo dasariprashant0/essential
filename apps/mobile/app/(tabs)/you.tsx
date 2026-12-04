@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { Screen } from '@/components/Screen';
+import { isAppLockOn, setAppLock } from '@/components/AppLock';
 import { useAlarmHealth } from '@/hooks/useAlarmHealth';
 import { useSettings } from '@/hooks/useMoneyMonth';
 import { LANGUAGES, type Language } from '@/i18n';
@@ -18,6 +19,10 @@ export default function YouScreen() {
   const theme = useTheme();
   const { db, settings, refresh } = useSettings();
   const health = useAlarmHealth();
+  const [lockOn, setLockOn] = useState(() => isAppLockOn(db));
+  const changeLock = async (on: boolean) => {
+    if (await setAppLock(db, on, t('lock.prompt'))) setLockOn(on);
+  };
   const [name, setName] = useState(settings.myName ?? '');
   const [upiId, setUpiId] = useState(settings.myUpiId ?? '');
   const names: Record<Language, string> = { en: t('english'), hi: t('hindi') };
@@ -54,6 +59,23 @@ export default function YouScreen() {
         metaColor={health.fixes > 0 ? 'danger' : 'muted'}
         trailing="›"
         onPress={() => router.push('/alarm-check')}
+      />
+
+      <Row
+        title={t('backup.title')}
+        meta={t('backup.linkHelp')}
+        trailing="›"
+        onPress={() => router.push('/backup')}
+      />
+
+      <Segmented
+        label={t('lock.title')}
+        options={[
+          { value: 'off', label: t('lock.off') },
+          { value: 'on', label: t('lock.on') },
+        ]}
+        value={lockOn ? 'on' : 'off'}
+        onChange={(v) => void changeLock(v === 'on')}
       />
 
       <View style={{ gap: theme.values.s3 }}>

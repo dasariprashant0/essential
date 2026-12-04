@@ -55,5 +55,38 @@
     "replanned": "Booked again.",
     "banner_one": "{{count}} switch is off. Alarms may not ring.",
     "banner_other": "{{count}} switches are off. Alarms may not ring."
+  },
+  "backup": {
+    "title": "Backup and restore",
+    "linkHelp": "Save everything to a file, or restore on a new phone.",
+    "intro": "A backup is one file with everything you added. Save it to Files, Google Drive or WhatsApp to yourself. Restoring on a new phone sets every alarm again.",
+    "now": "Back up now",
+    "restore": "Restore from a file",
+    "shared": "Backup ready. Save it somewhere safe.",
+    "restoreTitle": "Replace this phone’s data?",
+    "restoreBody_one": "The backup from {{date}} has {{count}} thing. Everything on this phone will be replaced.",
+    "restoreBody_other": "The backup from {{date}} has {{count}} things. Everything on this phone will be replaced.",
+    "restoreConfirm": "Replace",
+    "restored_one": "Restored {{count}} thing.",
+    "restored_other": "Restored {{count}} things.",
+    "error": {
+      "not_a_backup": "That file isn’t a Munshi backup.",
+      "newer_version": "That backup is from a newer Munshi. Update the app first.",
+      "unreadable": "Couldn’t read that file."
+    },
+    "dangerTitle": "Delete",
+    "delete": "Delete all my data",
+    "deleteTitle": "Delete everything?",
+    "deleteBody": "All things, payments and attendance on this phone will be deleted and their alarms cancelled. This can’t be undone unless you have a backup.",
+    "deleteConfirm": "Delete all",
+    "deleted": "Everything is deleted."
+  },
+  "lock": {
+    "title": "App lock",
+    "off": "Off",
+    "on": "Fingerprint or PIN",
+    "prompt": "Unlock Munshi",
+    "locked": "Munshi is locked",
+    "unlock": "Unlock"
   }
 }

@@ -7,6 +7,7 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AppState, useColorScheme } from 'react-native';
 
+import { AppLockGate } from '@/components/AppLock';
 import { DbContext, openAppDb, type AppDb } from '@/db';
 import { replan, syncAlarms, watchAlarms } from '@/services/planner';
 import { Text, ThemeProvider, themeForScheme } from '@munshi/ui';
@@ -61,18 +62,21 @@ export default function RootLayout() {
         </Text>
       ) : (
         <DbContext.Provider value={appDb}>
-          <Stack
-            screenOptions={{
-              headerShown: false,
-              contentStyle: { backgroundColor: theme.colors.background },
-            }}>
-            <Stack.Screen name="(tabs)" />
-            <Stack.Screen name="onboarding" />
-            <Stack.Screen name="add/index" options={{ presentation: 'modal' }} />
-            <Stack.Screen name="add/[templateId]" />
-            <Stack.Screen name="item/[id]" />
-            <Stack.Screen name="alarm-check" />
-          </Stack>
+          <AppLockGate>
+            <Stack
+              screenOptions={{
+                headerShown: false,
+                contentStyle: { backgroundColor: theme.colors.background },
+              }}>
+              <Stack.Screen name="(tabs)" />
+              <Stack.Screen name="onboarding" />
+              <Stack.Screen name="add/index" options={{ presentation: 'modal' }} />
+              <Stack.Screen name="add/[templateId]" />
+              <Stack.Screen name="item/[id]" />
+              <Stack.Screen name="alarm-check" />
+              <Stack.Screen name="backup" />
+            </Stack>
+          </AppLockGate>
         </DbContext.Provider>
       )}
     </ThemeProvider>

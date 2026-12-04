@@ -135,6 +135,7 @@
     "phoneFound_other": "{{brand}} phone found. {{count}} switches to turn on.",
     "phoneFound_zero": "{{brand}} phone found. Everything is on.",
     "done": "Done",
-    "later": "Do it later"
+    "later": "Do it later",
+    "restore": "Restore from backup"
   }
 }
