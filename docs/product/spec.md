@@ -4,21 +4,21 @@ Status: agreed direction, 2 Dec 2026. Name "Munshi" is a working name (see [open
 
 ## The bet
 
-Munshi is the life-admin app for Indian households: one place for everything with a date, a due amount or a daily routine, that never fails to remind you, and that your family can share (from v1.1).
+Munshi is the life-admin app for households anywhere, starting with India (ADR 0017): one place for everything with a date, a due amount or a daily routine, that never fails to remind you, and that your family can share (from v1.1).
 
 It is not a grab-bag super app. One clear job with dozens of uses: passport renewal, the credit card bill, the maid's salary, the milk account, money lent to a friend, the car's PUC, a parent's insurance premium, a free trial that turns into a charge. Today these live in separate single-purpose apps, a notebook, or a WhatsApp chat with yourself.
 
 The moat is three things together, which nobody does well:
 
 1. **Reminders that never fail silently.** Android OEM battery managers (HyperOS, Funtouch/OriginOS, ColorOS) kill reminder apps. Reliability is the product.
-2. **Templates built for Indian life.** PUC, EMIs, advance tax, maid attendance, milk delivery, udhaar, later tithi dates.
+2. **Templates built for real life.** Universal packs (documents, subscriptions, bills, money lent) plus regional packs, India first: PUC, EMIs, advance tax, maid attendance, milk delivery, udhaar, later tithi dates.
 3. **Family sharing** (v1.1). In India, admin is a family job.
 
 ## Users
 
-First users: urban professionals aged 22 to 40, on Android, who run their own admin and increasingly their parents'. The maintainer is one of them. Build for that person first, widen later.
+First users: urban professionals aged 22 to 40, on Android, starting in India, who run their own admin and increasingly their parents'. The maintainer is one of them. Build for that person first, widen later.
 
-Design for people who are not technical: plain words, one primary action per screen, no jargon, Hindi as a first-class language.
+Design for people who are not technical: plain words, one primary action per screen, no jargon, Hindi as a first-class language, more languages as translation work.
 
 ## Principles
 

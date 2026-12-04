@@ -9,7 +9,7 @@ Floating point rupees produce rounding errors in salary maths (half days, advanc
 
 ## Decision
 
-All money is stored and computed as integer paise. Only `packages/core` parses and formats money. Currency is INR only.
+All money is stored and computed as integer paise. Only `packages/core` parses and formats money. Currency is INR only (superseded: each space gets a currency, see ADR 0017).
 
 ## Consequences
 

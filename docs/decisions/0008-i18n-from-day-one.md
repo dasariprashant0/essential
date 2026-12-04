@@ -5,7 +5,7 @@
 
 ## Context
 
-The audience is Indian households, including parents who prefer Hindi. Retrofitting i18n means touching every screen.
+The first audience is Indian households (ADR 0017 widens it to anywhere), including parents who prefer Hindi. Retrofitting i18n means touching every screen.
 
 ## Decision
 
