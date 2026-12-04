@@ -20,7 +20,7 @@ Decisions that aren't made yet. Each has a recommendation; the maintainer decide
 
 ## Needed before beta (M5)
 
-7. **Name.** Munshi is "for now". Not yet checked: Play Store, trademark. Other shortlisted: Chaukas, Gharwise, Lifedesk. The package id stays `com.prashantdasari.munshi` whatever the display name becomes.
+7. **Name.** Munshi is "for now", and now has to work outside India too (ADR 0017). Not yet checked: Play Store, trademark. Other shortlisted: Chaukas, Gharwise, Lifedesk. The package id stays `com.prashantdasari.munshi` whatever the display name becomes.
 8. **Repo rename** from `essential` to the final name. Cheap; GitHub redirects old URLs.
 9. **Hindi copy owner.** Who writes and reviews Hindi strings before launch.
 10. **Beta testers.** 20 to 50 people, at least 12 who'll stay opted in for 14 days.
