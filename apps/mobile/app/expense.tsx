@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 
 import { Screen } from '@/components/Screen';
 import { useDb } from '@/db';
+import { currencySymbol } from '@/lib/format';
 import { Button, Chip, ChipGroup, Field, Text } from '@munshi/ui';
 
 /** Quick expense against one part of the salary plan. */
@@ -51,7 +52,7 @@ export default function ExpenseScreen() {
       {parts.length === 0 ? <Text color="muted">{t('plan.noParts')}</Text> : null}
       <Field
         label={t('plan.amount')}
-        prefix="₹"
+        prefix={currencySymbol()}
         value={amount}
         onChangeText={(v) => {
           setAmount(v);

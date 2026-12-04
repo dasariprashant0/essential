@@ -59,3 +59,17 @@ describe('nudge', () => {
     expect(whatsappLink('hi', null)).toBe('whatsapp://send?text=hi');
   });
 });
+
+describe('currencies', () => {
+  it('formats other currencies with thousands grouping', async () => {
+    const { format, parse, paise, isCurrency } = await import('./money');
+    expect(format(paise(123456789), 'en-IN', { currency: 'USD' })).toBe('$1,234,567.89');
+    expect(format(paise(12345600), 'en-IN', { currency: 'EUR' })).toBe('€123,456');
+    expect(format(paise(12345600), 'en-IN', { currency: 'INR' })).toBe('₹1,23,456');
+    expect(format(paise(-500), 'en-IN', { currency: 'AED' })).toBe('-AED 5');
+    for (const s of ['S$1,000.50', '$1,000.50', '€ 1000.50', 'AED 1,000.50'])
+      expect(parse(s)).toEqual({ ok: true, value: 100050 });
+    expect(isCurrency('GBP')).toBe(true);
+    expect(isCurrency('XYZ')).toBe(false);
+  });
+});

@@ -2,7 +2,7 @@
 
 import { formatDate } from './item';
 import type { LocalDate } from './local-date';
-import { format as formatMoney, type Paise } from './money';
+import { format as formatMoney, type Currency, type Paise } from './money';
 import type { Locale } from './template';
 import { isUpiId, upiLink } from './upi';
 
@@ -15,6 +15,8 @@ export type NudgeInput = {
   /** The user's own UPI id and name, so the reply can be one tap. */
   myUpiId?: string | null;
   myName?: string | null;
+  /** Defaults to INR. The UPI pay link is added only for INR. */
+  currency?: Currency;
 };
 
 const text = {
@@ -38,12 +40,13 @@ const text = {
 
 export function nudgeMessage(input: NudgeInput): string {
   const t = text[input.locale];
-  const amount = formatMoney(input.amount, input.locale === 'hi' ? 'hi-IN' : 'en-IN');
+  const currency = input.currency ?? 'INR';
+  const amount = formatMoney(input.amount, input.locale === 'hi' ? 'hi-IN' : 'en-IN', { currency });
   const lines = [
     t.greeting(input.name),
     input.dueOn ? t.due(amount, formatDate(input.dueOn, input.locale)) : t.noDate(amount),
   ];
-  if (input.myUpiId && isUpiId(input.myUpiId) && input.amount > 0) {
+  if (currency === 'INR' && input.myUpiId && isUpiId(input.myUpiId) && input.amount > 0) {
     const link = upiLink({
       vpa: input.myUpiId,
       name: input.myName || input.myUpiId,

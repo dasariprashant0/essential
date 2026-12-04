@@ -1,4 +1,4 @@
-import { upi } from '@munshi/core';
+import { money, upi } from '@munshi/core';
 import { setSetting } from '@munshi/db';
 import Constants from 'expo-constants';
 import { router } from 'expo-router';
@@ -11,7 +11,8 @@ import { isAppLockOn, setAppLock } from '@/components/AppLock';
 import { useAlarmHealth } from '@/hooks/useAlarmHealth';
 import { useSettings } from '@/hooks/useMoneyMonth';
 import { LANGUAGES, type Language } from '@/i18n';
-import { Button, Field, Row, Segmented, Text, useTheme } from '@munshi/ui';
+import { setCurrency } from '@/lib/format';
+import { Button, Chip, ChipGroup, Field, Row, Segmented, Text, useTheme } from '@munshi/ui';
 
 export default function YouScreen() {
   const { t, i18n } = useTranslation('you');
@@ -29,6 +30,12 @@ export default function YouScreen() {
 
   const upiTrimmed = upiId.trim();
   const upiError = upiTrimmed !== '' && !upi.isUpiId(upiTrimmed) ? t('payments.upiInvalid') : undefined;
+
+  const changeCurrency = (code: money.Currency) => {
+    setSetting(db, 'currency', code);
+    setCurrency(code);
+    refresh();
+  };
 
   const saveName = () => {
     setSetting(db, 'myName', name.trim() || null);
@@ -52,6 +59,20 @@ export default function YouScreen() {
         value={(LANGUAGES as readonly string[]).includes(i18n.language) ? (i18n.language as Language) : 'en'}
         onChange={(lng) => void i18n.changeLanguage(lng)}
       />
+
+      <View style={{ gap: theme.values.s1 }}>
+        <Text variant="label">{t('currency')}</Text>
+        <ChipGroup>
+          {(Object.keys(money.CURRENCIES) as money.Currency[]).map((code) => (
+            <Chip
+              key={code}
+              label={`${money.CURRENCIES[code].trim()} ${code}`}
+              selected={settings.currency === code}
+              onPress={() => changeCurrency(code)}
+            />
+          ))}
+        </ChipGroup>
+      </View>
 
       <Row
         title={t('alarmCheck.link')}
@@ -92,20 +113,22 @@ export default function YouScreen() {
           autoCapitalize="words"
           returnKeyType="done"
         />
-        <Field
-          label={t('payments.upiId')}
-          placeholder="name@okaxis"
-          value={upiId}
-          onChangeText={setUpiId}
-          onBlur={saveUpi}
-          onSubmitEditing={saveUpi}
-          autoCapitalize="none"
-          autoCorrect={false}
-          keyboardType="email-address"
-          returnKeyType="done"
-          hint={t('payments.upiHelp')}
-          error={upiError}
-        />
+        {settings.currency === 'INR' ? (
+          <Field
+            label={t('payments.upiId')}
+            placeholder="name@okaxis"
+            value={upiId}
+            onChangeText={setUpiId}
+            onBlur={saveUpi}
+            onSubmitEditing={saveUpi}
+            autoCapitalize="none"
+            autoCorrect={false}
+            keyboardType="email-address"
+            returnKeyType="done"
+            hint={t('payments.upiHelp')}
+            error={upiError}
+          />
+        ) : null}
       </View>
 
       <View style={{ gap: theme.values.s3 }}>

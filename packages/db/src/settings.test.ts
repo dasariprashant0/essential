@@ -10,7 +10,7 @@ describe('settings', () => {
     setSetting(db, 'myUpiId', 'me@okaxis');
     setSetting(db, 'paidLeaves', 4);
     setSetting(db, 'paidLeaves', 3);
-    expect(getSettings(db)).toEqual({ myName: null, myUpiId: 'me@okaxis', paidLeaves: 3 });
+    expect(getSettings(db)).toEqual({ myName: null, myUpiId: 'me@okaxis', paidLeaves: 3, currency: 'INR' });
     setSetting(db, 'myUpiId', null);
     expect(getSettings(db).myUpiId).toBeNull();
   });

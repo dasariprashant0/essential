@@ -42,6 +42,7 @@ export default function MoneyScreen() {
       dueOn: row.dueOn,
       myUpiId: settings.myUpiId,
       myName: settings.myName,
+      currency: settings.currency,
     });
     void openUrl(whatsappLink(message, row.person?.phone), 'WhatsApp');
   };
@@ -151,7 +152,7 @@ export default function MoneyScreen() {
 
       {!!data?.owedToYou.length && (
         <Section title={t('sections.owedToYou')}>
-          {!settings.myUpiId && (
+          {settings.currency === 'INR' && !settings.myUpiId && (
             <Text variant="small" color="muted">
               {t('nudge.noUpi')}
             </Text>
@@ -168,7 +169,7 @@ export default function MoneyScreen() {
         <Section title={t('sections.youOwe')}>
           {data.youOwe.map((r) => (
             <IouBlock key={r.item.id} row={r} onOpen={open}>
-              {r.person?.upiId && upi.isUpiId(r.person.upiId) ? (
+              {settings.currency === 'INR' && r.person?.upiId && upi.isUpiId(r.person.upiId) ? (
                 <Button variant="line" label={t('actions.pay')} onPress={() => payBack(r)} />
               ) : null}
             </IouBlock>

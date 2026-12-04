@@ -1,5 +1,6 @@
 // Device settings in device_kv. Device-local by design: a new phone starts from defaults until sync (v1.1).
 
+import type { money } from '@munshi/core';
 import { eq } from 'drizzle-orm';
 
 import type { Db } from './client';
@@ -12,9 +13,11 @@ export type Settings = {
   myUpiId: string | null;
   /** Leaves per month not deducted from home help salary. */
   paidLeaves: number;
+  /** Currency for every amount (ADR 0017). UPI features show only for INR. */
+  currency: money.Currency;
 };
 
-export const DEFAULT_SETTINGS: Settings = { myName: null, myUpiId: null, paidLeaves: 2 };
+export const DEFAULT_SETTINGS: Settings = { myName: null, myUpiId: null, paidLeaves: 2, currency: 'INR' };
 
 const PREFIX = 'setting.';
 

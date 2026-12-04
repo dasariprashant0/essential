@@ -16,7 +16,7 @@ import { Alert, View } from 'react-native';
 import { PickerField } from '@/components/PickerField';
 import { Screen } from '@/components/Screen';
 import { useDb } from '@/db';
-import { rupees } from '@/lib/format';
+import { currencySymbol, rupees } from '@/lib/format';
 import { Button, Chip, ChipGroup, Field, Row, Segmented, Text, useTheme } from '@munshi/ui';
 
 const ROLES: PartRole[] = ['needs', 'wants', 'savings', 'other'];
@@ -167,7 +167,7 @@ export default function PlanScreen() {
       <View style={{ gap: theme.values.s3 }}>
         <Field
           label={t('plan.incomeLabel')}
-          prefix="₹"
+          prefix={currencySymbol()}
           value={income}
           onChangeText={setIncome}
           onBlur={() => income && void saveIncomeNow()}
@@ -251,7 +251,7 @@ export default function PlanScreen() {
           />
           <Field
             label={draft.share === 'percent' ? t('plan.percent') : t('plan.amount')}
-            prefix={draft.share === 'percent' ? undefined : '₹'}
+            prefix={draft.share === 'percent' ? undefined : currencySymbol()}
             value={draft.value}
             onChangeText={(value) => {
               setDraft({ ...draft, value });
@@ -279,7 +279,7 @@ export default function PlanScreen() {
               </Text>
               <Field
                 label={t('plan.goalTarget')}
-                prefix="₹"
+                prefix={currencySymbol()}
                 value={draft.target}
                 onChangeText={(target) => setDraft({ ...draft, target })}
                 keyboardType="decimal-pad"
