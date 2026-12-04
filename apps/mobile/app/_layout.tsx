@@ -82,6 +82,7 @@ export default function RootLayout() {
               <Stack.Screen name="backup" />
               <Stack.Screen name="plan" />
               <Stack.Screen name="expense" options={{ presentation: 'modal' }} />
+              <Stack.Screen name="sample" />
             </Stack>
           </AppLockGate>
         </DbContext.Provider>
