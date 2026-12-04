@@ -83,7 +83,7 @@
     "title": "Quick add",
     "inputLabel": "Say it in your words",
     "placeholder": "Car insurance renews 14 Mar 2027",
-    "hint": "Hindi, English or both. Works offline.",
+    "hint": "Hindi, English or both. Works offline. To speak instead, tap the mic on your keyboard.",
     "understood": "We understood",
     "template": "What",
     "noTemplate": "Not sure. Pick a template.",
