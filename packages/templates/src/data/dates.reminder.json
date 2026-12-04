@@ -1,0 +1,65 @@
+{
+  "id": "dates.reminder",
+  "version": 1,
+  "pack": "dates",
+  "name": {
+    "en": "Remind me",
+    "hi": "मुझे याद दिलाएँ"
+  },
+  "keywords": {
+    "en": ["remind", "reminder", "call", "todo", "note"],
+    "hi": ["याद", "रिमाइंडर", "कॉल"]
+  },
+  "fields": [
+    {
+      "key": "what",
+      "type": "text",
+      "label": {
+        "en": "What",
+        "hi": "क्या"
+      },
+      "required": true,
+      "placeholder": "Call the bank"
+    },
+    {
+      "key": "on",
+      "type": "date",
+      "label": {
+        "en": "Date",
+        "hi": "तारीख़"
+      },
+      "required": true,
+      "role": "primaryDate"
+    },
+    {
+      "key": "at",
+      "type": "time",
+      "label": {
+        "en": "Time",
+        "hi": "समय"
+      },
+      "required": true
+    }
+  ],
+  "schedule": {
+    "kind": "once",
+    "from": "on",
+    "atFrom": "at"
+  },
+  "alerts": [
+    {
+      "offset": {},
+      "level": "notify"
+    }
+  ],
+  "money": null,
+  "action": "done",
+  "title": {
+    "en": "{what}",
+    "hi": "{what}"
+  },
+  "summary": {
+    "en": "{on:date} at {at}",
+    "hi": "{on:date}, {at} बजे"
+  }
+}

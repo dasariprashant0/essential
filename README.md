@@ -10,7 +10,7 @@ An open-source life-admin app for households anywhere, India first, built with E
 ## What it will do (v1)
 
 - **Four alert levels** per reminder: Quiet, Notify, Nag (repeats until done) and Ring (full-screen alarm through silent mode).
-- **56 templates**, universal plus India-specific packs: bills and dues, documents and renewals, vehicle, home and warranties, home help and daily deliveries, money lent, health (medicines, doctor visits, vaccinations), tax calendar.
+- **57 templates**, universal plus India-specific packs: bills and dues, documents and renewals, vehicle, home and warranties, home help and daily deliveries, money lent, health (medicines, doctor visits, vaccinations), tax calendar.
 - **Money tied to obligations**: what's due, what's paid, who owes whom this month. Mark paid, month-end salary, WhatsApp nudges with a UPI link.
 - **Reliability you can see**: a health screen, OEM-specific battery steps, a test alarm, and automatic re-booking after reboot and updates.
 - **English and Hindi**, encrypted Google Drive backup, app lock.

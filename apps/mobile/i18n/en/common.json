@@ -13,7 +13,10 @@
     "next7": "Next 7 days",
     "start": "Add the first thing you never want to forget: a renewal, a bill, a birthday or an alarm months away.",
     "addFirst": "Add something",
-    "quickAdd": "Type it"
+    "quickAdd": "Type it",
+    "moneyThisMonth": "Money this month",
+    "stillDue": "{{amount}} still due",
+    "planLeft": "{{amount}} left in your plan"
   },
   "things": {
     "empty": "Nothing tracked yet.",
@@ -27,7 +30,8 @@
     "nextMonth": "Next month",
     "dueCount_one": "{{count}} due",
     "dueCount_other": "{{count}} due",
-    "nothingThisDay": "Nothing due this day."
+    "nothingThisDay": "Nothing due this day.",
+    "all": "All"
   },
   "notFound": {
     "title": "This screen doesn't exist.",

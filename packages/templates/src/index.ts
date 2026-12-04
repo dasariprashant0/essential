@@ -17,6 +17,7 @@ import datesAnniversary from './data/dates.anniversary.json';
 import datesBirthday from './data/dates.birthday.json';
 import datesCountdown from './data/dates.countdown.json';
 import datesExam from './data/dates.exam.json';
+import datesReminder from './data/dates.reminder.json';
 import datesTravel from './data/dates.travel.json';
 import documentsDrivingLicence from './data/documents.driving_licence.json';
 import documentsHealthInsurance from './data/documents.health_insurance.json';
@@ -75,6 +76,7 @@ export const templates: readonly Template[] = [
   billsMembership,
   billsSchoolFees,
   datesAlarm,
+  datesReminder,
   datesBirthday,
   datesCountdown,
   datesAnniversary,

@@ -13,7 +13,10 @@
     "next7": "अगले 7 दिन",
     "start": "पहली ऐसी चीज़ जोड़ें जो आप कभी भूलना नहीं चाहते: नवीनीकरण, बिल, जन्मदिन या महीनों बाद का अलार्म।",
     "addFirst": "कुछ जोड़ें",
-    "quickAdd": "लिखें"
+    "quickAdd": "लिखें",
+    "moneyThisMonth": "इस महीने का पैसा",
+    "stillDue": "{{amount}} अभी देना है",
+    "planLeft": "प्लान में {{amount}} बाकी"
   },
   "things": {
     "empty": "अभी कुछ भी ट्रैक नहीं हो रहा।",
@@ -27,7 +30,8 @@
     "nextMonth": "अगला महीना",
     "dueCount_one": "{{count}} बाकी",
     "dueCount_other": "{{count}} बाकी",
-    "nothingThisDay": "इस दिन कुछ नहीं है।"
+    "nothingThisDay": "इस दिन कुछ नहीं है।",
+    "all": "सब"
   },
   "notFound": {
     "title": "यह स्क्रीन मौजूद नहीं है।",
