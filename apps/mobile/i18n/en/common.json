@@ -31,7 +31,8 @@
     "cancel": "Cancel",
     "delete": "Delete",
     "edit": "Edit",
-    "search": "Search"
+    "search": "Search",
+    "next": "Next"
   },
   "when": {
     "today": "Today",
@@ -110,6 +111,22 @@
     "pitch2": "Set an alarm for any date, even months away.",
     "promise": "No sign-up. Works offline. No ads.",
     "pick": "What should we never let you forget?",
-    "pickHint": "Pick any. You can add more later."
+    "pickHint": "Pick any. You can add more later.",
+    "pitch3": "Track home help attendance, bills, money lent, and renewals in one place.",
+    "step": "Step {{n}} of {{of}}",
+    "skip": "Skip for now",
+    "setupTitle": "Fill in the dates",
+    "setupHint": "Tap each one to add its date. Skip any you like.",
+    "added": "Added",
+    "fill": "Add date",
+    "ready_one": "{{count}} reminder ready",
+    "ready_other": "{{count}} reminders ready",
+    "reliableTitle": "Make reminders reliable",
+    "reliableHint": "Allow these so alarms ring on time, even with the phone locked.",
+    "phoneFound_one": "{{brand}} phone found. One switch to turn on.",
+    "phoneFound_other": "{{brand}} phone found. {{count}} switches to turn on.",
+    "phoneFound_zero": "{{brand}} phone found. Everything is on.",
+    "done": "Done",
+    "later": "Do it later"
   }
 }

@@ -24,9 +24,9 @@
     "local": "Everything stays on this phone. No account, no ads."
   },
   "alarmCheck": {
-    "title": "Alarm check",
-    "link": "Alarm check",
-    "linkHelp": "If an alarm didn't ring, start here.",
+    "title": "Reminder health",
+    "link": "Reminder health",
+    "linkHelp": "Check alarms, permissions and run a test ring.",
     "native": "Native alarms are on.",
     "interim": "This build has no native alarms, so alarms only arrive as notifications. Install the preview build.",
     "lastError": "Last error",
@@ -52,6 +52,8 @@
     "booked_other": "{{count}} alarms booked",
     "none": "Nothing booked with Android.",
     "replan": "Book again now",
-    "replanned": "Booked again."
+    "replanned": "Booked again.",
+    "banner_one": "{{count}} switch is off. Alarms may not ring.",
+    "banner_other": "{{count}} switches are off. Alarms may not ring."
   }
 }

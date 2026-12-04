@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { Screen } from '@/components/Screen';
+import { useAlarmHealth } from '@/hooks/useAlarmHealth';
 import { useSettings } from '@/hooks/useMoneyMonth';
 import { LANGUAGES, type Language } from '@/i18n';
 import { Button, Field, Row, Segmented, Text, useTheme } from '@munshi/ui';
@@ -16,6 +17,7 @@ export default function YouScreen() {
   const { t: tc } = useTranslation();
   const theme = useTheme();
   const { db, settings, refresh } = useSettings();
+  const health = useAlarmHealth();
   const [name, setName] = useState(settings.myName ?? '');
   const [upiId, setUpiId] = useState(settings.myUpiId ?? '');
   const names: Record<Language, string> = { en: t('english'), hi: t('hindi') };
@@ -48,7 +50,8 @@ export default function YouScreen() {
 
       <Row
         title={t('alarmCheck.link')}
-        meta={t('alarmCheck.linkHelp')}
+        meta={health.fixes > 0 ? t('alarmCheck.banner', { count: health.fixes }) : t('alarmCheck.linkHelp')}
+        metaColor={health.fixes > 0 ? 'danger' : 'muted'}
         trailing="›"
         onPress={() => router.push('/alarm-check')}
       />
