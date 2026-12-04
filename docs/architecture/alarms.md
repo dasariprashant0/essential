@@ -37,6 +37,7 @@ consumeFireEvents(): Promise<FireEvent[]>      // fired/acked while JS wasn't ru
 - Stop, Mark done, a 5-minute timeout and missed-while-off are recorded as events. JS reads them with `consumeFireEvents()` on open and resume, and gets them live through `onAlarmEvent`; `applyAlarmEvents` in `@munshi/db` turns them into `handleFired` (nag chaining), `answerOccurrence` and fire log rows.
 - `RebookReceiver` re-books everything in the store on boot, locked boot, package replaced, time and zone change, quick boot and exact-alarm permission granted. An alarm less than 15 minutes overdue fires 5 seconds later; older ones become `missed` events.
 - Test alarms (`testRing`) use the key prefix `test:` and are hidden from `list()` and events, so the planner never cancels them.
+- Snooze (ring screen and ring notification) books a Ring 10 minutes out in one fixed slot with the key `test:snooze:<original key>`, so the planner leaves it alone. Stop or Mark done on a snoozed ring reports against the original key, so Mark done still answers the occurrence.
 
 Known gap: a Nag's next repeat is booked by JS in `handleFired`, so if the app process is dead when a nag fires, the next repeat is booked the next time the app opens. The watchdog task closes this gap.
 

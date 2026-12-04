@@ -6,4 +6,5 @@
   <string name="munshi_channel_system">ऐप की स्थिति</string>
   <string name="munshi_action_stop">बंद करें</string>
   <string name="munshi_action_done">हो गया</string>
+  <string name="munshi_action_snooze">10 मिनट बाद</string>
 </resources>

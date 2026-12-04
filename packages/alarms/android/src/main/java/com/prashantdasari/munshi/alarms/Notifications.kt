@@ -99,6 +99,7 @@ object Notifications {
       .setAutoCancel(false)
       .addAction(0, context.getString(R.string.munshi_action_stop), actionIntent(context, AlarmReceiver.ACTION_DISMISS, alarm))
       .addAction(0, context.getString(R.string.munshi_action_done), actionIntent(context, AlarmReceiver.ACTION_DONE, alarm))
+      .addAction(0, context.getString(R.string.munshi_action_snooze), actionIntent(context, AlarmReceiver.ACTION_SNOOZE, alarm))
     // The ring service plays the sound itself; the notification stays quiet so it isn't heard twice.
     if (silent) b.setSilent(true)
     val n = b.build()
@@ -121,6 +122,7 @@ object Notifications {
       .setAction(action)
       .putExtra(AlarmReceiver.EXTRA_CODE, alarm.requestCode)
       .putExtra(AlarmReceiver.EXTRA_KEY, alarm.key)
+      .putExtra(AlarmReceiver.EXTRA_ALARM, alarm.toJson().toString())
     return PendingIntent.getBroadcast(
       context,
       alarm.requestCode,

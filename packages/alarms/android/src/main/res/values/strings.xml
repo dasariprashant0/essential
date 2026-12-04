@@ -6,4 +6,5 @@
   <string name="munshi_channel_system">App status</string>
   <string name="munshi_action_stop">Stop</string>
   <string name="munshi_action_done">Mark done</string>
+  <string name="munshi_action_snooze">Snooze 10 min</string>
 </resources>
