@@ -1,6 +1,6 @@
-# Munshi: agent and contributor context
+# Lifedesk: agent and contributor context
 
-Munshi is an open-source, local-first life-admin app for households anywhere (India first, ADR 0017), built with Expo for Android. One engine tracks anything with a date, a due amount or a daily routine: renewals, bills and EMIs, home help attendance and salary, money lent, and alarms set for any date months ahead. Reminders must never fail silently.
+Lifedesk is an open-source, local-first life-admin app for households anywhere (India first, ADR 0017), built with Expo for Android. One engine tracks anything with a date, a due amount or a daily routine: renewals, bills and EMIs, home help attendance and salary, money lent, and alarms set for any date months ahead. Reminders must never fail silently.
 
 Read this file before writing code. It is the short version; the full context is in [`docs/`](docs/README.md).
 

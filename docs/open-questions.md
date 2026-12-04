@@ -20,8 +20,8 @@ Decisions that aren't made yet. Each has a recommendation; the maintainer decide
 
 ## Needed before beta (M5)
 
-7. **Name.** Munshi is "for now", and now has to work outside India too (ADR 0017). Not yet checked: Play Store, trademark. Other shortlisted: Chaukas, Gharwise, Lifedesk. The package id stays `com.prashantdasari.munshi` whatever the display name becomes.
-8. **Repo rename** from `essential` to the final name. Cheap; GitHub redirects old URLs.
+7. **Name.** Decided 4 Dec 2026: Lifedesk (ADR 0011). Still to do before the first Play upload: trademark search. The package id stays `com.prashantdasari.munshi`.
+8. **Repo rename.** Done 4 Dec 2026: `dasariprashant0/lifedesk`.
 9. **Hindi copy owner.** Who writes and reviews Hindi strings before launch.
 10. **Beta testers.** 20 to 50 people, at least 12 who'll stay opted in for 14 days.
 
@@ -37,5 +37,5 @@ Decisions that aren't made yet. Each has a recommendation; the maintainer decide
 - Backup encryption: the user chooses Standard or Private (ADR 0014).
 - Quick add: English, Hindi and Hinglish, typed or spoken, in v1 (ADR 0015).
 - Dates and recurrence without a Temporal polyfill (ADR 0016).
-- Privacy policy and beta landing page at `munshi.prashantdasari.com` (the maintainer's live domain is prashantdasari.com), on Cloudflare Pages.
+- Privacy policy and beta landing page at `lifedesk.prashantdasari.com` (the maintainer's live domain is prashantdasari.com), on Cloudflare Pages.
 - Dependabot PRs #1 and #2 merged. Claude permissions list added to `.claude/settings.json`.

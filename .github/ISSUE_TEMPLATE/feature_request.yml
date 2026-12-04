@@ -1,5 +1,5 @@
 name: Feature request
-description: Suggest something Munshi should keep track of, or a change to how it works
+description: Suggest something Lifedesk should keep track of, or a change to how it works
 labels: [enhancement]
 body:
   - type: textarea

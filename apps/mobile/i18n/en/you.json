@@ -47,7 +47,7 @@
       "ringChannelEnabled": "Alarm sound channel",
       "autostart": "Autostart"
     },
-    "autostartHelp": "Xiaomi, Vivo, iQOO and Oppo stop alarms of apps without autostart. Turn it on for Munshi.",
+    "autostartHelp": "Xiaomi, Vivo, iQOO and Oppo stop alarms of apps without autostart. Turn it on for Lifedesk.",
     "booked_one": "{{count}} alarm booked",
     "booked_other": "{{count}} alarms booked",
     "none": "Nothing booked with Android.",
@@ -70,8 +70,8 @@
     "restored_one": "Restored {{count}} thing.",
     "restored_other": "Restored {{count}} things.",
     "error": {
-      "not_a_backup": "That file isn’t a Munshi backup.",
-      "newer_version": "That backup is from a newer Munshi. Update the app first.",
+      "not_a_backup": "That file isn’t a Lifedesk backup.",
+      "newer_version": "That backup is from a newer Lifedesk. Update the app first.",
       "unreadable": "Couldn’t read that file."
     },
     "dangerTitle": "Delete",
@@ -85,8 +85,8 @@
     "title": "App lock",
     "off": "Off",
     "on": "Fingerprint or PIN",
-    "prompt": "Unlock Munshi",
-    "locked": "Munshi is locked",
+    "prompt": "Unlock Lifedesk",
+    "locked": "Lifedesk is locked",
     "unlock": "Unlock"
   }
 }

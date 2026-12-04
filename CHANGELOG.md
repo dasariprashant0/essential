@@ -15,7 +15,7 @@ All notable changes to this project are recorded here. The format follows [Keep 
 - Bahi-khata app icon, adaptive and monochrome layers, splash mark, notification glyph, Play icon and feature graphic.
 
 ### Changed
-- Renamed the app from Essential to Munshi (working name). Android only.
+- Renamed the app from Essential to Lifedesk (working name). Android only.
 
 ### Removed
 - v0 prototype code (AsyncStorage alarms and expense log), web support and unused template files.

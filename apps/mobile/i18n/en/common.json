@@ -1,5 +1,5 @@
 {
-  "appName": "Munshi",
+  "appName": "Lifedesk",
   "tabs": {
     "today": "Today",
     "things": "Things",
@@ -135,7 +135,7 @@
   },
   "onboarding": {
     "start": "Get started",
-    "pitch1": "Munshi remembers dates, bills, renewals and daily help so you don't have to.",
+    "pitch1": "Lifedesk remembers dates, bills, renewals and daily help so you don't have to.",
     "pitch2": "Set an alarm for any date, even months away.",
     "promise": "No sign-up. Works offline. No ads.",
     "pick": "What should we never let you forget?",

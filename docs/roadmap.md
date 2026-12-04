@@ -14,7 +14,7 @@ Goal: the repo shape that every later milestone assumes.
 - [x] `eas init`, first EAS build (preview profile) installed on the maintainer's phone.
 - [x] Brand assets: icon master, adaptive layers, notification glyph, splash.
 
-Exit: `npm run check` and tests pass in CI; dev build with the Munshi icon opens to an empty four-tab shell in English and Hindi.
+Exit: `npm run check` and tests pass in CI; dev build with the Lifedesk icon opens to an empty four-tab shell in English and Hindi.
 
 ## M1: Engine
 
@@ -70,7 +70,7 @@ Exit: everything in [spec v1 scope](product/spec.md#v1-scope-public-android-laun
 
 ## M5: Closed beta
 
-- [ ] Display name final (package id decided, ADR 0011), Play developer account, privacy policy and landing page live at `munshi.prashantdasari.com`.
+- [ ] Display name final (package id decided, ADR 0011), Play developer account, privacy policy and landing page live at `lifedesk.prashantdasari.com`.
 - [ ] Play closed testing with 20 to 50 people; at least 12 opted in for 14 consecutive days (Play's gate for new personal accounts).
 - [ ] Usability test of mono vs sans fonts with 5 to 10 non-technical users.
 - [ ] Weekly: reminder telemetry by OEM, crash-free rate, which templates get added.

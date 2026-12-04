@@ -1,4 +1,4 @@
-# Munshi docs
+# Lifedesk docs
 
 Start with the product spec, then the architecture overview. Everything here is the authoritative, public version of the planning done before the build.
 

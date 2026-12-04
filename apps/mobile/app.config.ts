@@ -12,9 +12,9 @@ const PACKAGE_ID = 'com.prashantdasari.munshi';
 const EAS_PROJECT_ID = process.env.EAS_PROJECT_ID ?? '171414c8-6002-4265-8703-f027f9e4f0b0';
 
 const VARIANTS: Record<Variant, { name: string; packageSuffix: string; scheme: string }> = {
-  development: { name: 'Munshi (Dev)', packageSuffix: '.dev', scheme: 'munshi-dev' },
-  preview: { name: 'Munshi (Preview)', packageSuffix: '.preview', scheme: 'munshi-preview' },
-  production: { name: 'Munshi', packageSuffix: '', scheme: 'munshi' },
+  development: { name: 'Lifedesk (Dev)', packageSuffix: '.dev', scheme: 'lifedesk-dev' },
+  preview: { name: 'Lifedesk (Preview)', packageSuffix: '.preview', scheme: 'lifedesk-preview' },
+  production: { name: 'Lifedesk', packageSuffix: '', scheme: 'lifedesk' },
 };
 
 const v = VARIANTS[VARIANT];

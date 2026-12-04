@@ -1,10 +1,10 @@
 # Product spec
 
-Status: agreed direction, 2 Dec 2026. Name "Munshi" is a working name (see [open questions](../open-questions.md)).
+Status: agreed direction, 2 Dec 2026. Name "Lifedesk" is a working name (see [open questions](../open-questions.md)).
 
 ## The bet
 
-Munshi is the life-admin app for households anywhere, starting with India (ADR 0017): one place for everything with a date, a due amount or a daily routine, that never fails to remind you, and that your family can share (from v1.1).
+Lifedesk is the life-admin app for households anywhere, starting with India (ADR 0017): one place for everything with a date, a due amount or a daily routine, that never fails to remind you, and that your family can share (from v1.1).
 
 It is not a grab-bag super app. One clear job with dozens of uses: passport renewal, the credit card bill, the maid's salary, the milk account, money lent to a friend, the car's PUC, a parent's insurance premium, a free trial that turns into a charge. Today these live in separate single-purpose apps, a notebook, or a WhatsApp chat with yourself.
 
