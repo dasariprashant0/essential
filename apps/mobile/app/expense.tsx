@@ -36,7 +36,18 @@ export default function ExpenseScreen() {
     <Screen
       title={t('plan.expenseTitle')}
       onBack={() => router.back()}
-      footer={<Button label={t('plan.saveExpense')} onPress={save} disabled={!partId} />}>
+      footer={
+        <Button
+          variant="solid"
+          label={
+            parts.find((p) => p.id === partId)?.role === 'savings'
+              ? t('plan.saveToSavings')
+              : t('plan.saveExpense')
+          }
+          onPress={save}
+          disabled={!partId}
+        />
+      }>
       {parts.length === 0 ? <Text color="muted">{t('plan.noParts')}</Text> : null}
       <Field
         label={t('plan.amount')}

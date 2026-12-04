@@ -125,6 +125,13 @@
     "fromPart": "From",
     "note": "Note",
     "notePlaceholder": "What was it for?",
-    "noParts": "Add parts to your salary plan first."
+    "noParts": "Add parts to your salary plan first.",
+    "goalHelp": "Saving for something? Add a target and the plan shows how much to put aside each month.",
+    "goalTarget": "Goal amount (optional)",
+    "goalBy": "By (optional)",
+    "goalSaved": "{{saved}} of {{target}} saved ({{percent}}%)",
+    "goalPerMonth": "{{amount}}/month to reach it by {{date}}",
+    "goalReached": "Goal of {{target}} reached",
+    "saveToSavings": "Add to savings"
   }
 }

@@ -15,6 +15,7 @@ A plan is not a dated obligation, so it does not fit the item engine (ADR 0006):
 - `log_entries` gets a nullable `part_id`. A quick expense is a `kind = expense` entry with `item_id` null and the part it came out of. Logging is optional; the plan is useful without it.
 - `core.planBudget` turns income and parts into planned, spent and left per part, and what is not yet planned. Shares round down to whole paise.
 - The Money tab shows the plan for the selected month, with bills, EMIs and home help already in the app shown as committed, so the user can see whether their Needs part covers them.
+- A savings part can carry a goal (`target_paise`, optional `target_on`). Everything ever logged to that part counts as saved, and `core.goalProgress` says what to set aside each month to get there on time.
 - Three starter splits (50/30/20, Saver, Household) give a plan in one tap.
 
 ## Consequences

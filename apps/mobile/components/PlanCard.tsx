@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
 import { useBudgetMonth } from '@/hooks/useBudgetMonth';
-import { rupees } from '@/lib/format';
+import { date, rupees } from '@/lib/format';
 import { Button, Row, Text, useTheme } from '@munshi/ui';
 
 /** Top of the Money tab: the salary plan for the month, or a prompt to make one. */
@@ -60,6 +60,27 @@ export function PlanCard({ month }: { month: Month }) {
       />
       {parts.map((p) => {
         const row = byId.get(p.id)!;
+        const goal = data.goals.get(p.id);
+        if (goal) {
+          return (
+            <Row
+              key={p.id}
+              title={p.name}
+              meta={
+                goal.remainingPaise === 0
+                  ? t('plan.goalReached', { target: rupees(p.targetPaise!) })
+                  : `${t('plan.goalSaved', { saved: rupees(goal.savedPaise), target: rupees(p.targetPaise!), percent: goal.percent })}${
+                      p.targetOn
+                        ? ` · ${t('plan.goalPerMonth', { amount: rupees(goal.perMonthPaise), date: date(p.targetOn) })}`
+                        : ''
+                    }`
+              }
+              metaColor={goal.remainingPaise === 0 ? 'ok' : 'muted'}
+              trailing={rupees(row.plannedPaise)}
+              onPress={() => router.push({ pathname: '/expense', params: { partId: p.id } })}
+            />
+          );
+        }
         return (
           <Row
             key={p.id}

@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest';
 
-import { formatPercent, parsePercent, planBudget, STARTER_PLANS, type BudgetPart } from './budget';
+import {
+  formatPercent,
+  goalProgress,
+  parsePercent,
+  planBudget,
+  STARTER_PLANS,
+  type BudgetPart,
+} from './budget';
 import { paise } from './money';
 
 const part = (id: string, p: Partial<BudgetPart>): BudgetPart => ({
@@ -61,5 +68,27 @@ describe('percent', () => {
     expect(formatPercent(2000)).toBe('20%');
     expect(formatPercent(1250)).toBe('12.5%');
     expect(formatPercent(1234)).toBe('12.34%');
+  });
+});
+
+describe('goalProgress', () => {
+  it('spreads what is left over the months to the target month', () => {
+    const g = goalProgress(paise(1_00_000_00), paise(10_000_00), '2027-06-15', '2026-12-04');
+    expect(g.monthsLeft).toBe(7);
+    expect(g.remainingPaise).toBe(90_000_00);
+    expect(g.perMonthPaise).toBe(12_858_00);
+    expect(g.percent).toBe(10);
+  });
+
+  it('asks for everything this month when the date is this month or past, and caps at 100%', () => {
+    expect(goalProgress(paise(5_000_00), paise(1_000_00), '2026-12-31', '2026-12-04').monthsLeft).toBe(1);
+    expect(goalProgress(paise(5_000_00), paise(1_000_00), '2026-11-01', '2026-12-04')).toMatchObject({
+      monthsLeft: 0,
+      perMonthPaise: 4_000_00,
+    });
+    expect(goalProgress(paise(5_000_00), paise(6_000_00), null, '2026-12-04')).toMatchObject({
+      percent: 100,
+      remainingPaise: 0,
+    });
   });
 });

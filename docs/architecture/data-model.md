@@ -90,7 +90,7 @@ One table for every dated record: payments, attendance, deliveries, medicine tak
 
 ### `budgets` and `budget_parts`
 
-The salary plan (ADR 0018). `budgets`: `income_paise`, `pay_day` (1 to 31); one live row per space. `budget_parts`: `budget_id`, `name`, `share` (`amount` or `percent`), `amount_paise` or `percent_bp` (basis points, 2000 = 20%), `role` (`needs`, `wants`, `savings`, `other`), `sort_order`. `log_entries.part_id` links a quick expense to its part.
+The salary plan (ADR 0018). `budgets`: `income_paise`, `pay_day` (1 to 31); one live row per space. `budget_parts`: `budget_id`, `name`, `share` (`amount` or `percent`), `amount_paise` or `percent_bp` (basis points, 2000 = 20%), `role` (`needs`, `wants`, `savings`, `other`), `target_paise` and `target_on` (savings goals), `sort_order`. `log_entries.part_id` links a quick expense to its part.
 
 ### `alerts` (device-local)
 

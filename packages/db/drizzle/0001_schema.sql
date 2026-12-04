@@ -11,6 +11,8 @@ CREATE TABLE `budget_parts` (
 	`amount_paise` integer,
 	`percent_bp` integer,
 	`role` text NOT NULL,
+	`target_paise` integer,
+	`target_on` text,
 	`sort_order` integer NOT NULL
 );
 --> statement-breakpoint

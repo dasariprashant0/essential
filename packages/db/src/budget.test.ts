@@ -91,3 +91,44 @@ describe('budget', () => {
     expect(getBudget(other.db)!.parts.map((p) => p.name)).toEqual(['SIP']);
   });
 });
+
+describe('savings goals', () => {
+  it('counts everything logged to a savings part towards its goal', () => {
+    const { db, ctx } = setup();
+    const budget = saveIncome(db, ctx, { incomePaise: 60_000_00, payDay: 1 });
+    const trip = addPart(db, ctx, budget.id, {
+      name: 'Goa trip',
+      role: 'savings',
+      share: 'amount',
+      amountPaise: 5_000_00,
+      percentBp: null,
+      targetPaise: 30_000_00,
+      targetOn: '2027-05-01',
+    });
+    const fun = addPart(db, ctx, budget.id, {
+      name: 'Fun',
+      role: 'wants',
+      share: 'amount',
+      amountPaise: 1_000_00,
+      percentBp: null,
+      targetPaise: 9_00,
+      targetOn: null,
+    });
+    expect(fun.targetPaise).toBeNull();
+    addExpense(db, ctx, {
+      partId: trip.id,
+      amountPaise: 5_000_00,
+      occurredAt: '2026-11-03T10:00:00.000Z',
+      note: null,
+    });
+    addExpense(db, ctx, {
+      partId: trip.id,
+      amountPaise: 5_000_00,
+      occurredAt: '2026-12-03T10:00:00.000Z',
+      note: null,
+    });
+    const g = budgetMonth(db, DEC, opts)!.goals.get(trip.id)!;
+    expect(g).toMatchObject({ savedPaise: 10_000_00, remainingPaise: 20_000_00, monthsLeft: 6, percent: 33 });
+    expect(budgetMonth(db, DEC, opts)!.goals.has(fun.id)).toBe(false);
+  });
+});

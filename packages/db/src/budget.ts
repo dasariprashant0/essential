@@ -9,7 +9,9 @@ import {
   sumPaise,
   toIso,
   type BudgetPart,
+  goalProgress,
   type BudgetPlan,
+  type GoalProgress,
   type PartRole,
   type Paise,
 } from '@munshi/core';
@@ -29,6 +31,9 @@ export type PartDraft = {
   share: 'amount' | 'percent';
   amountPaise: number | null;
   percentBp: number | null;
+  /** Savings parts only: a goal to reach. */
+  targetPaise?: number | null;
+  targetOn?: string | null;
 };
 
 export function getBudget(db: Db): { budget: Budget; parts: BudgetPartRow[] } | null {
@@ -69,9 +74,13 @@ export const deletePart = (db: Db, ctx: WriteContext, id: string): BudgetPartRow
 
 /** A part keeps only the value its share uses. */
 function clean(d: PartDraft): PartDraft {
+  const goal =
+    d.role === 'savings' && d.targetPaise
+      ? { targetPaise: d.targetPaise, targetOn: d.targetOn ?? null }
+      : { targetPaise: null, targetOn: null };
   return d.share === 'percent'
-    ? { ...d, amountPaise: null, percentBp: d.percentBp ?? 0 }
-    : { ...d, percentBp: null, amountPaise: d.amountPaise ?? 0 };
+    ? { ...d, ...goal, amountPaise: null, percentBp: d.percentBp ?? 0 }
+    : { ...d, ...goal, percentBp: null, amountPaise: d.amountPaise ?? 0 };
 }
 
 export function addExpense(
@@ -100,6 +109,8 @@ export type BudgetMonth = {
   /** Bills, EMIs and home help that fall in this month, paid or not. */
   committedPaise: Paise;
   expenses: LogEntry[];
+  /** Savings goals by part id, counting everything ever logged to the part. */
+  goals: Map<string, GoalProgress>;
 };
 
 const asPart = (p: BudgetPartRow): BudgetPart => ({
@@ -140,7 +151,22 @@ export function budgetMonth(db: Db, month: Month, options: MoneyOptions): Budget
     ...m.bills.map((b) => b.amountPaise),
     ...m.homeHelp.map((h) => h.duePaise + h.paidPaise),
   ]);
+  const goals = new Map<string, GoalProgress>();
+  const goalParts = found.parts.filter((p) => p.targetPaise);
+  if (goalParts.length > 0) {
+    const today = instantToLocal(options.now, options.tz).date;
+    const all = db
+      .select({ partId: logEntries.partId, amount: logEntries.amountPaise })
+      .from(logEntries)
+      .where(and(eq(logEntries.kind, 'expense'), isNull(logEntries.deletedAt)))
+      .all();
+    for (const p of goalParts) {
+      const saved = sumPaise(all.filter((e) => e.partId === p.id).map((e) => e.amount));
+      goals.set(p.id, goalProgress(money.paise(p.targetPaise!), saved, p.targetOn, today));
+    }
+  }
   return {
+    goals,
     budget: found.budget,
     parts: found.parts,
     plan: planBudget(money.paise(found.budget.incomePaise), found.parts.map(asPart), spent),

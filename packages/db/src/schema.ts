@@ -115,6 +115,9 @@ export const budgetParts = sqliteTable(
     /** Basis points: 2000 is 20%. */
     percentBp: integer('percent_bp'),
     role: text('role', { enum: ['needs', 'wants', 'savings', 'other'] }).notNull(),
+    /** Savings goal: how much, by when. Money logged to the part counts as saved. */
+    targetPaise: integer('target_paise'),
+    targetOn: text('target_on'),
     sortOrder: integer('sort_order').notNull(),
   },
   (t) => [index('budget_parts_budget').on(t.budgetId, t.sortOrder)],

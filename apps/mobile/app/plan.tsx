@@ -13,6 +13,7 @@ import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, View } from 'react-native';
 
+import { PickerField } from '@/components/PickerField';
 import { Screen } from '@/components/Screen';
 import { useDb } from '@/db';
 import { rupees } from '@/lib/format';
@@ -21,8 +22,24 @@ import { Button, Chip, ChipGroup, Field, Row, Segmented, Text, useTheme } from '
 const ROLES: PartRole[] = ['needs', 'wants', 'savings', 'other'];
 const STARTERS: StarterId[] = ['balanced', 'saver', 'household'];
 
-type Draft = { id: string | null; name: string; share: 'amount' | 'percent'; value: string; role: PartRole };
-const EMPTY: Draft = { id: null, name: '', share: 'amount', value: '', role: 'needs' };
+type Draft = {
+  id: string | null;
+  name: string;
+  share: 'amount' | 'percent';
+  value: string;
+  role: PartRole;
+  target: string;
+  targetOn: string;
+};
+const EMPTY: Draft = {
+  id: null,
+  name: '',
+  share: 'amount',
+  value: '',
+  role: 'needs',
+  target: '',
+  targetOn: '',
+};
 
 /** Salary plan: income, payday and the parts it is split into (ADR 0018). */
 export default function PlanScreen() {
@@ -79,6 +96,8 @@ export default function PlanScreen() {
       name: p.name,
       share: p.share,
       role: p.role,
+      target: p.targetPaise ? money.toDecimalString(money.paise(p.targetPaise)) : '',
+      targetOn: p.targetOn ?? '',
       value:
         p.share === 'percent'
           ? String((p.percentBp ?? 0) / 100)
@@ -100,7 +119,23 @@ export default function PlanScreen() {
       if (!parsed.ok || parsed.value <= 0) return setDraftError(t('plan.amountInvalid'));
       amountPaise = parsed.value;
     }
-    const values = { name: draft.name.trim(), role: draft.role, share: draft.share, amountPaise, percentBp };
+    let targetPaise: number | null = null;
+    let targetOn: string | null = null;
+    if (draft.role === 'savings' && draft.target.trim()) {
+      const parsed = money.parse(draft.target);
+      if (!parsed.ok || parsed.value <= 0) return setDraftError(t('plan.amountInvalid'));
+      targetPaise = parsed.value;
+      targetOn = draft.targetOn || null;
+    }
+    const values = {
+      name: draft.name.trim(),
+      role: draft.role,
+      share: draft.share,
+      amountPaise,
+      percentBp,
+      targetPaise,
+      targetOn,
+    };
     if (draft.id) updatePart(db, ctx, draft.id, values);
     else addPart(db, ctx, budgetId, values);
     setDraft(null);
@@ -237,6 +272,28 @@ export default function PlanScreen() {
               />
             ))}
           </ChipGroup>
+          {draft.role === 'savings' ? (
+            <View style={{ gap: theme.values.s3 }}>
+              <Text variant="small" color="muted">
+                {t('plan.goalHelp')}
+              </Text>
+              <Field
+                label={t('plan.goalTarget')}
+                prefix="₹"
+                value={draft.target}
+                onChangeText={(target) => setDraft({ ...draft, target })}
+                keyboardType="decimal-pad"
+                placeholder="1,00,000"
+              />
+              <PickerField
+                label={t('plan.goalBy')}
+                mode="date"
+                value={draft.targetOn}
+                placeholder={tc('form.pickDate')}
+                onChange={(targetOn) => setDraft({ ...draft, targetOn })}
+              />
+            </View>
+          ) : null}
           <Button variant="solid" label={tc('common.save')} onPress={saveDraft} />
           {draft.id ? (
             <Button variant="danger" label={tc('common.delete')} onPress={() => remove(draft.id!)} />

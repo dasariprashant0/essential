@@ -98,3 +98,37 @@ export function parsePercent(input: string): number | null {
 
 export const formatPercent = (bp: number): string =>
   bp % 100 === 0 ? `${bp / 100}%` : `${(bp / 100).toFixed(bp % 10 === 0 ? 1 : 2)}%`;
+
+export type GoalProgress = {
+  savedPaise: Paise;
+  remainingPaise: Paise;
+  /** Whole months from this month to the target month, at least 1 while the date is ahead. 0 when past. */
+  monthsLeft: number;
+  /** What to put aside each month to reach the target on time, rounded up to whole rupees. */
+  perMonthPaise: Paise;
+  /** 0 to 100. */
+  percent: number;
+};
+
+export function goalProgress(
+  target: Paise,
+  saved: Paise,
+  targetOn: string | null,
+  today: string,
+): GoalProgress {
+  const remaining = paise(Math.max(0, target - saved));
+  let monthsLeft = 0;
+  if (targetOn && targetOn >= today) {
+    const [ty, tm] = targetOn.split('-').map(Number) as [number, number];
+    const [y, m] = today.split('-').map(Number) as [number, number];
+    monthsLeft = Math.max(1, (ty - y) * 12 + (tm - m) + 1);
+  }
+  const perMonthRaw = monthsLeft > 0 ? remaining / monthsLeft : remaining;
+  return {
+    savedPaise: saved,
+    remainingPaise: remaining,
+    monthsLeft,
+    perMonthPaise: paise(Math.ceil(perMonthRaw / 100) * 100),
+    percent: target > 0 ? Math.min(100, Math.floor((saved * 100) / target)) : 0,
+  };
+}
