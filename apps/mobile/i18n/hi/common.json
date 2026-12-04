@@ -18,7 +18,15 @@
     "empty": "अभी कुछ भी ट्रैक नहीं हो रहा।",
     "count_one": "{{count}} चीज़",
     "count_other": "{{count}} चीज़ें",
-    "noneDue": "कुछ बाकी नहीं"
+    "noneDue": "कुछ बाकी नहीं",
+    "view": "दिखाएँ",
+    "list": "सूची",
+    "month": "महीना",
+    "prevMonth": "पिछला महीना",
+    "nextMonth": "अगला महीना",
+    "dueCount_one": "{{count}} बाकी",
+    "dueCount_other": "{{count}} बाकी",
+    "nothingThisDay": "इस दिन कुछ नहीं है।"
   },
   "notFound": {
     "title": "यह स्क्रीन मौजूद नहीं है।",

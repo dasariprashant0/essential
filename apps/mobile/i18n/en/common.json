@@ -18,7 +18,15 @@
     "empty": "Nothing tracked yet.",
     "count_one": "{{count}} thing",
     "count_other": "{{count}} things",
-    "noneDue": "Nothing due"
+    "noneDue": "Nothing due",
+    "view": "View",
+    "list": "List",
+    "month": "Month",
+    "prevMonth": "Previous month",
+    "nextMonth": "Next month",
+    "dueCount_one": "{{count}} due",
+    "dueCount_other": "{{count}} due",
+    "nothingThisDay": "Nothing due this day."
   },
   "notFound": {
     "title": "This screen doesn't exist.",

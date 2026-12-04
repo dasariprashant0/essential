@@ -5,17 +5,19 @@ import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
+import { MonthView } from '@/components/MonthView';
 import { Screen } from '@/components/Screen';
 import { useItems } from '@/db/hooks';
 import { date, deviceTimeZone, locale, relative } from '@/lib/format';
 import { useNow } from '@/lib/useNow';
-import { Button, Field, Row, Text } from '@munshi/ui';
+import { Button, Field, Row, Segmented, Text } from '@munshi/ui';
 
 export default function ThingsScreen() {
   const { t } = useTranslation();
   const router = useRouter();
   const items = useItems();
   const [query, setQuery] = useState('');
+  const [view, setView] = useState<'list' | 'month'>('list');
   const now = useNow();
   const today = instantToLocal(now, deviceTimeZone()).date;
   const lang = locale();
@@ -35,9 +37,21 @@ export default function ThingsScreen() {
       title={t('tabs.things')}
       action={<Button variant="solid" label={t('common.add')} onPress={() => router.push('/add')} />}>
       {items.length > 0 ? (
+        <Segmented
+          label={t('things.view')}
+          options={[
+            { value: 'list', label: t('things.list') },
+            { value: 'month', label: t('things.month') },
+          ]}
+          value={view}
+          onChange={setView}
+        />
+      ) : null}
+      {view === 'month' && items.length > 0 ? <MonthView items={items} today={today} /> : null}
+      {view === 'list' && items.length > 0 ? (
         <Field label={t('common.search')} value={query} onChangeText={setQuery} returnKeyType="search" />
       ) : null}
-      <View>
+      <View style={view === 'month' ? { display: 'none' } : undefined}>
         {shown.map((item) => {
           const template = getTemplate(item.templateId);
           const summary = template?.summary
