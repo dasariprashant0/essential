@@ -23,6 +23,8 @@ describe('migrations', () => {
     expect(tables).toEqual([
       '__drizzle_migrations',
       'alerts',
+      'budget_parts',
+      'budgets',
       'change_log',
       'device_kv',
       'fire_log',

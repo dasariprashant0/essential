@@ -19,5 +19,6 @@
 | [0015](0015-quick-add-voice-hindi.md)  | Quick add in English and Hindi, with voice, in v1 | accepted                 |
 | [0016](0016-dates-without-temporal.md) | Dates and recurrence without a Temporal polyfill  | accepted                 |
 | [0017](0017-audience-beyond-india.md)  | Built for households anywhere, India first        | accepted                 |
+| [0018](0018-salary-plan.md)            | Salary plan and spending against it               | accepted                 |
 
 New decision: copy [0000-template.md](0000-template.md).

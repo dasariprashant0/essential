@@ -88,11 +88,36 @@ export const logEntries = sqliteTable(
     }),
     method: text('method', { enum: ['upi', 'card', 'cash', 'bank'] }),
     note: text('note'),
+    /** For `expense` entries: the budget part the money came out of. */
+    partId: text('part_id'),
   },
   (t) => [
     index('log_item_occurrence').on(t.itemId, t.occurrenceOn),
     index('log_item_occurred').on(t.itemId, t.occurredAt),
   ],
+);
+
+/** The salary plan: money coming in each month. One live row per space. */
+export const budgets = sqliteTable('budgets', {
+  ...synced,
+  incomePaise: integer('income_paise').notNull(),
+  payDay: integer('pay_day').notNull(),
+});
+
+export const budgetParts = sqliteTable(
+  'budget_parts',
+  {
+    ...synced,
+    budgetId: text('budget_id').notNull(),
+    name: text('name').notNull(),
+    share: text('share', { enum: ['amount', 'percent'] }).notNull(),
+    amountPaise: integer('amount_paise'),
+    /** Basis points: 2000 is 20%. */
+    percentBp: integer('percent_bp'),
+    role: text('role', { enum: ['needs', 'wants', 'savings', 'other'] }).notNull(),
+    sortOrder: integer('sort_order').notNull(),
+  },
+  (t) => [index('budget_parts_budget').on(t.budgetId, t.sortOrder)],
 );
 
 // Device-local tables below: never synced, no space/owner columns.
@@ -154,5 +179,12 @@ export const deviceKv = sqliteTable('device_kv', {
 });
 
 // Keyed by SQL table name, which is also what change_log records.
-export const syncedTables = { spaces, people, items, log_entries: logEntries } as const;
+export const syncedTables = {
+  spaces,
+  people,
+  items,
+  log_entries: logEntries,
+  budgets,
+  budget_parts: budgetParts,
+} as const;
 export type SyncedTableName = keyof typeof syncedTables;

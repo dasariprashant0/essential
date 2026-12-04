@@ -5,6 +5,7 @@ import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, Linking, Pressable, StyleSheet, View } from 'react-native';
 
+import { PlanCard } from '@/components/PlanCard';
 import { Screen } from '@/components/Screen';
 import { useMoneyMonth } from '@/hooks/useMoneyMonth';
 import { date, locale, rupees } from '@/lib/format';
@@ -112,6 +113,8 @@ export default function MoneyScreen() {
           </View>
         ))}
       </View>
+
+      <PlanCard month={month} />
 
       {empty && <Text color="muted">{t('empty')}</Text>}
 

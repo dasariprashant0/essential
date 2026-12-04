@@ -64,6 +64,7 @@ Exit: ≥ 85% of corpus phrases parse to the right template and date with no edi
 - [ ] Consent screen; Sentry, reminder telemetry, PostHog, all opt-in. `expo-updates` with fingerprint runtime.
 - [ ] Remote config with minimum version.
 - [ ] Hindi copy written and reviewed by a native speaker.
+- [x] Salary plan: income, payday, parts by amount or percent, starter splits, quick expense per part (ADR 0018).
 - [ ] Beyond India (ADR 0017): currency per space with `Intl` formatting, region tags on template packs, UPI and WhatsApp nudge only for INR, plain share message elsewhere.
 
 Exit: everything in [spec v1 scope](product/spec.md#v1-scope-public-android-launch) works offline on both test phones.
