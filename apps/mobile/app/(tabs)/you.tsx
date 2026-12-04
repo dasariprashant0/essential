@@ -66,7 +66,9 @@ export default function YouScreen() {
           {(Object.keys(money.CURRENCIES) as money.Currency[]).map((code) => (
             <Chip
               key={code}
-              label={`${money.CURRENCIES[code].trim()} ${code}`}
+              label={
+                money.CURRENCIES[code].trim() === code ? code : `${money.CURRENCIES[code].trim()} ${code}`
+              }
               selected={settings.currency === code}
               onPress={() => changeCurrency(code)}
             />

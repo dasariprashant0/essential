@@ -59,7 +59,7 @@ export default function ThingsScreen() {
         <Field label={t('common.search')} value={query} onChangeText={setQuery} returnKeyType="search" />
       ) : null}
       {view === 'list' && usedPacks.length > 1 ? (
-        <ChipGroup>
+        <ChipGroup scroll>
           <Chip label={t('things.all')} selected={pack === null} onPress={() => setPack(null)} />
           {usedPacks.map((p) => (
             <Chip

@@ -50,7 +50,7 @@ export default function PlanScreen() {
   const [found, setFound] = useState(() => getBudget(db));
   const reload = useCallback(() => setFound(getBudget(db)), [db]);
   const [income, setIncome] = useState(() =>
-    found ? money.toDecimalString(money.paise(found.budget.incomePaise)) : '',
+    found ? money.toDecimalString(money.paise(found.budget.incomePaise)).replace(/\.00$/, '') : '',
   );
   const [payDay, setPayDay] = useState(() => String(found?.budget.payDay ?? 1));
   const [incomeError, setIncomeError] = useState<string | null>(null);
@@ -96,12 +96,12 @@ export default function PlanScreen() {
       name: p.name,
       share: p.share,
       role: p.role,
-      target: p.targetPaise ? money.toDecimalString(money.paise(p.targetPaise)) : '',
+      target: p.targetPaise ? money.toDecimalString(money.paise(p.targetPaise)).replace(/\.00$/, '') : '',
       targetOn: p.targetOn ?? '',
       value:
         p.share === 'percent'
           ? String((p.percentBp ?? 0) / 100)
-          : money.toDecimalString(money.paise(p.amountPaise ?? 0)),
+          : money.toDecimalString(money.paise(p.amountPaise ?? 0)).replace(/\.00$/, ''),
     });
 
   const saveDraft = () => {

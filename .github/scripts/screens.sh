@@ -11,9 +11,14 @@ adb shell pm grant "$PKG" android.permission.POST_NOTIFICATIONS || true
 adb shell settings put global window_animation_scale 0
 adb shell settings put global transition_animation_scale 0
 adb shell settings put global animator_duration_scale 0
+# The emulator's launcher often throws an "isn't responding" dialog over every shot.
+adb shell settings put global hide_error_dialogs 1 || true
 
 open_route() { adb shell am start -W -a android.intent.action.VIEW -d "$SCHEME://$1" "$PKG" >/dev/null; sleep "${2:-4}"; }
-shot() { adb exec-out screencap -p > "$OUT/$1.png"; }
+shot() {
+  adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS >/dev/null 2>&1 || true
+  adb exec-out screencap -p > "$OUT/$1.png"
+}
 
 # First run, before any data.
 adb shell am start -W -n "$PKG/.MainActivity" >/dev/null

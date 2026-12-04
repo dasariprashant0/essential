@@ -50,8 +50,13 @@ export default function TodayScreen() {
   const {
     overdue,
     today: due,
-    upcoming,
+    upcoming: ahead,
   } = useMemo(() => agenda(live, answered, today, { aheadDays: 7 }), [live, answered, today]);
+  // A daily medicine or alarm would fill the week with copies; show only its next one, and none if it is already due.
+  const upcoming = useMemo(() => {
+    const seen = new Set([...overdue, ...due].map((e) => e.item.id));
+    return ahead.filter((e) => (seen.has(e.item.id) ? false : (seen.add(e.item.id), true)));
+  }, [ahead, overdue, due]);
   const checkins = due.filter((e) => e.item.schedule.kind === 'daily_service');
   const needsYou = [...overdue, ...due.filter((e) => e.item.schedule.kind !== 'daily_service')];
 
@@ -61,13 +66,14 @@ export default function TodayScreen() {
     const when = [relative(e.daysAway), e.daysAway > 1 ? date(e.occurrence.on) : null, e.occurrence.at]
       .filter(Boolean)
       .join(' · ');
+    const amount = e.item.amountPaise != null ? rupees(e.item.amountPaise) : undefined;
     return (
       <Row
         key={`${e.item.id}:${e.occurrence.on}`}
         title={e.item.title}
         meta={when}
         metaColor={e.daysAway < 0 ? 'danger' : 'muted'}
-        trailing={e.item.amountPaise != null ? rupees(e.item.amountPaise) : undefined}
+        trailing={amount && !e.item.title.includes(amount) ? amount : undefined}
         onPress={() => router.push(`/item/${e.item.id}`)}
         right={
           e.daysAway <= 0 && actions.length === 1 ? (
