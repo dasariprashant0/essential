@@ -2,11 +2,13 @@ import { agenda, instantToLocal, type AgendaEntry } from '@munshi/core';
 import type { Item } from '@munshi/db';
 import { getTemplate } from '@munshi/templates';
 import { useRouter } from 'expo-router';
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
 import { Screen } from '@/components/Screen';
+import { useBudgetMonth } from '@/hooks/useBudgetMonth';
+import { useMoneyMonth } from '@/hooks/useMoneyMonth';
 import { useDb } from '@/db';
 import { useAnswered, useItems } from '@/db/hooks';
 import { logEntryFor, quickActions } from '@/lib/actions';
@@ -24,6 +26,25 @@ export default function TodayScreen() {
   const answered = useAnswered();
   const now = useNow();
   const today = instantToLocal(now, deviceTimeZone()).date;
+
+  const [month] = useState(() => {
+    const d = new Date();
+    return { year: d.getFullYear(), month: d.getMonth() + 1 };
+  });
+  const money = useMoneyMonth(month).data;
+  const budget = useBudgetMonth(month).data;
+  const moneyLine = [
+    money && money.totals.duePaise > 0
+      ? t('today.stillDue', { amount: rupees(money.totals.duePaise) })
+      : null,
+    budget
+      ? t('today.planLeft', {
+          amount: rupees(Math.max(0, budget.plan.plannedPaise - budget.plan.spentPaise)),
+        })
+      : null,
+  ]
+    .filter(Boolean)
+    .join(' · ');
 
   const live = useMemo(() => items.filter((i) => i.status === 'active'), [items]);
   const {
@@ -72,6 +93,15 @@ export default function TodayScreen() {
           <Button variant="solid" label={t('common.add')} onPress={() => router.push('/add')} />
         </View>
       }>
+      {moneyLine ? (
+        <Row
+          title={t('today.moneyThisMonth')}
+          meta={moneyLine}
+          trailing="›"
+          onPress={() => router.push('/money')}
+        />
+      ) : null}
+
       {needsYou.length > 0 ? (
         <View>
           <Text variant="label">{t('today.needsYou')}</Text>

@@ -1,0 +1,67 @@
+{
+  "id": "home.warranty",
+  "version": 1,
+  "pack": "home",
+  "name": {
+    "en": "Warranty",
+    "hi": "वारंटी"
+  },
+  "keywords": {
+    "en": ["warranty", "guarantee", "appliance", "laptop", "phone"],
+    "hi": ["वारंटी", "गारंटी"]
+  },
+  "fields": [
+    {
+      "key": "product",
+      "type": "text",
+      "label": {
+        "en": "Product",
+        "hi": "सामान"
+      },
+      "required": true,
+      "placeholder": "Fridge"
+    },
+    {
+      "key": "expiresOn",
+      "type": "date",
+      "label": {
+        "en": "Warranty ends",
+        "hi": "वारंटी ख़त्म"
+      },
+      "required": true,
+      "role": "primaryDate"
+    },
+    {
+      "key": "invoice",
+      "type": "text",
+      "label": {
+        "en": "Invoice or serial number",
+        "hi": "बिल या सीरियल नंबर"
+      },
+      "role": "reference"
+    }
+  ],
+  "schedule": {
+    "kind": "expiry",
+    "from": "expiresOn"
+  },
+  "alerts": [
+    {
+      "offset": {
+        "days": -30
+      },
+      "at": "10:00",
+      "level": "notify"
+    }
+  ],
+  "money": null,
+  "action": "none",
+  "title": {
+    "en": "{product} warranty",
+    "hi": "{product} की वारंटी"
+  },
+  "summary": {
+    "en": "Ends {expiresOn:date}",
+    "hi": "{expiresOn:date} को ख़त्म"
+  }
+}

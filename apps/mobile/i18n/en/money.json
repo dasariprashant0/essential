@@ -54,5 +54,84 @@
     "noUpi": "Add your UPI id in You so reminders include a pay link."
   },
   "empty": "No bills, salaries or money lent this month.",
-  "openFailed": "Couldn't open {{app}}."
+  "openFailed": "Couldn't open {{app}}.",
+  "plan": {
+    "title": "Salary plan",
+    "pitch": "Split your salary into parts before the month starts: rent and EMIs, savings, family, spending.",
+    "start": "Plan my salary",
+    "edit": "Edit plan",
+    "income": "Income this month",
+    "allPlanned": "Every rupee has a job",
+    "unplanned": "{{amount}} not planned yet",
+    "overPlanned": "Parts add up to {{amount}} more than income",
+    "nothingSpent": "Nothing spent yet",
+    "left": "{{left}} left · {{spent}} spent",
+    "over": "{{over}} over · {{spent}} spent",
+    "committed": "Bills, EMIs and home help this month: {{amount}}",
+    "addExpense": "Add an expense",
+    "help": "Your plan repeats every month. Bills and home help you track are counted on the Money tab.",
+    "incomeLabel": "Monthly income",
+    "incomeHint": "Salary after tax, or what you usually get.",
+    "payDay": "Payday",
+    "payDayHint": "Day of the month, 1 to 31.",
+    "payDayInvalid": "Enter a day from 1 to 31.",
+    "amountInvalid": "Enter an amount like 5000 or 5,000.50.",
+    "percentInvalid": "Enter a percent from 0.01 to 100.",
+    "nameMissing": "Give this part a name.",
+    "parts": "Parts",
+    "addPart": "Add a part",
+    "partName": "Name",
+    "partNamePlaceholder": "Rent, SIP, Groceries",
+    "shareLabel": "How much",
+    "shareAmount": "Fixed amount",
+    "sharePercent": "Percent of income",
+    "percent": "Percent",
+    "amount": "Amount",
+    "roleLabel": "Kind",
+    "roles": {
+      "needs": "Needs",
+      "wants": "Wants",
+      "savings": "Savings",
+      "other": "Other"
+    },
+    "deleteTitle": "Delete this part? Expenses already logged stay in your history.",
+    "starter": {
+      "help": "Start from a ready-made split and change it, or add your own parts.",
+      "balanced": {
+        "title": "50 / 30 / 20",
+        "meta": "Needs 50%, wants 30%, savings 20%"
+      },
+      "saver": {
+        "title": "Saver",
+        "meta": "Needs 50%, savings 35%, wants 15%"
+      },
+      "household": {
+        "title": "Household",
+        "meta": "Bills and EMIs, groceries, family, savings, spending, emergency fund"
+      },
+      "parts": {
+        "needs": "Needs",
+        "wants": "Wants",
+        "savings": "Savings",
+        "billsEmis": "Bills and EMIs",
+        "groceries": "Groceries",
+        "family": "Family",
+        "spending": "Spending",
+        "emergency": "Emergency fund"
+      }
+    },
+    "expenseTitle": "Add an expense",
+    "saveExpense": "Save expense",
+    "fromPart": "From",
+    "note": "Note",
+    "notePlaceholder": "What was it for?",
+    "noParts": "Add parts to your salary plan first.",
+    "goalHelp": "Saving for something? Add a target and the plan shows how much to put aside each month.",
+    "goalTarget": "Goal amount (optional)",
+    "goalBy": "By (optional)",
+    "goalSaved": "{{saved}} of {{target}} saved ({{percent}}%)",
+    "goalPerMonth": "{{amount}}/month to reach it by {{date}}",
+    "goalReached": "Goal of {{target}} reached",
+    "saveToSavings": "Add to savings"
+  }
 }

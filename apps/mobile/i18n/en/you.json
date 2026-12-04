@@ -88,5 +88,6 @@
     "prompt": "Unlock Lifedesk",
     "locked": "Lifedesk is locked",
     "unlock": "Unlock"
-  }
+  },
+  "currency": "Currency"
 }

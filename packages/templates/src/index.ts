@@ -17,6 +17,7 @@ import datesAnniversary from './data/dates.anniversary.json';
 import datesBirthday from './data/dates.birthday.json';
 import datesCountdown from './data/dates.countdown.json';
 import datesExam from './data/dates.exam.json';
+import datesReminder from './data/dates.reminder.json';
 import datesTravel from './data/dates.travel.json';
 import documentsDrivingLicence from './data/documents.driving_licence.json';
 import documentsHealthInsurance from './data/documents.health_insurance.json';
@@ -48,6 +49,15 @@ import vehicleFastag from './data/vehicle.fastag.json';
 import vehicleInsurance from './data/vehicle.insurance.json';
 import vehiclePuc from './data/vehicle.puc.json';
 import vehicleService from './data/vehicle.service.json';
+import healthMedicine from './data/health.medicine.json';
+import healthRefill from './data/health.refill.json';
+import healthDoctorVisit from './data/health.doctor_visit.json';
+import healthVaccination from './data/health.vaccination.json';
+import healthCheckup from './data/health.checkup.json';
+import healthPetVaccine from './data/health.pet_vaccine.json';
+import homeWarranty from './data/home.warranty.json';
+import billsMembership from './data/bills.membership.json';
+import billsSchoolFees from './data/bills.school_fees.json';
 import packsJson from './packs.json';
 import { packSchema, templateSchema, type Pack } from './schema';
 
@@ -56,7 +66,17 @@ export { checkTemplate } from './check';
 
 // Parsed once at load so a malformed bundled template fails loudly in tests, not on a user's phone.
 export const templates: readonly Template[] = [
+  healthMedicine,
+  healthRefill,
+  healthDoctorVisit,
+  healthVaccination,
+  healthCheckup,
+  healthPetVaccine,
+  homeWarranty,
+  billsMembership,
+  billsSchoolFees,
   datesAlarm,
+  datesReminder,
   datesBirthday,
   datesCountdown,
   datesAnniversary,

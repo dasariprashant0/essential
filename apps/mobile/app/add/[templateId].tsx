@@ -20,7 +20,7 @@ import { View } from 'react-native';
 import { PickerField } from '@/components/PickerField';
 import { Screen } from '@/components/Screen';
 import { useDb } from '@/db';
-import { date, deviceTimeZone, locale, rupees } from '@/lib/format';
+import { currencySymbol, date, deviceTimeZone, locale, rupees } from '@/lib/format';
 import { useNow } from '@/lib/useNow';
 import { saveItem } from '@/lib/saveItem';
 import { Button, Chip, ChipGroup, Field, Text, useTheme } from '@munshi/ui';
@@ -227,7 +227,7 @@ export default function ItemForm() {
             onChangeText={set(f.key)}
             error={error}
             placeholder={f.placeholder}
-            prefix={f.type === 'money' ? '₹' : undefined}
+            prefix={f.type === 'money' ? currencySymbol() : undefined}
             multiline={f.type === 'multiline'}
             autoCapitalize={f.type === 'upi_id' ? 'none' : 'sentences'}
             keyboardType={

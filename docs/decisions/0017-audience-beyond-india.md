@@ -20,3 +20,5 @@ Lifedesk is a life-admin app for households anywhere. India stays the first mark
 ## Consequences
 
 The first preview build stays INR and en/hi; nothing in it is wrong for India. Multi-currency, region-tagged packs and the non-INR share path are new roadmap work before beta. Copy that says "Indian" in the README and spec changes now. The name question (open question 7) now also asks whether the name works outside India.
+
+Update 4 Dec 2026: the first cut stores the currency as a device setting (`setting.currency`), not on the space, because v1 has one space per phone. It moves to `spaces` with sync in v1.1. Formatting is hand-rolled in `core.money.format` rather than `Intl`, so output is identical on every Android version.

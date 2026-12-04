@@ -1,34 +1,82 @@
 [
   {
     "id": "dates",
-    "name": { "en": "Dates and alarms", "hi": "तारीखें और अलार्म" },
+    "name": {
+      "en": "Dates and alarms",
+      "hi": "तारीखें और अलार्म"
+    },
     "order": 10,
     "ships": "1.0"
   },
-  { "id": "bills", "name": { "en": "Bills and dues", "hi": "बिल और देनदारी" }, "order": 20, "ships": "1.0" },
+  {
+    "id": "bills",
+    "name": {
+      "en": "Bills and dues",
+      "hi": "बिल और देनदारी"
+    },
+    "order": 20,
+    "ships": "1.0"
+  },
   {
     "id": "documents",
-    "name": { "en": "Documents and renewals", "hi": "दस्तावेज़ और नवीनीकरण" },
+    "name": {
+      "en": "Documents and renewals",
+      "hi": "दस्तावेज़ और नवीनीकरण"
+    },
     "order": 30,
     "ships": "1.0"
   },
-  { "id": "vehicle", "name": { "en": "Vehicle", "hi": "गाड़ी" }, "order": 40, "ships": "1.0" },
-  { "id": "home", "name": { "en": "Home", "hi": "घर" }, "order": 50, "ships": "1.0" },
+  {
+    "id": "vehicle",
+    "name": {
+      "en": "Vehicle",
+      "hi": "गाड़ी"
+    },
+    "order": 40,
+    "ships": "1.0"
+  },
+  {
+    "id": "home",
+    "name": {
+      "en": "Home",
+      "hi": "घर"
+    },
+    "order": 50,
+    "ships": "1.0"
+  },
   {
     "id": "home_help",
-    "name": { "en": "Home help and daily services", "hi": "घरेलू मदद और रोज़ की सेवाएँ" },
+    "name": {
+      "en": "Home help and daily services",
+      "hi": "घरेलू मदद और रोज़ की सेवाएँ"
+    },
     "order": 60,
     "ships": "1.0"
   },
   {
     "id": "lent",
-    "name": { "en": "Lent and borrowed", "hi": "उधार दिया और लिया" },
+    "name": {
+      "en": "Lent and borrowed",
+      "hi": "उधार दिया और लिया"
+    },
     "order": 70,
     "ships": "1.0"
   },
   {
+    "id": "health",
+    "name": {
+      "en": "Health and family",
+      "hi": "सेहत और परिवार"
+    },
+    "order": 75,
+    "ships": "1.0"
+  },
+  {
     "id": "tax",
-    "name": { "en": "Tax and money calendar", "hi": "टैक्स और पैसों का कैलेंडर" },
+    "name": {
+      "en": "Tax and money calendar",
+      "hi": "टैक्स और पैसों का कैलेंडर"
+    },
     "order": 80,
     "ships": "1.0"
   }

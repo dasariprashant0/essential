@@ -1,0 +1,82 @@
+{
+  "id": "health.doctor_visit",
+  "version": 1,
+  "pack": "health",
+  "name": {
+    "en": "Doctor appointment",
+    "hi": "डॉक्टर अपॉइंटमेंट"
+  },
+  "keywords": {
+    "en": ["doctor", "appointment", "clinic", "hospital", "dentist"],
+    "hi": ["डॉक्टर", "अपॉइंटमेंट", "अस्पताल", "क्लिनिक"]
+  },
+  "fields": [
+    {
+      "key": "doctor",
+      "type": "text",
+      "label": {
+        "en": "Doctor or clinic",
+        "hi": "डॉक्टर या क्लिनिक"
+      },
+      "required": true,
+      "placeholder": "Dr. Rao"
+    },
+    {
+      "key": "on",
+      "type": "date",
+      "label": {
+        "en": "Date",
+        "hi": "तारीख़"
+      },
+      "required": true,
+      "role": "primaryDate"
+    },
+    {
+      "key": "at",
+      "type": "time",
+      "label": {
+        "en": "Time",
+        "hi": "समय"
+      },
+      "required": true
+    },
+    {
+      "key": "phone",
+      "type": "phone",
+      "label": {
+        "en": "Clinic number",
+        "hi": "क्लिनिक नंबर"
+      }
+    }
+  ],
+  "schedule": {
+    "kind": "once",
+    "from": "on",
+    "atFrom": "at"
+  },
+  "alerts": [
+    {
+      "offset": {
+        "days": -1
+      },
+      "at": "20:00",
+      "level": "notify"
+    },
+    {
+      "offset": {
+        "minutes": -120
+      },
+      "level": "notify"
+    }
+  ],
+  "money": null,
+  "action": "done",
+  "title": {
+    "en": "{doctor}",
+    "hi": "{doctor}"
+  },
+  "summary": {
+    "en": "{on:date} at {at}",
+    "hi": "{on:date}, {at} बजे"
+  }
+}

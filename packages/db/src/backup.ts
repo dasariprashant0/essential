@@ -5,10 +5,21 @@
 import { like } from 'drizzle-orm';
 
 import type { Db } from './client';
-import { alerts, changeLog, deviceKv, fireLog, items, logEntries, people, spaces } from './schema';
+import {
+  alerts,
+  budgetParts,
+  budgets,
+  changeLog,
+  deviceKv,
+  fireLog,
+  items,
+  logEntries,
+  people,
+  spaces,
+} from './schema';
 
 export const BACKUP_FORMAT = 'munshi-backup';
-export const BACKUP_VERSION = 1;
+export const BACKUP_VERSION = 2;
 
 export type Backup = {
   format: typeof BACKUP_FORMAT;
@@ -20,6 +31,9 @@ export type Backup = {
     people: (typeof people.$inferSelect)[];
     items: (typeof items.$inferSelect)[];
     log_entries: (typeof logEntries.$inferSelect)[];
+    /** Added in version 2. */
+    budgets?: (typeof budgets.$inferSelect)[];
+    budget_parts?: (typeof budgetParts.$inferSelect)[];
   };
   settings: { key: string; value: unknown }[];
 };
@@ -35,6 +49,8 @@ export function exportBackup(db: Db, identity: Backup['identity'], now: number):
       people: db.select().from(people).all(),
       items: db.select().from(items).all(),
       log_entries: db.select().from(logEntries).all(),
+      budgets: db.select().from(budgets).all(),
+      budget_parts: db.select().from(budgetParts).all(),
     },
     settings: db.select().from(deviceKv).where(like(deviceKv.key, 'setting.%')).all(),
   };
@@ -59,13 +75,15 @@ function insertAll<T>(rows: T[], insert: (chunk: T[]) => void) {
 /** Replaces everything the user entered with the backup's contents. Run the planner afterwards. */
 export function restoreBackup(db: Db, backup: Backup): { items: number } {
   db.transaction((tx) => {
-    for (const table of [logEntries, items, people, spaces, alerts, fireLog, changeLog])
+    for (const table of [budgetParts, budgets, logEntries, items, people, spaces, alerts, fireLog, changeLog])
       tx.delete(table).run();
     tx.delete(deviceKv).where(like(deviceKv.key, 'setting.%')).run();
     insertAll(backup.tables.spaces, (c) => tx.insert(spaces).values(c).run());
     insertAll(backup.tables.people, (c) => tx.insert(people).values(c).run());
     insertAll(backup.tables.items, (c) => tx.insert(items).values(c).run());
     insertAll(backup.tables.log_entries, (c) => tx.insert(logEntries).values(c).run());
+    insertAll(backup.tables.budgets ?? [], (c) => tx.insert(budgets).values(c).run());
+    insertAll(backup.tables.budget_parts ?? [], (c) => tx.insert(budgetParts).values(c).run());
     insertAll(backup.settings, (c) => tx.insert(deviceKv).values(c).run());
   });
   return { items: backup.tables.items.length };
@@ -74,7 +92,8 @@ export function restoreBackup(db: Db, backup: Backup): { items: number } {
 /** Deletes everything the user entered on this phone. Run the planner afterwards to cancel alarms. */
 export function deleteAllData(db: Db): void {
   db.transaction((tx) => {
-    for (const table of [logEntries, items, people, alerts, fireLog, changeLog]) tx.delete(table).run();
+    for (const table of [budgetParts, budgets, logEntries, items, people, alerts, fireLog, changeLog])
+      tx.delete(table).run();
     tx.delete(deviceKv).where(like(deviceKv.key, 'setting.%')).run();
   });
 }

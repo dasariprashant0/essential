@@ -1,5 +1,5 @@
 import { diffDays, fillPlaceholders, instantToLocal } from '@munshi/core';
-import { getTemplate } from '@munshi/templates';
+import { getTemplate, packs } from '@munshi/templates';
 import { useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -10,7 +10,7 @@ import { Screen } from '@/components/Screen';
 import { useItems } from '@/db/hooks';
 import { date, deviceTimeZone, locale, relative } from '@/lib/format';
 import { useNow } from '@/lib/useNow';
-import { Button, Field, Row, Segmented, Text } from '@munshi/ui';
+import { Button, Chip, ChipGroup, Field, Row, Segmented, Text } from '@munshi/ui';
 
 export default function ThingsScreen() {
   const { t } = useTranslation();
@@ -18,18 +18,25 @@ export default function ThingsScreen() {
   const items = useItems();
   const [query, setQuery] = useState('');
   const [view, setView] = useState<'list' | 'month'>('list');
+  const [pack, setPack] = useState<string | null>(null);
+  // Only packs the user has something in, so the chips stay short.
+  const usedPacks = useMemo(() => {
+    const used = new Set(items.map((i) => getTemplate(i.templateId)?.pack));
+    return packs.filter((p) => used.has(p.id));
+  }, [items]);
   const now = useNow();
   const today = instantToLocal(now, deviceTimeZone()).date;
   const lang = locale();
 
   const shown = useMemo(() => {
     const q = query.trim().toLowerCase();
-    if (!q) return items;
-    return items.filter((i) => {
+    const inPack = pack ? items.filter((i) => getTemplate(i.templateId)?.pack === pack) : items;
+    if (!q) return inPack;
+    return inPack.filter((i) => {
       const template = getTemplate(i.templateId);
       return [i.title, template?.name.en, template?.name.hi].some((s) => s?.toLowerCase().includes(q));
     });
-  }, [items, query]);
+  }, [items, query, pack]);
 
   return (
     <Screen
@@ -50,6 +57,19 @@ export default function ThingsScreen() {
       {view === 'month' && items.length > 0 ? <MonthView items={items} today={today} /> : null}
       {view === 'list' && items.length > 0 ? (
         <Field label={t('common.search')} value={query} onChangeText={setQuery} returnKeyType="search" />
+      ) : null}
+      {view === 'list' && usedPacks.length > 1 ? (
+        <ChipGroup>
+          <Chip label={t('things.all')} selected={pack === null} onPress={() => setPack(null)} />
+          {usedPacks.map((p) => (
+            <Chip
+              key={p.id}
+              label={p.name[lang]}
+              selected={pack === p.id}
+              onPress={() => setPack(pack === p.id ? null : p.id)}
+            />
+          ))}
+        </ChipGroup>
       ) : null}
       <View style={view === 'month' ? { display: 'none' } : undefined}>
         {shown.map((item) => {

@@ -9,8 +9,18 @@ export const deviceTimeZone = (): string => getCalendars()[0]?.timeZone ?? 'Asia
 
 export const date = (d: LocalDate): string => formatDate(d, locale());
 
+let currency: money.Currency = 'INR';
+/** Set from settings at start-up and whenever the user changes it. */
+export const setCurrency = (code: money.Currency) => {
+  currency = code;
+};
+export const currentCurrency = (): money.Currency => currency;
+/** Symbol for money input fields. */
+export const currencySymbol = (): string => money.CURRENCIES[currency].trim();
+
+/** Formats an amount in the user's currency. Named for history; it is not INR-only. */
 export const rupees = (amount: number): string =>
-  money.format(amount as Paise, locale() === 'hi' ? 'hi-IN' : 'en-IN');
+  money.format(amount as Paise, locale() === 'hi' ? 'hi-IN' : 'en-IN', { currency });
 
 /** "Today", "Tomorrow", "In 3 days", "2 days ago". */
 export function relative(daysAway: number): string {

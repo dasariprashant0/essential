@@ -60,7 +60,7 @@ Details and failure handling: [architecture/alarms.md](../architecture/alarms.md
 v1 must be useful to one person on day one and bring them back daily. Date reminders are used a few times a month; home help check-ins and daily deliveries are the daily habit.
 
 1. **Engine and the four alert levels.**
-2. **Template library with search.** About 40 templates across the v1 packs below.
+2. **Template library with search.** 57 templates across the packs below, including a health pack (medicines, refills, doctor visits, vaccinations, check-ups, pets).
 3. **Quick add in plain words or by voice.** "Car insurance renews 14 Mar 2027" or "kal subah 7 baje passport" fills the right template. English, Hindi and Hinglish, typed or spoken, rule-based and on-device (ADR 0015).
 4. **Reliability layer and health screen.** Every safeguard in the alarms doc, a count of booked reminders, OEM battery guidance, a one-minute test alarm.
 5. **Money tied to obligations.** Bills and EMIs with Mark paid, IOUs, home help salaries, delivery bills. The Money tab answers what's due, what's paid and who owes whom this month. An optional quick-expense entry exists, but general expense tracking is not the pitch.

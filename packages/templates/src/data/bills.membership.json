@@ -1,0 +1,78 @@
+{
+  "id": "bills.membership",
+  "version": 1,
+  "pack": "bills",
+  "name": {
+    "en": "Yearly membership or renewal",
+    "hi": "सालाना मेंबरशिप या रिन्यूअल"
+  },
+  "keywords": {
+    "en": ["gym", "membership", "club", "domain", "annual plan", "amazon prime", "yearly"],
+    "hi": ["जिम", "मेंबरशिप", "सालाना"]
+  },
+  "fields": [
+    {
+      "key": "name",
+      "type": "text",
+      "label": {
+        "en": "What",
+        "hi": "क्या"
+      },
+      "required": true,
+      "placeholder": "Gym"
+    },
+    {
+      "key": "renewOn",
+      "type": "date",
+      "label": {
+        "en": "Renews on",
+        "hi": "रिन्यू की तारीख़"
+      },
+      "required": true,
+      "role": "primaryDate"
+    },
+    {
+      "key": "amount",
+      "type": "money",
+      "label": {
+        "en": "Price",
+        "hi": "क़ीमत"
+      },
+      "role": "amount"
+    }
+  ],
+  "schedule": {
+    "kind": "repeat",
+    "rrule": "FREQ=YEARLY",
+    "startFrom": "renewOn"
+  },
+  "alerts": [
+    {
+      "offset": {
+        "days": -7
+      },
+      "at": "10:00",
+      "level": "notify"
+    },
+    {
+      "offset": {
+        "days": -1
+      },
+      "at": "10:00",
+      "level": "notify"
+    }
+  ],
+  "money": {
+    "direction": "pay",
+    "from": "amount"
+  },
+  "action": "paid",
+  "title": {
+    "en": "{name}",
+    "hi": "{name}"
+  },
+  "summary": {
+    "en": "Renews {renewOn:date}",
+    "hi": "{renewOn:date} को रिन्यू"
+  }
+}

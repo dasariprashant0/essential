@@ -37,7 +37,7 @@ export type MoneyParseError = 'money_empty' | 'money_invalid' | 'money_too_many_
 /** Parses user input like "1,500.50", "₹ 7,500", "12,34,567" or "-200" into paise. */
 export function parse(input: string): Result<Paise, MoneyParseError> {
   const cleaned = input
-    .replace(/[₹\s]/g, '')
+    .replace(/AED|[SCA]\$|[₹$€£\s]/g, '')
     .replace(/^Rs\.?/i, '')
     .replace(/,/g, '');
   if (cleaned === '' || cleaned === '-') return err('money_empty');
@@ -59,18 +59,42 @@ function groupIndian(whole: string): string {
   return `${rest},${last3}`;
 }
 
-/** Locales currently share Latin digits and Indian grouping; the argument is kept for when Hindi digits land. */
+/** Currencies the app offers (ADR 0017). All use two minor-unit digits, so amounts stay in "paise". */
+export const CURRENCIES = {
+  INR: '₹',
+  USD: '$',
+  EUR: '€',
+  GBP: '£',
+  AED: 'AED ',
+  SGD: 'S$',
+  CAD: 'C$',
+  AUD: 'A$',
+} as const;
+export type Currency = keyof typeof CURRENCIES;
+export const isCurrency = (code: unknown): code is Currency =>
+  typeof code === 'string' && Object.prototype.hasOwnProperty.call(CURRENCIES, code);
+
+function groupThousands(whole: string): string {
+  return whole.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+}
+
+/**
+ * Formats minor units with the currency's symbol. INR uses Indian grouping (12,34,567), others group by
+ * thousands. Whole amounts drop the decimals. The locale argument is kept for when Hindi digits land.
+ */
 export function format(
   amount: Paise,
   _locale: 'en-IN' | 'hi-IN' | string = 'en-IN',
-  options: { symbol?: boolean } = {},
+  options: { symbol?: boolean; currency?: Currency } = {},
 ): string {
+  const currency = options.currency ?? 'INR';
   const negative = amount < 0;
   const abs = Math.abs(amount);
-  const whole = groupIndian(String(Math.floor(abs / 100)));
+  const digits = String(Math.floor(abs / 100));
+  const whole = currency === 'INR' ? groupIndian(digits) : groupThousands(digits);
   const fraction = abs % 100;
   const text = fraction === 0 ? whole : `${whole}.${String(fraction).padStart(2, '0')}`;
-  return `${negative ? '-' : ''}${options.symbol === false ? '' : '₹'}${text}`;
+  return `${negative ? '-' : ''}${options.symbol === false ? '' : CURRENCIES[currency]}${text}`;
 }
 
 /** Rupees with exactly two decimals and no grouping, as UPI and CSV export expect: 150050 → "1500.50". */

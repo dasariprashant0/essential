@@ -1,0 +1,74 @@
+{
+  "id": "health.vaccination",
+  "version": 1,
+  "pack": "health",
+  "name": {
+    "en": "Vaccination",
+    "hi": "टीका"
+  },
+  "keywords": {
+    "en": ["vaccine", "vaccination", "shot", "booster", "jab"],
+    "hi": ["टीका", "वैक्सीन", "बूस्टर"]
+  },
+  "fields": [
+    {
+      "key": "vaccine",
+      "type": "text",
+      "label": {
+        "en": "Vaccine",
+        "hi": "टीका"
+      },
+      "required": true,
+      "placeholder": "MMR dose 2"
+    },
+    {
+      "key": "forWhom",
+      "type": "text",
+      "label": {
+        "en": "For",
+        "hi": "किसके लिए"
+      }
+    },
+    {
+      "key": "on",
+      "type": "date",
+      "label": {
+        "en": "Due on",
+        "hi": "कब लगना है"
+      },
+      "required": true,
+      "role": "primaryDate"
+    }
+  ],
+  "schedule": {
+    "kind": "once",
+    "from": "on",
+    "at": "09:00"
+  },
+  "alerts": [
+    {
+      "offset": {
+        "days": -7
+      },
+      "at": "09:00",
+      "level": "notify"
+    },
+    {
+      "offset": {
+        "days": -1
+      },
+      "at": "20:00",
+      "level": "notify"
+    }
+  ],
+  "money": null,
+  "action": "done",
+  "title": {
+    "en": "{vaccine}",
+    "hi": "{vaccine}"
+  },
+  "summary": {
+    "en": "Due {on:date}",
+    "hi": "{on:date} को"
+  }
+}

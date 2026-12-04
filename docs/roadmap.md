@@ -40,7 +40,7 @@ Exit: zero failures on the matrix on both phones, including 3 idle days. If this
 
 - [x] Onboarding (welcome, pick, setup, reliability).
 - [ ] Today, Things (list and month), Add (template search), item form, item detail, ringing screen.
-- [x] All ~40 v1 templates (47 across the 8 v1 packs).
+- [x] All ~40 v1 templates (47 across the 8 v1 packs; 57 across 9 after the health pack, a plain reminder and warranties, memberships and school fees on 4 Dec 2026).
 - [x] App lock (fingerprint or device PIN, asks again after a minute away).
 - [ ] Maestro E2E for onboarding and add.
 
@@ -64,7 +64,9 @@ Exit: ≥ 85% of corpus phrases parse to the right template and date with no edi
 - [ ] Consent screen; Sentry, reminder telemetry, PostHog, all opt-in. `expo-updates` with fingerprint runtime.
 - [ ] Remote config with minimum version.
 - [ ] Hindi copy written and reviewed by a native speaker.
-- [ ] Beyond India (ADR 0017): currency per space with `Intl` formatting, region tags on template packs, UPI and WhatsApp nudge only for INR, plain share message elsewhere.
+- [x] Salary plan: income, payday, parts by amount or percent, starter splits, quick expense per part, savings goals with a monthly amount (ADR 0018).
+- [x] Beyond India (ADR 0017), first part: currency setting (INR, USD, EUR, GBP, AED, SGD, CAD, AUD), UPI pay links only for INR.
+- [ ] Beyond India, rest: currency stored per space (now a device setting), region tags on template packs, money in template summaries.
 
 Exit: everything in [spec v1 scope](product/spec.md#v1-scope-public-android-launch) works offline on both test phones.
 

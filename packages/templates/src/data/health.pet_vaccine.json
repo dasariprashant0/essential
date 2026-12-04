@@ -1,0 +1,58 @@
+{
+  "id": "health.pet_vaccine",
+  "version": 1,
+  "pack": "health",
+  "name": {
+    "en": "Pet vaccination",
+    "hi": "पालतू का टीका"
+  },
+  "keywords": {
+    "en": ["pet", "dog", "cat", "vet", "rabies"],
+    "hi": ["कुत्ता", "बिल्ली", "पालतू", "वेट"]
+  },
+  "fields": [
+    {
+      "key": "pet",
+      "type": "text",
+      "label": {
+        "en": "Pet's name",
+        "hi": "पालतू का नाम"
+      },
+      "required": true
+    },
+    {
+      "key": "nextOn",
+      "type": "date",
+      "label": {
+        "en": "Next due",
+        "hi": "अगली बार"
+      },
+      "required": true,
+      "role": "primaryDate"
+    }
+  ],
+  "schedule": {
+    "kind": "repeat",
+    "rrule": "FREQ=YEARLY",
+    "startFrom": "nextOn"
+  },
+  "alerts": [
+    {
+      "offset": {
+        "days": -7
+      },
+      "at": "10:00",
+      "level": "notify"
+    }
+  ],
+  "money": null,
+  "action": "done",
+  "title": {
+    "en": "{pet}'s vaccine",
+    "hi": "{pet} का टीका"
+  },
+  "summary": {
+    "en": "Every year, next {nextOn:date}",
+    "hi": "हर साल, अगला {nextOn:date}"
+  }
+}
