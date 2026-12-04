@@ -16,11 +16,11 @@ export async function shareBackup({ db, ctx }: AppDb): Promise<void> {
   const now = Date.now();
   const backup = exportBackup(db, { spaceId: ctx.spaceId, ownerId: ctx.ownerId }, now);
   const stamp = new Date(now).toISOString().slice(0, 10);
-  const file = new File(Paths.cache, `munshi-backup-${stamp}.json`);
+  const file = new File(Paths.cache, `lifedesk-backup-${stamp}.json`);
   if (file.exists) file.delete();
   file.create();
   await file.write(JSON.stringify({ ...backup, app: Constants.expoConfig?.version ?? null }));
-  await Sharing.shareAsync(file.uri, { mimeType: 'application/json', dialogTitle: 'Munshi backup' });
+  await Sharing.shareAsync(file.uri, { mimeType: 'application/json', dialogTitle: 'Lifedesk backup' });
 }
 
 export type PickedBackup =

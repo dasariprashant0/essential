@@ -4,11 +4,11 @@
 
 `apps/mobile/app.config.ts` is the only app config (there is no `app.json`). It reads `APP_VARIANT` and sets the name, package id and URL scheme per variant so all three can be installed side by side on one phone.
 
-| Variant       | Set by                                     | App name         | Android package                     | Scheme           | Update channel |
-| ------------- | ------------------------------------------ | ---------------- | ----------------------------------- | ---------------- | -------------- |
-| `development` | default locally, EAS `development` profile | Munshi (Dev)     | `com.prashantdasari.munshi.dev`     | `munshi-dev`     | `development`  |
-| `preview`     | EAS `preview` profile                      | Munshi (Preview) | `com.prashantdasari.munshi.preview` | `munshi-preview` | `preview`      |
-| `production`  | EAS `production` profile                   | Munshi           | `com.prashantdasari.munshi`         | `munshi`         | `production`   |
+| Variant       | Set by                                     | App name           | Android package                     | Scheme           | Update channel |
+| ------------- | ------------------------------------------ | ------------------ | ----------------------------------- | ---------------- | -------------- |
+| `development` | default locally, EAS `development` profile | Lifedesk (Dev)     | `com.prashantdasari.munshi.dev`     | `munshi-dev`     | `development`  |
+| `preview`     | EAS `preview` profile                      | Lifedesk (Preview) | `com.prashantdasari.munshi.preview` | `munshi-preview` | `preview`      |
+| `production`  | EAS `production` profile                   | Lifedesk           | `com.prashantdasari.munshi`         | `munshi`         | `production`   |
 
 The production package id `com.prashantdasari.munshi` is decided ([ADR 0011](../decisions/0011-name-and-package-id.md)) and becomes permanent at the first Play upload.
 

@@ -1,11 +1,11 @@
-# Munshi
+# Lifedesk
 
-[![CI](https://github.com/dasariprashant0/essential/actions/workflows/ci.yml/badge.svg)](https://github.com/dasariprashant0/essential/actions/workflows/ci.yml)
+[![CI](https://github.com/dasariprashant0/lifedesk/actions/workflows/ci.yml/badge.svg)](https://github.com/dasariprashant0/lifedesk/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 An open-source life-admin app for households anywhere, India first, built with Expo for Android. One place for everything with a date, a due amount or a daily routine: passport and insurance renewals, credit card bills and EMIs, the maid's attendance and salary, the milk account, money lent to a friend, the car's PUC, and alarms on any date months ahead. Reminders are built to survive aggressive battery savers. Everything stays on your phone; there are no ads and no sign-up.
 
-> **Status: pre-build.** The product, architecture and screens are planned and documented in [`docs/`](docs/README.md). The repo has the foundation (workspaces, theme, English and Hindi) and an empty four-tab shell; features start in M1. "Munshi" is a working name.
+> **Status: pre-build.** The product, architecture and screens are planned and documented in [`docs/`](docs/README.md). The repo has the foundation (workspaces, theme, English and Hindi) and an empty four-tab shell; features start in M1. "Lifedesk" is a working name.
 
 ## What it will do (v1)
 
@@ -22,7 +22,7 @@ Family sharing comes in v1.1. Read the full [product spec](docs/product/spec.md)
 You need Node.js 22 (see `.nvmrc`) and an Android phone or emulator. Alarms need native code, so the app runs in a development build, not Expo Go.
 
 ```bash
-git clone https://github.com/dasariprashant0/essential.git
+git clone https://github.com/dasariprashant0/lifedesk.git
 cd essential
 npm ci
 npm run check                   # format, typecheck, lint, i18n parity, tests

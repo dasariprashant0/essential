@@ -13,12 +13,12 @@ alarms.onEvent((e) => applyAlarmEvents(db, ctx, alarms, [e])); // while the app 
 
 Only the app shell uses this package. Screens go through the planner (ADR 0007, enforced by lint).
 
-| Path                                   | What                                                                                                                                              |
-| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `src/index.ts`                         | `createNativeAlarms()`, `isNativeAlarmsAvailable()` (false in Expo Go)                                                                            |
-| `src/port.ts`                          | Pure wrapper over the native module; unit-tested in `port.test.ts`                                                                                |
-| `oem/*.json`                           | Battery and autostart steps per OEM; step ids are i18n keys under `oem.steps`                                                                     |
-| `android/`                             | Kotlin: `MunshiAlarmsModule`, `Scheduler`, `AlarmStore`, `AlarmReceiver`, `RebookReceiver`, `RingService`, `RingActivity`, `Notifications`, `Oem` |
-| `android/src/main/AndroidManifest.xml` | Permissions, receivers, ring service and activity, merged into the app                                                                            |
+| Path                                   | What                                                                                                                                                |
+| -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/index.ts`                         | `createNativeAlarms()`, `isNativeAlarmsAvailable()` (false in Expo Go)                                                                              |
+| `src/port.ts`                          | Pure wrapper over the native module; unit-tested in `port.test.ts`                                                                                  |
+| `oem/*.json`                           | Battery and autostart steps per OEM; step ids are i18n keys under `oem.steps`                                                                       |
+| `android/`                             | Kotlin: `LifedeskAlarmsModule`, `Scheduler`, `AlarmStore`, `AlarmReceiver`, `RebookReceiver`, `RingService`, `RingActivity`, `Notifications`, `Oem` |
+| `android/src/main/AndroidManifest.xml` | Permissions, receivers, ring service and activity, merged into the app                                                                              |
 
 Native changes need a new build; OTA updates can't ship them.

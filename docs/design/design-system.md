@@ -1,6 +1,6 @@
 # Design system
 
-Munshi uses [Monoline](https://github.com/dasariprashant0/monoline), the maintainer's open-source UI kit. Monoline is a web kit (plain CSS and React DOM), so its React components don't run in React Native. We use its tokens and rebuild a small set of primitives in `packages/ui`.
+Lifedesk uses [Monoline](https://github.com/dasariprashant0/monoline), the maintainer's open-source UI kit. Monoline is a web kit (plain CSS and React DOM), so its React components don't run in React Native. We use its tokens and rebuild a small set of primitives in `packages/ui`.
 
 ## Tokens
 
