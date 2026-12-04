@@ -12,13 +12,22 @@
     "checkIn": "Check in",
     "next7": "Next 7 days",
     "start": "Add the first thing you never want to forget: a renewal, a bill, a birthday or an alarm months away.",
-    "addFirst": "Add something"
+    "addFirst": "Add something",
+    "quickAdd": "Type it"
   },
   "things": {
     "empty": "Nothing tracked yet.",
     "count_one": "{{count}} thing",
     "count_other": "{{count}} things",
-    "noneDue": "Nothing due"
+    "noneDue": "Nothing due",
+    "view": "View",
+    "list": "List",
+    "month": "Month",
+    "prevMonth": "Previous month",
+    "nextMonth": "Next month",
+    "dueCount_one": "{{count}} due",
+    "dueCount_other": "{{count}} due",
+    "nothingThisDay": "Nothing due this day."
   },
   "notFound": {
     "title": "This screen doesn't exist.",
@@ -31,7 +40,8 @@
     "cancel": "Cancel",
     "delete": "Delete",
     "edit": "Edit",
-    "search": "Search"
+    "search": "Search",
+    "next": "Next"
   },
   "when": {
     "today": "Today",
@@ -62,7 +72,26 @@
     "title": "Add",
     "search": "What do you want to track?",
     "searchHint": "Rent, passport, birthday, alarm",
-    "noMatch": "Nothing matches. Try another word."
+    "noMatch": "Nothing matches. Try another word.",
+    "quick": "Or type it in plain words"
+  },
+  "quick": {
+    "title": "Quick add",
+    "inputLabel": "Say it in your words",
+    "placeholder": "Car insurance renews 14 Mar 2027",
+    "hint": "Hindi, English or both. Works offline.",
+    "understood": "We understood",
+    "template": "What",
+    "noTemplate": "Not sure. Pick a template.",
+    "date": "Date",
+    "time": "Time",
+    "amount": "Amount",
+    "person": "Person",
+    "label": "Name",
+    "check": "check this",
+    "tapToChange": "Tap a line to change it.",
+    "fillRest": "Fill in the rest",
+    "pickTemplate": "Pick a template instead"
   },
   "form": {
     "invalid": "Check this value",
@@ -110,6 +139,23 @@
     "pitch2": "Set an alarm for any date, even months away.",
     "promise": "No sign-up. Works offline. No ads.",
     "pick": "What should we never let you forget?",
-    "pickHint": "Pick any. You can add more later."
+    "pickHint": "Pick any. You can add more later.",
+    "pitch3": "Track home help attendance, bills, money lent, and renewals in one place.",
+    "step": "Step {{n}} of {{of}}",
+    "skip": "Skip for now",
+    "setupTitle": "Fill in the dates",
+    "setupHint": "Tap each one to add its date. Skip any you like.",
+    "added": "Added",
+    "fill": "Add date",
+    "ready_one": "{{count}} reminder ready",
+    "ready_other": "{{count}} reminders ready",
+    "reliableTitle": "Make reminders reliable",
+    "reliableHint": "Allow these so alarms ring on time, even with the phone locked.",
+    "phoneFound_one": "{{brand}} phone found. One switch to turn on.",
+    "phoneFound_other": "{{brand}} phone found. {{count}} switches to turn on.",
+    "phoneFound_zero": "{{brand}} phone found. Everything is on.",
+    "done": "Done",
+    "later": "Do it later",
+    "restore": "Restore from backup"
   }
 }

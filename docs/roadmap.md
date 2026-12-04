@@ -29,19 +29,19 @@ Exit: a test creates an item from a template, plans 35 days of alerts, edits it,
 
 - [x] `packages/alarms` Kotlin module with `book`, `cancel`, `list`, receivers, ring activity on the alarm stream.
 - [x] Channels `notify`, `nag`, `ring`, `system`; delete the v0 `alarms` channel.
-- [ ] Permissions flow and OEM profiles for Xiaomi, Vivo/iQOO, Oppo/Realme, Samsung. (Native checks, settings links and OEM data done; screens pending.)
+- [x] Permissions flow and OEM profiles for Xiaomi, Vivo/iQOO, Oppo/Realme, Samsung (onboarding reliability step and health screen).
 - [ ] Watchdog background task, fire log, missed-while-off.
-- [ ] Health screen and test alarm.
+- [x] Health screen and test alarm (You > Reminder health; booked list, last error, 10-second test ring).
 - [ ] Run the full [test matrix](architecture/alarms.md#test-matrix) on Redmi and iQOO/Vivo.
 
 Exit: zero failures on the matrix on both phones, including 3 idle days. If this fails, nothing else matters; fix before M3.
 
 ## M3: Core screens
 
-- [ ] Onboarding (welcome, pick, setup, reliability).
+- [x] Onboarding (welcome, pick, setup, reliability).
 - [ ] Today, Things (list and month), Add (template search), item form, item detail, ringing screen.
 - [x] All ~40 v1 templates (47 across the 8 v1 packs).
-- [ ] App lock.
+- [x] App lock (fingerprint or device PIN, asks again after a minute away).
 - [ ] Maestro E2E for onboarding and add.
 
 Exit: maintainer uses it as their only reminder app for 2 weeks with no missed alert.
@@ -50,17 +50,17 @@ Exit: maintainer uses it as their only reminder app for 2 weeks with no missed a
 
 Runs alongside M3 or after it; must not hold up M2 or M3.
 
-- [ ] Phrase corpora: 200+ real phrasings each for English, Hindi and Hinglish, with expected parses, as test fixtures.
-- [ ] Rule-based parsers in `packages/core/quick-add/`, shared output shape with per-field confidence.
+- [x] Phrase corpora: 200+ real phrasings each for English, Hindi and Hinglish, with expected parses, as test fixtures (`packages/core/src/quick-add/corpus/`). Written by the parser's author, so the pass rate overstates real use; add phrasings from beta users as they come in.
+- [x] Rule-based parsers in `packages/core/quick-add/`, shared output shape with per-field confidence. A clock time on a template with no time field becomes an alarm about it; "kal" is tomorrow unless the phrase is in the past tense.
 - [ ] Voice input via on-device `SpeechRecognizer` (`hi-IN`, `en-IN`), offline-first, with a check for the offline Hindi pack.
-- [ ] QuickAdd screen with editable "We understood" lines.
+- [x] QuickAdd screen with editable "We understood" lines (a tap opens the template form prefilled).
 
 Exit: ≥ 85% of corpus phrases parse to the right template and date with no edits; voice works offline on both test phones with language packs installed.
 
 ## M4: Money, home help, sharing out, backup, observability
 
 - [ ] Money tab (done: month totals, bills, home help salary and delivery bills, lent and borrowed with WhatsApp nudge and UPI link), bill detail with Mark paid and Undo, IOU with WhatsApp nudge and UPI link, home help attendance and month-end salary, slip sharing, quick expense.
-- [ ] Google Drive encrypted backup in both modes (ADR 0014), restore, export, delete all data.
+- [ ] Google Drive encrypted backup in both modes (ADR 0014). Done so far: backup to a file through the share sheet, restore from a file (also from onboarding), delete all data.
 - [ ] Consent screen; Sentry, reminder telemetry, PostHog, all opt-in. `expo-updates` with fingerprint runtime.
 - [ ] Remote config with minimum version.
 - [ ] Hindi copy written and reviewed by a native speaker.

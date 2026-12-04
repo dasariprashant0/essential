@@ -1,0 +1,1147 @@
+[
+  {
+    "text": "कल सुबह 7 बजे जगा देना",
+    "template": "dates.alarm",
+    "date": "2026-12-05",
+    "time": "07:00"
+  },
+  {
+    "text": "परसों सुबह 5 बजे का अलार्म लगा दो",
+    "template": "dates.alarm",
+    "date": "2026-12-06",
+    "time": "05:00"
+  },
+  {
+    "text": "सोमवार को सुबह 6 बजे उठा देना",
+    "template": "dates.alarm",
+    "date": "2026-12-07",
+    "time": "06:00"
+  },
+  {
+    "text": "14 जनवरी को सुबह 4:30 बजे अलार्म",
+    "template": "dates.alarm",
+    "date": "2027-01-14",
+    "time": "04:30"
+  },
+  {
+    "text": "आज शाम 6 बजे अलार्म लगाना",
+    "template": "dates.alarm",
+    "date": "2026-12-04",
+    "time": "18:00"
+  },
+  {
+    "text": "कल रात 10 बजे याद दिलाना",
+    "template": "dates.alarm",
+    "date": "2026-12-05",
+    "time": "22:00"
+  },
+  {
+    "text": "रविवार सुबह 8 बजे पूजा का अलार्म",
+    "template": "dates.alarm",
+    "date": "2026-12-06",
+    "time": "08:00"
+  },
+  {
+    "text": "3 दिन बाद सुबह 6 बजे जगाना",
+    "template": "dates.alarm",
+    "date": "2026-12-07",
+    "time": "06:00"
+  },
+  {
+    "text": "31 दिसंबर रात 11:45 बजे अलार्म",
+    "template": "dates.alarm",
+    "date": "2026-12-31",
+    "time": "23:45"
+  },
+  {
+    "text": "अगले शुक्रवार सुबह 5 बजे उठाना है",
+    "template": "dates.alarm",
+    "date": "2026-12-11",
+    "time": "05:00"
+  },
+  {
+    "text": "कल दोपहर 2 बजे डॉक्टर के पास जाना है",
+    "template": "dates.alarm",
+    "date": "2026-12-05",
+    "time": "14:00"
+  },
+  {
+    "text": "आज रात 9 बजे दवाई याद दिलाना",
+    "template": "dates.alarm",
+    "date": "2026-12-04",
+    "time": "21:00"
+  },
+  {
+    "text": "कल सुबह साढ़े 6 बजे उठा देना",
+    "template": "dates.alarm",
+    "date": "2026-12-05",
+    "time": "06:30"
+  },
+  {
+    "text": "शनिवार शाम 4 बजे बैंक जाना है",
+    "template": "dates.alarm",
+    "date": "2026-12-05",
+    "time": "16:00"
+  },
+  {
+    "text": "१५ जनवरी सुबह ७ बजे अलार्म",
+    "template": "dates.alarm",
+    "date": "2027-01-15",
+    "time": "07:00"
+  },
+  {
+    "text": "बुधवार को सुबह 9 बजे मीटिंग याद दिलाना",
+    "template": "dates.alarm",
+    "date": "2026-12-09",
+    "time": "09:00"
+  },
+  {
+    "text": "कल सुबह सवा 7 बजे जगा दो",
+    "template": "dates.alarm",
+    "date": "2026-12-05",
+    "time": "07:15"
+  },
+  {
+    "text": "आज शाम 7 बजे बच्चों को ट्यूशन से लाना है",
+    "template": "dates.alarm",
+    "date": "2026-12-04",
+    "time": "19:00"
+  },
+  {
+    "text": "18 दिसंबर शाम 5:30 बजे डॉक्टर से मिलना",
+    "template": "dates.alarm",
+    "date": "2026-12-18",
+    "time": "17:30"
+  },
+  {
+    "text": "सोमवार सुबह 11 बजे बैंक को फ़ोन करना",
+    "template": "dates.alarm",
+    "date": "2026-12-07",
+    "time": "11:00"
+  },
+  {
+    "text": "कल दोपहर 3:30 बजे बच्चों को स्कूल से लाना",
+    "template": "dates.alarm",
+    "date": "2026-12-05",
+    "time": "15:30"
+  },
+  {
+    "text": "आज रात 9 बजे बीपी की दवाई",
+    "template": "dates.alarm",
+    "date": "2026-12-04",
+    "time": "21:00"
+  },
+  {
+    "text": "कल सुबह 6 बजे जिम के लिए उठा देना",
+    "template": "dates.alarm",
+    "date": "2026-12-05",
+    "time": "06:00"
+  },
+  {
+    "text": "मम्मी की दवाई कल सुबह 8 बजे",
+    "template": "dates.alarm",
+    "date": "2026-12-05",
+    "time": "08:00"
+  },
+  {
+    "text": "परसों शाम 6 बजे पार्टी",
+    "template": "dates.alarm",
+    "date": "2026-12-06",
+    "time": "18:00"
+  },
+  {
+    "text": "अगले मंगलवार सुबह 10 बजे इंटरव्यू",
+    "template": "dates.alarm",
+    "date": "2026-12-08",
+    "time": "10:00"
+  },
+  {
+    "text": "दादाजी की दवाई रात 9 बजे",
+    "template": "dates.alarm",
+    "date": "2026-12-04",
+    "time": "21:00"
+  },
+  {
+    "text": "कल शाम 5 बजे दूधवाले को पैसे देने हैं",
+    "template": "dates.alarm",
+    "date": "2026-12-05",
+    "time": "17:00"
+  },
+  {
+    "text": "कल सुबह 9 बजे पासपोर्ट ऑफिस जाना है",
+    "template": "dates.alarm",
+    "date": "2026-12-05",
+    "time": "09:00"
+  },
+  {
+    "text": "वीज़ा अपॉइंटमेंट 12 जनवरी सुबह 8:15 बजे",
+    "template": "dates.alarm",
+    "date": "2027-01-12",
+    "time": "08:15"
+  },
+  {
+    "text": "मम्मी का जन्मदिन 12 मार्च",
+    "template": "dates.birthday",
+    "date": "2027-03-12"
+  },
+  {
+    "text": "पापा का बर्थडे 3 जनवरी को",
+    "template": "dates.birthday",
+    "date": "2027-01-03"
+  },
+  {
+    "text": "राहुल का जन्मदिन 25 दिसंबर",
+    "template": "dates.birthday",
+    "date": "2026-12-25"
+  },
+  {
+    "text": "दीदी का जन्मदिन परसों है",
+    "template": "dates.birthday",
+    "date": "2026-12-06"
+  },
+  {
+    "text": "बेटे का जन्मदिन 10 अक्टूबर",
+    "template": "dates.birthday",
+    "date": "2027-10-10"
+  },
+  {
+    "text": "दादी का जन्मदिन 5 मई",
+    "template": "dates.birthday",
+    "date": "2027-05-05"
+  },
+  {
+    "text": "पत्नी का जन्मदिन 18 जून को है",
+    "template": "dates.birthday",
+    "date": "2027-06-18"
+  },
+  {
+    "text": "भतीजी आन्या का बर्थडे 9 अगस्त",
+    "template": "dates.birthday",
+    "date": "2027-08-09"
+  },
+  {
+    "text": "नानाजी का जन्मदिन 30 दिसंबर",
+    "template": "dates.birthday",
+    "date": "2026-12-30"
+  },
+  {
+    "text": "दोस्त का जन्मदिन कल है",
+    "template": "dates.birthday",
+    "date": "2026-12-05"
+  },
+  {
+    "text": "बहन का जन्मदिन 14 फ़रवरी",
+    "template": "dates.birthday",
+    "date": "2027-02-14"
+  },
+  {
+    "text": "चाचा जी का जन्मदिन 22 नवंबर",
+    "template": "dates.birthday",
+    "date": "2027-11-22"
+  },
+  {
+    "text": "ससुर जी का बर्थडे 1 मार्च",
+    "template": "dates.birthday",
+    "date": "2027-03-01"
+  },
+  {
+    "text": "शादी की सालगिरह 21 फ़रवरी",
+    "template": "dates.anniversary",
+    "date": "2027-02-21"
+  },
+  {
+    "text": "मम्मी पापा की सालगिरह 15 मई को",
+    "template": "dates.anniversary",
+    "date": "2027-05-15"
+  },
+  {
+    "text": "हमारी एनिवर्सरी 9 दिसंबर",
+    "template": "dates.anniversary",
+    "date": "2026-12-09"
+  },
+  {
+    "text": "भैया भाभी की शादी की सालगिरह 3 जनवरी",
+    "template": "dates.anniversary",
+    "date": "2027-01-03"
+  },
+  {
+    "text": "सालगिरह 28 नवंबर",
+    "template": "dates.anniversary",
+    "date": "2027-11-28"
+  },
+  {
+    "text": "भाई की शादी 22 जनवरी को",
+    "template": "dates.countdown",
+    "date": "2027-01-22"
+  },
+  {
+    "text": "गोवा ट्रिप की उलटी गिनती 20 जनवरी",
+    "template": "dates.countdown",
+    "date": "2027-01-20"
+  },
+  {
+    "text": "दीदी की शादी में कितने दिन बाकी, 8 मार्च",
+    "template": "dates.countdown",
+    "date": "2027-03-08"
+  },
+  {
+    "text": "गृह प्रवेश 18 दिसंबर को, उलटी गिनती",
+    "template": "dates.countdown",
+    "date": "2026-12-18"
+  },
+  {
+    "text": "नए साल की उलटी गिनती 1 जनवरी",
+    "template": "dates.countdown",
+    "date": "2027-01-01"
+  },
+  {
+    "text": "परीक्षा 15 मार्च को सुबह 10 बजे",
+    "template": "dates.exam",
+    "date": "2027-03-15",
+    "time": "10:00"
+  },
+  {
+    "text": "रिया का बोर्ड एग्ज़ाम 2 मार्च",
+    "template": "dates.exam",
+    "date": "2027-03-02"
+  },
+  {
+    "text": "गणित का पेपर सोमवार को",
+    "template": "dates.exam",
+    "date": "2026-12-07"
+  },
+  {
+    "text": "नीट की परीक्षा 3 मई 2027 दोपहर 2 बजे",
+    "template": "dates.exam",
+    "date": "2027-05-03",
+    "time": "14:00"
+  },
+  {
+    "text": "इम्तिहान अगले हफ़्ते",
+    "template": "dates.exam",
+    "date": "2026-12-11"
+  },
+  {
+    "text": "एंट्रेंस परीक्षा 2 हफ़्ते बाद",
+    "template": "dates.exam",
+    "date": "2026-12-18"
+  },
+  {
+    "text": "बेटे का पेपर 12 दिसंबर को",
+    "template": "dates.exam",
+    "date": "2026-12-12"
+  },
+  {
+    "text": "मेडिकल का पेपर 8 जनवरी सुबह 9:30 बजे",
+    "template": "dates.exam",
+    "date": "2027-01-08",
+    "time": "09:30"
+  },
+  {
+    "text": "बेटी की परीक्षा 4 मार्च से",
+    "template": "dates.exam",
+    "date": "2027-03-04"
+  },
+  {
+    "text": "दिल्ली की फ्लाइट 20 दिसंबर सुबह 6:40 बजे",
+    "template": "dates.travel",
+    "date": "2026-12-20",
+    "time": "06:40"
+  },
+  {
+    "text": "कल शाम 7 बजे पुणे की ट्रेन",
+    "template": "dates.travel",
+    "date": "2026-12-05",
+    "time": "19:00"
+  },
+  {
+    "text": "शिमला की बस 2 जनवरी रात 10 बजे",
+    "template": "dates.travel",
+    "date": "2027-01-02",
+    "time": "22:00"
+  },
+  {
+    "text": "वाराणसी का ट्रेन टिकट 18 फ़रवरी",
+    "template": "dates.travel",
+    "date": "2027-02-18"
+  },
+  {
+    "text": "केरल की यात्रा 23 दिसंबर से",
+    "template": "dates.travel",
+    "date": "2026-12-23"
+  },
+  {
+    "text": "जयपुर का सफ़र अगले शनिवार",
+    "template": "dates.travel",
+    "date": "2026-12-05"
+  },
+  {
+    "text": "मुंबई की फ्लाइट शुक्रवार शाम 4:30 बजे",
+    "template": "dates.travel",
+    "date": "2026-12-11",
+    "time": "16:30"
+  },
+  {
+    "text": "गांव जाने का टिकट 10 जनवरी",
+    "template": "dates.travel",
+    "date": "2027-01-10"
+  },
+  {
+    "text": "ट्रेन 5 जनवरी सुबह 9:15 बजे",
+    "template": "dates.travel",
+    "date": "2027-01-05",
+    "time": "09:15"
+  },
+  {
+    "text": "दिवाली की छुट्टियों में गोवा की फ्लाइट 25 अक्टूबर",
+    "template": "dates.travel",
+    "date": "2027-10-25"
+  },
+  {
+    "text": "क्रेडिट कार्ड का बिल 18 तारीख को",
+    "template": "bills.credit_card",
+    "date": "2026-12-18"
+  },
+  {
+    "text": "एचडीएफसी क्रेडिट कार्ड 23400 रुपये 5 जनवरी तक",
+    "template": "bills.credit_card",
+    "date": "2027-01-05"
+  },
+  {
+    "text": "कार्ड का बिल 12000 20 तारीख तक भरना है",
+    "template": "bills.credit_card",
+    "date": "2026-12-20"
+  },
+  {
+    "text": "क्रेडिट कार्ड पेमेंट 22 दिसंबर",
+    "template": "bills.credit_card",
+    "date": "2026-12-22"
+  },
+  {
+    "text": "किराया 25000 रुपये 1 तारीख को",
+    "template": "bills.rent",
+    "date": "2027-01-01"
+  },
+  {
+    "text": "मकान का किराया 5 तारीख",
+    "template": "bills.rent",
+    "date": "2026-12-05"
+  },
+  {
+    "text": "अगले महीने 5 तारीख को किराया देना है",
+    "template": "bills.rent",
+    "date": "2027-01-05"
+  },
+  {
+    "text": "शर्मा जी को किराया 18000 हर महीने 3 तारीख",
+    "template": "bills.rent",
+    "date": "2027-01-03"
+  },
+  {
+    "text": "दुकान का किराया 40 हज़ार 10 तारीख तक",
+    "template": "bills.rent",
+    "date": "2026-12-10"
+  },
+  {
+    "text": "किराया 22000 रुपये 7 दिसंबर तक",
+    "template": "bills.rent",
+    "date": "2026-12-07"
+  },
+  {
+    "text": "1 तारीख को किराया",
+    "template": "bills.rent",
+    "date": "2027-01-01"
+  },
+  {
+    "text": "होम लोन की किस्त 32500 रुपये 5 तारीख",
+    "template": "bills.emi",
+    "date": "2026-12-05"
+  },
+  {
+    "text": "ईएमआई 15000 हर महीने 7 तारीख को",
+    "template": "bills.emi",
+    "date": "2026-12-07"
+  },
+  {
+    "text": "कार लोन की ईएमआई 10 जनवरी",
+    "template": "bills.emi",
+    "date": "2027-01-10"
+  },
+  {
+    "text": "लोन की किस्त 12 तारीख तक",
+    "template": "bills.emi",
+    "date": "2026-12-12"
+  },
+  {
+    "text": "गाड़ी की ईएमआई 9800 रुपये 12 तारीख",
+    "template": "bills.emi",
+    "date": "2026-12-12"
+  },
+  {
+    "text": "एसआईपी 5000 रुपये 10 तारीख को",
+    "template": "bills.sip",
+    "date": "2026-12-10"
+  },
+  {
+    "text": "म्यूचुअल फ़ंड एसआईपी 2000 15 तारीख",
+    "template": "bills.sip",
+    "date": "2026-12-15"
+  },
+  {
+    "text": "एसआईपी 3000 रुपये 1 तारीख",
+    "template": "bills.sip",
+    "date": "2027-01-01"
+  },
+  {
+    "text": "एलआईसी प्रीमियम 18500 रुपये 28 फ़रवरी तक",
+    "template": "bills.insurance_premium",
+    "date": "2027-02-28"
+  },
+  {
+    "text": "जीवन बीमा का प्रीमियम 10 मार्च",
+    "template": "bills.insurance_premium",
+    "date": "2027-03-10"
+  },
+  {
+    "text": "एलआईसी पॉलिसी की किस्त 15 तारीख",
+    "template": "bills.insurance_premium",
+    "date": "2026-12-15"
+  },
+  {
+    "text": "बीमा प्रीमियम 24000 2 अप्रैल को",
+    "template": "bills.insurance_premium",
+    "date": "2027-04-02"
+  },
+  {
+    "text": "बिजली का बिल 2300 रुपये 18 तारीख तक",
+    "template": "bills.electricity",
+    "date": "2026-12-18"
+  },
+  {
+    "text": "लाइट का बिल 10 तारीख को",
+    "template": "bills.electricity",
+    "date": "2026-12-10"
+  },
+  {
+    "text": "बिजली बिल कल भरना है",
+    "template": "bills.electricity",
+    "date": "2026-12-05"
+  },
+  {
+    "text": "बिजली का बिल 1850 रुपये 7 जनवरी",
+    "template": "bills.electricity",
+    "date": "2027-01-07"
+  },
+  {
+    "text": "बिजली का बिल 25 तारीख तक जमा करना",
+    "template": "bills.electricity",
+    "date": "2026-12-25"
+  },
+  {
+    "text": "वाईफ़ाई का बिल 999 रुपये 12 तारीख",
+    "template": "bills.broadband",
+    "date": "2026-12-12"
+  },
+  {
+    "text": "इंटरनेट का बिल 20 तारीख तक",
+    "template": "bills.broadband",
+    "date": "2026-12-20"
+  },
+  {
+    "text": "ब्रॉडबैंड 5 जनवरी को रिन्यू",
+    "template": "bills.broadband",
+    "date": "2027-01-05"
+  },
+  {
+    "text": "ब्रॉडबैंड का बिल 1178 रुपये 8 तारीख",
+    "template": "bills.broadband",
+    "date": "2026-12-08"
+  },
+  {
+    "text": "मोबाइल का बिल 599 रुपये 21 तारीख",
+    "template": "bills.mobile_postpaid",
+    "date": "2026-12-21"
+  },
+  {
+    "text": "फ़ोन बिल 9 तारीख को",
+    "template": "bills.mobile_postpaid",
+    "date": "2026-12-09"
+  },
+  {
+    "text": "पापा का मोबाइल बिल 3 जनवरी",
+    "template": "bills.mobile_postpaid",
+    "date": "2027-01-03"
+  },
+  {
+    "text": "पोस्टपेड बिल 749 रुपये 26 तारीख",
+    "template": "bills.mobile_postpaid",
+    "date": "2026-12-26"
+  },
+  {
+    "text": "नेटफ्लिक्स 14 जनवरी को रिन्यू",
+    "template": "bills.ott_subscription",
+    "date": "2027-01-14"
+  },
+  {
+    "text": "हॉटस्टार 299 रुपये 2 तारीख",
+    "template": "bills.ott_subscription",
+    "date": "2027-01-02"
+  },
+  {
+    "text": "ओटीटी सब्सक्रिप्शन 19 तारीख को",
+    "template": "bills.ott_subscription",
+    "date": "2026-12-19"
+  },
+  {
+    "text": "अमेज़न प्राइम 5 मार्च को खत्म",
+    "template": "bills.ott_subscription",
+    "date": "2027-03-05"
+  },
+  {
+    "text": "फ़्री ट्रायल 10 दिसंबर को खत्म",
+    "template": "bills.free_trial",
+    "date": "2026-12-10"
+  },
+  {
+    "text": "ट्रायल 15 तारीख से पहले रद्द करना है",
+    "template": "bills.free_trial",
+    "date": "2026-12-15"
+  },
+  {
+    "text": "कैनवा का ट्रायल 20 दिसंबर को खत्म होगा",
+    "template": "bills.free_trial",
+    "date": "2026-12-20"
+  },
+  {
+    "text": "प्रॉपर्टी टैक्स 31 मार्च तक",
+    "template": "bills.property_tax",
+    "date": "2027-03-31"
+  },
+  {
+    "text": "हाउस टैक्स 12000 रुपये 30 जून तक",
+    "template": "bills.property_tax",
+    "date": "2027-06-30"
+  },
+  {
+    "text": "नगर निगम का टैक्स 15 जनवरी",
+    "template": "bills.property_tax",
+    "date": "2027-01-15"
+  },
+  {
+    "text": "सोसाइटी मेंटेनेंस 3500 रुपये 5 तारीख",
+    "template": "bills.society_maintenance",
+    "date": "2026-12-05"
+  },
+  {
+    "text": "मेंटेनेंस 10 तारीख तक",
+    "template": "bills.society_maintenance",
+    "date": "2026-12-10"
+  },
+  {
+    "text": "सोसाइटी का रखरखाव 4200 1 जनवरी",
+    "template": "bills.society_maintenance",
+    "date": "2027-01-01"
+  },
+  {
+    "text": "सोसाइटी का मेंटेनेंस 4 तारीख तक",
+    "template": "bills.society_maintenance",
+    "date": "2026-12-04"
+  },
+  {
+    "text": "पासपोर्ट 12 अगस्त 2028 को खत्म",
+    "template": "documents.passport",
+    "date": "2028-08-12"
+  },
+  {
+    "text": "मम्मी का पासपोर्ट 3 फ़रवरी 2027 को रिन्यू",
+    "template": "documents.passport",
+    "date": "2027-02-03"
+  },
+  {
+    "text": "पासपोर्ट की मियाद 15/06/2029",
+    "template": "documents.passport",
+    "date": "2029-06-15"
+  },
+  {
+    "text": "पापा का पासपोर्ट 20 नवंबर 2027 को एक्सपायर",
+    "template": "documents.passport",
+    "date": "2027-11-20"
+  },
+  {
+    "text": "नानी का पासपोर्ट 5 जून 2029 तक वैध",
+    "template": "documents.passport",
+    "date": "2029-06-05"
+  },
+  {
+    "text": "ड्राइविंग लाइसेंस 4 जुलाई 2030 को खत्म",
+    "template": "documents.driving_licence",
+    "date": "2030-07-04"
+  },
+  {
+    "text": "डीएल रिन्यू 9 सितंबर 2027",
+    "template": "documents.driving_licence",
+    "date": "2027-09-09"
+  },
+  {
+    "text": "पत्नी का ड्राइविंग लाइसेंस 22 जनवरी 2027",
+    "template": "documents.driving_licence",
+    "date": "2027-01-22"
+  },
+  {
+    "text": "गाड़ी की आरसी 14 मई 2031 तक",
+    "template": "documents.vehicle_rc",
+    "date": "2031-05-14"
+  },
+  {
+    "text": "बाइक की आरसी 2 फ़रवरी 2028 को रिन्यू",
+    "template": "documents.vehicle_rc",
+    "date": "2028-02-02"
+  },
+  {
+    "text": "स्कूटी का रजिस्ट्रेशन 30 सितंबर 2027",
+    "template": "documents.vehicle_rc",
+    "date": "2027-09-30"
+  },
+  {
+    "text": "अमेरिका का वीज़ा 10 अक्टूबर 2028 को खत्म",
+    "template": "documents.visa",
+    "date": "2028-10-10"
+  },
+  {
+    "text": "दुबई वीज़ा रिन्यू 15 मार्च",
+    "template": "documents.visa",
+    "date": "2027-03-15"
+  },
+  {
+    "text": "वीज़ा 20 जनवरी तक वैध",
+    "template": "documents.visa",
+    "date": "2027-01-20"
+  },
+  {
+    "text": "हेल्थ इंश्योरेंस 1 अप्रैल को रिन्यू",
+    "template": "documents.health_insurance",
+    "date": "2027-04-01"
+  },
+  {
+    "text": "मेडिक्लेम 25 दिसंबर तक",
+    "template": "documents.health_insurance",
+    "date": "2026-12-25"
+  },
+  {
+    "text": "मम्मी पापा का स्वास्थ्य बीमा 9 जनवरी",
+    "template": "documents.health_insurance",
+    "date": "2027-01-09"
+  },
+  {
+    "text": "स्वास्थ्य बीमा 28000 रुपये 31 जनवरी तक",
+    "template": "documents.health_insurance",
+    "date": "2027-01-31"
+  },
+  {
+    "text": "हेल्थ इंश्योरेंस प्रीमियम 18000 रुपये 9 फ़रवरी",
+    "template": "documents.health_insurance",
+    "date": "2027-02-09"
+  },
+  {
+    "text": "डोमेन 22 जनवरी को रिन्यू",
+    "template": "documents.licence_renewal",
+    "date": "2027-01-22"
+  },
+  {
+    "text": "एंटीवायरस का लाइसेंस 30 दिसंबर को खत्म",
+    "template": "documents.licence_renewal",
+    "date": "2026-12-30"
+  },
+  {
+    "text": "सॉफ़्टवेयर लाइसेंस रिन्यूअल 12 मार्च",
+    "template": "documents.licence_renewal",
+    "date": "2027-03-12"
+  },
+  {
+    "text": "पैन को आधार से 31 मार्च तक लिंक करना है",
+    "template": "documents.pan_aadhaar",
+    "date": "2027-03-31"
+  },
+  {
+    "text": "आधार में पता अपडेट अगले हफ़्ते",
+    "template": "documents.pan_aadhaar",
+    "date": "2026-12-11"
+  },
+  {
+    "text": "बैंक केवाईसी 15 तारीख तक",
+    "template": "documents.pan_aadhaar",
+    "date": "2026-12-15"
+  },
+  {
+    "text": "पैन कार्ड सुधार सोमवार को",
+    "template": "documents.pan_aadhaar",
+    "date": "2026-12-07"
+  },
+  {
+    "text": "एसी सर्विस 15 अप्रैल को",
+    "template": "home.ac_service",
+    "date": "2027-04-15"
+  },
+  {
+    "text": "बेडरूम का एसी अगले शनिवार सर्विस",
+    "template": "home.ac_service",
+    "date": "2026-12-05"
+  },
+  {
+    "text": "एसी की सर्विस 10 मार्च को",
+    "template": "home.ac_service",
+    "date": "2027-03-10"
+  },
+  {
+    "text": "चिमनी की सफ़ाई 20 तारीख को",
+    "template": "home.chimney_cleaning",
+    "date": "2026-12-20"
+  },
+  {
+    "text": "रसोई की चिमनी 5 जनवरी",
+    "template": "home.chimney_cleaning",
+    "date": "2027-01-05"
+  },
+  {
+    "text": "बुधवार को चिमनी साफ़ करवानी है",
+    "template": "home.chimney_cleaning",
+    "date": "2026-12-09"
+  },
+  {
+    "text": "गैस सिलेंडर 12 तारीख को बुक करना है",
+    "template": "home.gas_cylinder",
+    "date": "2026-12-12"
+  },
+  {
+    "text": "एलपीजी बुकिंग 2 महीने बाद",
+    "template": "home.gas_cylinder",
+    "date": "2027-02-04"
+  },
+  {
+    "text": "कल गैस बुक करनी है",
+    "template": "home.gas_cylinder",
+    "date": "2026-12-05"
+  },
+  {
+    "text": "सिलेंडर बुकिंग 3 जनवरी",
+    "template": "home.gas_cylinder",
+    "date": "2027-01-03"
+  },
+  {
+    "text": "गैस सिलेंडर अगले महीने 2 तारीख को",
+    "template": "home.gas_cylinder",
+    "date": "2027-01-02"
+  },
+  {
+    "text": "पेस्ट कंट्रोल 28 दिसंबर को",
+    "template": "home.pest_control",
+    "date": "2026-12-28"
+  },
+  {
+    "text": "दीमक का इलाज अगले महीने",
+    "template": "home.pest_control",
+    "date": "2027-01-04"
+  },
+  {
+    "text": "कॉकरोच का स्प्रे रविवार को",
+    "template": "home.pest_control",
+    "date": "2026-12-06"
+  },
+  {
+    "text": "आरओ फ़िल्टर 1 फ़रवरी को बदलना है",
+    "template": "home.water_purifier",
+    "date": "2027-02-01"
+  },
+  {
+    "text": "पानी का फ़िल्टर 3 महीने बाद बदलना",
+    "template": "home.water_purifier",
+    "date": "2027-03-04"
+  },
+  {
+    "text": "कामवाली सुनीता की तनख्वाह 8000",
+    "template": "home_help.maid"
+  },
+  {
+    "text": "खाना बनाने वाली सुबह 7 बजे आती है, 6000 महीना",
+    "template": "home_help.cook",
+    "time": "07:00"
+  },
+  {
+    "text": "ड्राइवर राजू 15000 महीना",
+    "template": "home_help.driver"
+  },
+  {
+    "text": "दूध रोज़ सुबह 6:30 बजे 60 रुपये",
+    "template": "home_help.milk",
+    "time": "06:30"
+  },
+  {
+    "text": "अख़बार वाला 300 रुपये महीना",
+    "template": "home_help.newspaper"
+  },
+  {
+    "text": "पानी की कैन 40 रुपये",
+    "template": "home_help.water_can"
+  },
+  {
+    "text": "आया कमला 12000 तनख्वाह",
+    "template": "home_help.nanny"
+  },
+  {
+    "text": "नई बाई गीता कल से, 5000 महीना",
+    "template": "home_help.maid"
+  },
+  {
+    "text": "दूधवाला 56 रुपये लीटर",
+    "template": "home_help.milk"
+  },
+  {
+    "text": "खाना बनाने वाली सुबह 8:30 बजे",
+    "template": "home_help.cook",
+    "time": "08:30"
+  },
+  {
+    "text": "ड्राइवर की तनख्वाह 18000",
+    "template": "home_help.driver"
+  },
+  {
+    "text": "राहुल को 2000 रुपये उधार दिए, 15 जनवरी तक",
+    "template": "lent.money_lent",
+    "date": "2027-01-15"
+  },
+  {
+    "text": "अमित को 5000 दिए, 10 तारीख तक लौटाएगा",
+    "template": "lent.money_lent",
+    "date": "2026-12-10"
+  },
+  {
+    "text": "प्रिया को 1500 उधार दिए, अगले शुक्रवार तक",
+    "template": "lent.money_lent",
+    "date": "2026-12-11"
+  },
+  {
+    "text": "नेहा से 3000 लेने हैं 31 दिसंबर तक",
+    "template": "lent.money_lent",
+    "date": "2026-12-31"
+  },
+  {
+    "text": "विक्रम को 10 हज़ार उधार दिए, 1 फ़रवरी तक वापस",
+    "template": "lent.money_lent",
+    "date": "2027-02-01"
+  },
+  {
+    "text": "कल भाई को 25000 दिए थे, 3 महीने में लौटाएगा",
+    "template": "lent.money_lent",
+    "date": "2027-03-04"
+  },
+  {
+    "text": "राहुल को 500 रुपये दिए आज, 2 हफ़्ते में वापस",
+    "template": "lent.money_lent",
+    "date": "2026-12-18"
+  },
+  {
+    "text": "सुरेश से 5000 उधार लिए, 20 दिसंबर तक लौटाने हैं",
+    "template": "lent.money_borrowed",
+    "date": "2026-12-20"
+  },
+  {
+    "text": "अनिल के 1200 रुपये देने हैं रविवार तक",
+    "template": "lent.money_borrowed",
+    "date": "2026-12-06"
+  },
+  {
+    "text": "पापा से 20 हज़ार लिए, मार्च 2027 तक लौटाना",
+    "template": "lent.money_borrowed",
+    "date": "2027-03-01"
+  },
+  {
+    "text": "मीना से 800 रुपये उधार लिए कल तक",
+    "template": "lent.money_borrowed",
+    "date": "2026-12-05"
+  },
+  {
+    "text": "रवि के 3500 देने हैं 15 तारीख तक",
+    "template": "lent.money_borrowed",
+    "date": "2026-12-15"
+  },
+  {
+    "text": "एडवांस टैक्स 45000 रुपये",
+    "template": "tax.advance_tax"
+  },
+  {
+    "text": "अग्रिम कर 15 मार्च तक भरना है",
+    "template": "tax.advance_tax"
+  },
+  {
+    "text": "एफ़डी 20 जून 2027 को मैच्योर",
+    "template": "tax.fd_maturity",
+    "date": "2027-06-20"
+  },
+  {
+    "text": "एसबीआई फ़िक्स्ड डिपॉज़िट 5 जनवरी",
+    "template": "tax.fd_maturity",
+    "date": "2027-01-05"
+  },
+  {
+    "text": "2 लाख की एफ़डी 6 महीने बाद मैच्योर",
+    "template": "tax.fd_maturity",
+    "date": "2027-06-04"
+  },
+  {
+    "text": "एफ़डी 3 महीने बाद मैच्योर होगी",
+    "template": "tax.fd_maturity",
+    "date": "2027-03-04"
+  },
+  {
+    "text": "80C प्रूफ़ 15 जनवरी तक ऑफिस में जमा करना है",
+    "template": "tax.investment_proof"
+  },
+  {
+    "text": "निवेश प्रूफ़ जमा करने की आख़िरी तारीख",
+    "template": "tax.investment_proof"
+  },
+  {
+    "text": "आईटीआर 31 जुलाई तक भरना है",
+    "template": "tax.itr_due"
+  },
+  {
+    "text": "मम्मी का इनकम टैक्स रिटर्न",
+    "template": "tax.itr_due"
+  },
+  {
+    "text": "फ़ास्टैग रिचार्ज 500 रुपये",
+    "template": "vehicle.fastag"
+  },
+  {
+    "text": "गाड़ी का फ़ास्टैग टॉप-अप 1000",
+    "template": "vehicle.fastag"
+  },
+  {
+    "text": "गाड़ी का बीमा 14 मार्च 2027 को रिन्यू",
+    "template": "vehicle.insurance",
+    "date": "2027-03-14"
+  },
+  {
+    "text": "बाइक का बीमा 3 फ़रवरी को खत्म",
+    "template": "vehicle.insurance",
+    "date": "2027-02-03"
+  },
+  {
+    "text": "स्कूटी का इंश्योरेंस 21 दिसंबर तक",
+    "template": "vehicle.insurance",
+    "date": "2026-12-21"
+  },
+  {
+    "text": "कार इंश्योरेंस 12400 रुपये 18 जनवरी",
+    "template": "vehicle.insurance",
+    "date": "2027-01-18"
+  },
+  {
+    "text": "पीयूसी 22 दिसंबर को खत्म",
+    "template": "vehicle.puc",
+    "date": "2026-12-22"
+  },
+  {
+    "text": "बाइक का प्रदूषण सर्टिफिकेट 6 जनवरी",
+    "template": "vehicle.puc",
+    "date": "2027-01-06"
+  },
+  {
+    "text": "गाड़ी का पीयूसी 6 महीने बाद",
+    "template": "vehicle.puc",
+    "date": "2027-06-04"
+  },
+  {
+    "text": "पीयूसी 3 महीने में खत्म",
+    "template": "vehicle.puc",
+    "date": "2027-03-04"
+  },
+  {
+    "text": "गाड़ी की सर्विस 15 जनवरी को",
+    "template": "vehicle.service",
+    "date": "2027-01-15"
+  },
+  {
+    "text": "बाइक की सर्विसिंग अगले रविवार",
+    "template": "vehicle.service",
+    "date": "2026-12-06"
+  },
+  {
+    "text": "कार का ऑयल चेंज 2 मार्च",
+    "template": "vehicle.service",
+    "date": "2027-03-02"
+  },
+  {
+    "text": "अगले सोमवार को बिजली का बिल भरना है",
+    "template": "bills.electricity",
+    "date": "2026-12-07"
+  },
+  {
+    "text": "गाड़ी का बीमा अगले महीने खत्म हो रहा है",
+    "template": "vehicle.insurance",
+    "date": "2027-01-04"
+  },
+  {
+    "text": "रमेश को 700 रुपये दिए",
+    "template": "lent.money_lent"
+  },
+  {
+    "text": "माँ का जन्मदिन 2 फरवरी को है",
+    "template": "dates.birthday",
+    "date": "2027-02-02"
+  },
+  {
+    "text": "हर महीने 10 तारीख को एसआईपी",
+    "template": "bills.sip",
+    "date": "2026-12-10"
+  },
+  {
+    "text": "परसों रात 8 बजे की ट्रेन है",
+    "template": "dates.travel",
+    "date": "2026-12-06",
+    "time": "20:00"
+  },
+  {
+    "text": "कल सुबह साढ़े पांच बजे उठाना",
+    "template": "dates.alarm",
+    "date": "2026-12-05",
+    "time": "05:30"
+  },
+  {
+    "text": "पेस्ट कंट्रोल वाले 15 तारीख को आएंगे",
+    "template": "home.pest_control",
+    "date": "2026-12-15"
+  },
+  {
+    "text": "एसी की सर्विस अगले हफ़्ते करवानी है",
+    "template": "home.ac_service",
+    "date": "2026-12-11"
+  },
+  {
+    "text": "दादी की दवाई सुबह 8 बजे",
+    "template": "dates.alarm",
+    "date": "2026-12-05",
+    "time": "08:00"
+  },
+  {
+    "text": "क्रेडिट कार्ड का बिल परसों तक",
+    "template": "bills.credit_card",
+    "date": "2026-12-06"
+  },
+  {
+    "text": "25 दिसंबर को क्रिसमस पार्टी शाम 7 बजे",
+    "template": "dates.alarm",
+    "date": "2026-12-25",
+    "time": "19:00"
+  },
+  {
+    "text": "पासपोर्ट अगले साल मार्च में खत्म",
+    "template": "documents.passport",
+    "date": "2027-03-01"
+  },
+  {
+    "text": "नेटफ्लिक्स का बिल 649 रुपये 23 तारीख",
+    "template": "bills.ott_subscription",
+    "date": "2026-12-23"
+  }
+]

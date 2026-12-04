@@ -85,6 +85,7 @@ class RingActivity : Activity() {
       setPadding(0, dp(48), 0, 0)
     }
     buttons.addView(button(getString(R.string.munshi_action_stop), "#E8590C", dp) { send(AlarmReceiver.ACTION_DISMISS) })
+    buttons.addView(button(getString(R.string.munshi_action_snooze), "#2B2621", dp) { send(AlarmReceiver.ACTION_SNOOZE) })
     buttons.addView(button(getString(R.string.munshi_action_done), "#2B2621", dp) { send(AlarmReceiver.ACTION_DONE) })
     root.addView(buttons, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT))
     return root
@@ -107,7 +108,8 @@ class RingActivity : Activity() {
       Intent(this, AlarmReceiver::class.java)
         .setAction(action)
         .putExtra(AlarmReceiver.EXTRA_CODE, alarm.requestCode)
-        .putExtra(AlarmReceiver.EXTRA_KEY, alarm.key),
+        .putExtra(AlarmReceiver.EXTRA_KEY, alarm.key)
+        .putExtra(AlarmReceiver.EXTRA_ALARM, alarm.toJson().toString()),
     )
     finish()
   }

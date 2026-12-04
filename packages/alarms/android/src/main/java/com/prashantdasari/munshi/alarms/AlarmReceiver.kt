@@ -4,6 +4,7 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import androidx.core.content.ContextCompat
+import org.json.JSONObject
 
 /** Fires booked alarms and handles the Stop and Done buttons. */
 class AlarmReceiver : BroadcastReceiver() {
@@ -21,11 +22,18 @@ class AlarmReceiver : BroadcastReceiver() {
         MunshiAlarmsModule.emit(event)
       }
       ACTION_DONE, ACTION_DISMISS -> {
-        val key = intent.getStringExtra(EXTRA_KEY) ?: return
+        // A snoozed ring reports against the alert it came from, so Mark done still answers it.
+        val key = intent.getStringExtra(EXTRA_KEY)?.removePrefix(SNOOZE_PREFIX) ?: return
         RingService.stop(context, code)
         Notifications.cancel(context, code)
         val event = store.addEvent(key, if (intent.action == ACTION_DONE) "done" else "dismissed", now)
         MunshiAlarmsModule.emit(event)
+      }
+      ACTION_SNOOZE -> {
+        val alarm = intent.getStringExtra(EXTRA_ALARM)?.let { Alarm.fromJson(JSONObject(it)) } ?: return
+        RingService.stop(context, code)
+        Notifications.cancel(context, code)
+        snooze(context, store, alarm, now)
       }
     }
   }
@@ -40,6 +48,26 @@ class AlarmReceiver : BroadcastReceiver() {
   }
 
   companion object {
+    const val ACTION_SNOOZE = "com.prashantdasari.munshi.alarms.SNOOZE"
+    const val EXTRA_ALARM = "alarm"
+    const val SNOOZE_MINUTES = 10
+    /** One snooze slot: a new snooze replaces the last. Kept apart from planner request codes. */
+    const val SNOOZE_REQUEST_CODE = 2_000_000_001
+    /** Snoozes use the test prefix so the planner never cancels them as unknown. */
+    const val SNOOZE_PREFIX = "${Alarm.TEST_PREFIX}snooze:"
+
+    fun snooze(context: Context, store: AlarmStore, alarm: Alarm, now: Long) {
+      val again = alarm.copy(
+        key = if (alarm.key.startsWith(SNOOZE_PREFIX)) alarm.key else SNOOZE_PREFIX + alarm.key,
+        requestCode = SNOOZE_REQUEST_CODE,
+        fireAt = "",
+        fireAtMs = now + SNOOZE_MINUTES * 60_000L,
+        level = Alarm.LEVEL_RING,
+      )
+      store.put(again)
+      Scheduler.schedule(context, again)
+    }
+
     const val ACTION_FIRE = "com.prashantdasari.munshi.alarms.FIRE"
     const val ACTION_DONE = "com.prashantdasari.munshi.alarms.DONE"
     const val ACTION_DISMISS = "com.prashantdasari.munshi.alarms.DISMISS"
