@@ -1,0 +1,70 @@
+{
+  "id": "health.refill",
+  "version": 1,
+  "pack": "health",
+  "name": {
+    "en": "Medicine refill",
+    "hi": "दवा दोबारा लेना"
+  },
+  "keywords": {
+    "en": ["refill", "pharmacy", "chemist", "medicine stock"],
+    "hi": ["दवा ख़त्म", "केमिस्ट", "दवा लानी"]
+  },
+  "fields": [
+    {
+      "key": "medicine",
+      "type": "text",
+      "label": {
+        "en": "Medicine",
+        "hi": "दवा"
+      },
+      "required": true
+    },
+    {
+      "key": "nextOn",
+      "type": "date",
+      "label": {
+        "en": "Runs out on",
+        "hi": "कब ख़त्म होगी"
+      },
+      "required": true,
+      "role": "primaryDate"
+    },
+    {
+      "key": "amount",
+      "type": "money",
+      "label": {
+        "en": "Usual cost",
+        "hi": "आम क़ीमत"
+      },
+      "role": "amount"
+    }
+  ],
+  "schedule": {
+    "kind": "repeat",
+    "rrule": "FREQ=MONTHLY",
+    "startFrom": "nextOn"
+  },
+  "alerts": [
+    {
+      "offset": {
+        "days": -3
+      },
+      "at": "10:00",
+      "level": "notify"
+    }
+  ],
+  "money": {
+    "direction": "pay",
+    "from": "amount"
+  },
+  "action": "paid",
+  "title": {
+    "en": "Refill {medicine}",
+    "hi": "{medicine} दोबारा लें"
+  },
+  "summary": {
+    "en": "Runs out {nextOn:date}",
+    "hi": "{nextOn:date} को ख़त्म"
+  }
+}

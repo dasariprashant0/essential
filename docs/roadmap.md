@@ -40,7 +40,7 @@ Exit: zero failures on the matrix on both phones, including 3 idle days. If this
 
 - [x] Onboarding (welcome, pick, setup, reliability).
 - [ ] Today, Things (list and month), Add (template search), item form, item detail, ringing screen.
-- [x] All ~40 v1 templates (47 across the 8 v1 packs).
+- [x] All ~40 v1 templates (47 across the 8 v1 packs; 56 across 9 after the health pack and warranties, memberships and school fees on 4 Dec 2026).
 - [x] App lock (fingerprint or device PIN, asks again after a minute away).
 - [ ] Maestro E2E for onboarding and add.
 

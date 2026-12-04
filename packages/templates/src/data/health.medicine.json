@@ -1,0 +1,89 @@
+{
+  "id": "health.medicine",
+  "version": 1,
+  "pack": "health",
+  "name": {
+    "en": "Medicine every day",
+    "hi": "रोज़ की दवा"
+  },
+  "keywords": {
+    "en": ["medicine", "tablet", "pill", "dose", "medication"],
+    "hi": ["दवा", "गोली", "दवाई"]
+  },
+  "fields": [
+    {
+      "key": "medicine",
+      "type": "text",
+      "label": {
+        "en": "Medicine",
+        "hi": "दवा"
+      },
+      "required": true,
+      "placeholder": "Metformin 500"
+    },
+    {
+      "key": "forWhom",
+      "type": "text",
+      "label": {
+        "en": "For",
+        "hi": "किसके लिए"
+      },
+      "placeholder": "Amma"
+    },
+    {
+      "key": "at",
+      "type": "time",
+      "label": {
+        "en": "Time",
+        "hi": "समय"
+      },
+      "required": true
+    },
+    {
+      "key": "startOn",
+      "type": "date",
+      "label": {
+        "en": "Starting",
+        "hi": "शुरू"
+      },
+      "required": true,
+      "role": "primaryDate"
+    },
+    {
+      "key": "endOn",
+      "type": "date",
+      "label": {
+        "en": "Until (leave empty if ongoing)",
+        "hi": "कब तक (चलती रहे तो खाली छोड़ें)"
+      }
+    }
+  ],
+  "schedule": {
+    "kind": "repeat",
+    "rrule": "FREQ=DAILY",
+    "startFrom": "startOn",
+    "atFrom": "at",
+    "untilFrom": "endOn"
+  },
+  "alerts": [
+    {
+      "offset": {},
+      "level": "nag",
+      "nagEveryMinutes": 15
+    }
+  ],
+  "money": null,
+  "action": "done",
+  "title": {
+    "en": "{medicine}",
+    "hi": "{medicine}"
+  },
+  "summary": {
+    "en": "Every day at {at}",
+    "hi": "रोज़ {at} बजे"
+  },
+  "onboarding": {
+    "chip": true,
+    "order": 35
+  }
+}

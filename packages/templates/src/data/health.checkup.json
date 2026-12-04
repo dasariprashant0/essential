@@ -1,0 +1,59 @@
+{
+  "id": "health.checkup",
+  "version": 1,
+  "pack": "health",
+  "name": {
+    "en": "Yearly health check-up",
+    "hi": "सालाना हेल्थ चेकअप"
+  },
+  "keywords": {
+    "en": ["checkup", "check-up", "blood test", "health check", "annual"],
+    "hi": ["चेकअप", "ब्लड टेस्ट", "जाँच"]
+  },
+  "fields": [
+    {
+      "key": "forWhom",
+      "type": "text",
+      "label": {
+        "en": "For",
+        "hi": "किसके लिए"
+      },
+      "required": true,
+      "placeholder": "Papa"
+    },
+    {
+      "key": "nextOn",
+      "type": "date",
+      "label": {
+        "en": "Next check-up",
+        "hi": "अगला चेकअप"
+      },
+      "required": true,
+      "role": "primaryDate"
+    }
+  ],
+  "schedule": {
+    "kind": "repeat",
+    "rrule": "FREQ=YEARLY",
+    "startFrom": "nextOn"
+  },
+  "alerts": [
+    {
+      "offset": {
+        "days": -14
+      },
+      "at": "10:00",
+      "level": "notify"
+    }
+  ],
+  "money": null,
+  "action": "done",
+  "title": {
+    "en": "{forWhom}'s check-up",
+    "hi": "{forWhom} का चेकअप"
+  },
+  "summary": {
+    "en": "Every year, next {nextOn:date}",
+    "hi": "हर साल, अगला {nextOn:date}"
+  }
+}
