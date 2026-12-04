@@ -1,6 +1,7 @@
 import { upi } from '@munshi/core';
 import { setSetting } from '@munshi/db';
 import Constants from 'expo-constants';
+import { router } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
@@ -8,7 +9,7 @@ import { StyleSheet, View } from 'react-native';
 import { Screen } from '@/components/Screen';
 import { useSettings } from '@/hooks/useMoneyMonth';
 import { LANGUAGES, type Language } from '@/i18n';
-import { Button, Field, Segmented, Text, useTheme } from '@munshi/ui';
+import { Button, Field, Row, Segmented, Text, useTheme } from '@munshi/ui';
 
 export default function YouScreen() {
   const { t, i18n } = useTranslation('you');
@@ -43,6 +44,13 @@ export default function YouScreen() {
         options={LANGUAGES.map((lng) => ({ value: lng, label: names[lng] }))}
         value={(LANGUAGES as readonly string[]).includes(i18n.language) ? (i18n.language as Language) : 'en'}
         onChange={(lng) => void i18n.changeLanguage(lng)}
+      />
+
+      <Row
+        title={t('alarmCheck.link')}
+        meta={t('alarmCheck.linkHelp')}
+        trailing="›"
+        onPress={() => router.push('/alarm-check')}
       />
 
       <View style={{ gap: theme.values.s3 }}>

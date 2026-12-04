@@ -76,7 +76,9 @@
     "remindYou": "We'll remind you",
     "remindHint": "Fill in the date to see when.",
     "youPay": "You pay {{amount}}",
-    "youGet": "You get {{amount}}"
+    "youGet": "You get {{amount}}",
+    "alarmFailedTitle": "Alarm not set",
+    "alarmFailedBody": "The item is saved, but Android didn't take the alarm. Open You → Alarm check."
   },
   "level": {
     "quiet": "Quiet",

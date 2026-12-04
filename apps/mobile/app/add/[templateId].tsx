@@ -15,7 +15,7 @@ import { getTemplate } from '@munshi/templates';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
+import { Alert, View } from 'react-native';
 
 import { PickerField } from '@/components/PickerField';
 import { Screen } from '@/components/Screen';
@@ -23,7 +23,7 @@ import { useDb } from '@/db';
 import { date, deviceTimeZone, locale, rupees } from '@/lib/format';
 import { useNow } from '@/lib/useNow';
 import { requestAlarmPermission } from '@/services/alarms';
-import { replan } from '@/services/planner';
+import { lastAlarmError, replan } from '@/services/planner';
 import { Button, Chip, ChipGroup, Field, Text, useTheme } from '@munshi/ui';
 
 type Raw = Record<string, string>;
@@ -174,7 +174,12 @@ export default function ItemForm() {
           })
         : createItem(db, ctx, draft);
       await requestAlarmPermission().catch(() => false);
-      await replan(db);
+      await replan(db).catch(() =>
+        Alert.alert(
+          t('form.alarmFailedTitle'),
+          `${t('form.alarmFailedBody')}\n\n${lastAlarmError?.message ?? ''}`,
+        ),
+      );
       router.dismissTo(`/item/${item.id}`);
     } finally {
       setSaving(false);

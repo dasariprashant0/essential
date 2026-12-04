@@ -76,7 +76,9 @@
     "remindYou": "हम याद दिलाएँगे",
     "remindHint": "कब, यह देखने के लिए तारीख़ भरें।",
     "youPay": "आप {{amount}} देंगे",
-    "youGet": "आपको {{amount}} मिलेंगे"
+    "youGet": "आपको {{amount}} मिलेंगे",
+    "alarmFailedTitle": "अलार्म नहीं लगा",
+    "alarmFailedBody": "चीज़ सेव हो गई, पर Android ने अलार्म नहीं लिया। आप → अलार्म जाँच खोलें।"
   },
   "level": {
     "quiet": "चुपचाप",
