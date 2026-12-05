@@ -77,14 +77,15 @@ Every item must be done before the closed beta.
 1. **Rolling window.** Book only alerts within the planning window (35 days). Android allows a limited number of pending alarms per app (about 500, unverified); a year of daily nags would exceed it.
 2. **One-shot exact alarms only**, re-booked after each fire.
 3. **Re-book on every system event:** `BOOT_COMPLETED`, `LOCKED_BOOT_COMPLETED` (keep the next alarms in device-protected storage so they fire before first unlock), `MY_PACKAGE_REPLACED`, `TIME_SET`, `TIMEZONE_CHANGED`, and OEM quick-boot actions (`android.intent.action.QUICKBOOT_POWERON`, `com.htc.intent.action.QUICKBOOT_POWERON`).
-4. **Watchdog.** A daily background task (`expo-background-task` / WorkManager) runs the planner, compares due alerts with `fire_log`, marks misses, re-books, and posts a `system` notification if something was missed.
-5. **Fire log** with booked-at, fired-at, acknowledged-at for every alert. It separates "never booked" from "booked but dropped".
-6. **Permissions** one at a time, each explained before the system prompt, re-checked on open.
-7. **OEM guidance.** Detect Xiaomi/Redmi/POCO (HyperOS, MIUI), Vivo/iQOO (Funtouch, OriginOS), Oppo/Realme/OnePlus (ColorOS), Samsung (One UI). Show their autostart and battery steps with deep links where they exist (dontkillmyapp.com documents them). Store the steps as data in `packages/alarms/oem/*.json`.
-8. **Separate channels** so muting one level doesn't mute the others.
-9. **Missed while off.** On boot or open, anything whose fire time passed while the phone was off shows once on Today as "Missed while your phone was off".
-10. **Health screen** shows booked count for the window, alerts on time last 7 days, and each check's status.
-11. **Test alarm** from onboarding and Health: books a Ring 10 or 60 seconds out.
+4. **Watchdog.** A background task (`expo-background-task`, WorkManager, at least 12 hours apart) defined in `apps/mobile/services/watchdog.ts` and registered from `index.ts` runs `syncAlarms`: it applies stored fire events, follows a phone time zone change, and replans, so alerts past the 35-day window get booked without the app being opened. `list()` in the native module drops alarms the OS no longer holds (force stop, cleaners, a restored Auto Backup), so the planner books them again or records them missed. Missed alerts are shown on Today until the user acknowledges them. A `system` notification for misses is not built yet.
+5. **Privacy.** With app lock on, `setPrivate` makes notifications private with a generic "Reminder" public version, hides the title on the ring screen and sets `FLAG_SECURE` on the app window.
+6. **Fire log** with booked-at, fired-at, acknowledged-at for every alert. It separates "never booked" from "booked but dropped".
+7. **Permissions** one at a time, each explained before the system prompt, re-checked on open.
+8. **OEM guidance.** Detect Xiaomi/Redmi/POCO (HyperOS, MIUI), Vivo/iQOO (Funtouch, OriginOS), Oppo/Realme/OnePlus (ColorOS), Samsung (One UI). Show their autostart and battery steps with deep links where they exist (dontkillmyapp.com documents them). Store the steps as data in `packages/alarms/oem/*.json`.
+9. **Separate channels** so muting one level doesn't mute the others.
+10. **Missed while off.** On boot or open, anything whose fire time passed while the phone was off shows once on Today as "Missed while your phone was off".
+11. **Health screen** shows booked count for the window, alerts on time last 7 days, and each check's status.
+12. **Test alarm** from onboarding and Health: books a Ring 10 or 60 seconds out.
 
 ## Test matrix
 
