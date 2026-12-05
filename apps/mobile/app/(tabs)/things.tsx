@@ -81,7 +81,11 @@ export default function ThingsScreen() {
             <Row
               key={item.id}
               title={item.title}
-              meta={[item.nextDueOn ? date(item.nextDueOn) : t('things.noneDue'), summary]
+              meta={[
+                item.status === 'paused' ? t('item.paused') : null,
+                item.nextDueOn ? date(item.nextDueOn) : t('things.noneDue'),
+                summary,
+              ]
                 .filter(Boolean)
                 .join(' · ')}
               trailing={item.nextDueOn ? relative(diffDays(item.nextDueOn, today)) : undefined}

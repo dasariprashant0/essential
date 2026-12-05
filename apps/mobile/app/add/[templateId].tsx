@@ -109,6 +109,9 @@ export default function ItemForm() {
   const [raw, setRaw] = useState<Raw>(() =>
     existing ? fromValues(fields, existing.fields) : fromValues(fields, prefill(values)),
   );
+  // Every item can carry a note; templates that already ask for one keep theirs.
+  const ownNote = fields.some((f) => f.type === 'multiline');
+  const [notes, setNotes] = useState(existing?.notes ?? '');
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [saving, setSaving] = useState(false);
 
@@ -168,7 +171,7 @@ export default function ItemForm() {
     if (!draft) return;
     setSaving(true);
     try {
-      const item = await saveItem(db, ctx, template, draft, existing);
+      const item = await saveItem(db, ctx, template, draft, existing, ownNote ? undefined : notes);
       if (back) router.back();
       else router.dismissTo(`/item/${item.id}`);
     } finally {
@@ -244,6 +247,15 @@ export default function ItemForm() {
           />
         );
       })}
+
+      {ownNote ? null : (
+        <Field
+          label={`${t('item.notes')} ${t('form.optional')}`}
+          value={notes}
+          onChangeText={setNotes}
+          multiline
+        />
+      )}
 
       {errors._ ? <Text color="danger">{errors._}</Text> : null}
 

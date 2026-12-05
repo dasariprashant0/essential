@@ -1,6 +1,6 @@
 {
   "id": "lent.money_lent",
-  "version": 1,
+  "version": 2,
   "pack": "lent",
   "name": { "en": "Money I lent", "hi": "मैंने उधार दिए पैसे" },
   "keywords": { "en": ["lent", "owe", "loan", "udhaar"], "hi": ["उधार", "क़र्ज़"] },
@@ -25,6 +25,12 @@
       "label": { "en": "Promised back by", "hi": "लौटाने की तारीख़" },
       "required": true,
       "role": "primaryDate"
+    },
+    {
+      "key": "phone",
+      "type": "phone",
+      "label": { "en": "Their WhatsApp number", "hi": "उनका व्हाट्सऐप नंबर" },
+      "placeholder": "98765 43210"
     },
     { "key": "note", "type": "multiline", "label": { "en": "Note", "hi": "नोट" } }
   ],

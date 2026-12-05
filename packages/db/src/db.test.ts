@@ -183,4 +183,29 @@ describe('items', () => {
     expect([...answeredOccurrences(db)].sort()).toEqual(['a:2026-12-12', 'b:2026-12-12']);
     expect([...answeredOccurrences(db, new Set(['b']))]).toEqual(['b:2026-12-12']);
   });
+
+  it('reopens an occurrence when its answer is undone', async () => {
+    const { db, ctx } = setup();
+    const { addLogEntry, undoLogEntry } = await import('./items');
+    const entry = addLogEntry(db, ctx, {
+      itemId: 'a',
+      occurrenceOn: '2026-12-12',
+      occurredAt: '2026-12-10T00:00:00.000Z',
+      kind: 'paid',
+      amountPaise: 100,
+    });
+    expect(answeredOccurrences(db).has('a:2026-12-12')).toBe(true);
+    undoLogEntry(db, ctx, entry.id);
+    expect(answeredOccurrences(db).has('a:2026-12-12')).toBe(false);
+  });
+
+  it('pauses an item out of the live list and resumes it', async () => {
+    const { db, ctx } = setup();
+    const { setItemStatus } = await import('./items');
+    const item = addFromTemplate(db, ctx, 'dates.birthday', { name: 'Amma', date: '1960-12-20' });
+    setItemStatus(db, ctx, item.id, 'paused');
+    expect(liveItems(db).map((i) => i.id)).not.toContain(item.id);
+    setItemStatus(db, ctx, item.id, 'active');
+    expect(liveItems(db).map((i) => i.id)).toContain(item.id);
+  });
 });

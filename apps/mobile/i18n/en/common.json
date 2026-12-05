@@ -135,7 +135,21 @@
     "noAlert": "None booked yet",
     "details": "Details",
     "history": "History",
-    "noHistory": "Nothing yet."
+    "noHistory": "Nothing yet.",
+    "undoTitle": "Undo this?",
+    "undoBody": "\"{{what}}\" will be taken back and its reminders start again.",
+    "undo": "Undo",
+    "undoHint": "Tapped something by mistake? Tap it in the history to undo.",
+    "share": "Share details",
+    "pause": "Pause reminders",
+    "resume": "Resume reminders",
+    "paused": "Paused",
+    "pausedHint": "Paused. No reminders until you resume.",
+    "settled": "{{settled}} back so far, {{left}} left",
+    "paidOther": "Paid a different amount",
+    "gotPart": "Got part of it back",
+    "paidPart": "Paid part of it back",
+    "notes": "Note"
   },
   "onboarding": {
     "start": "Get started",
@@ -161,5 +175,13 @@
     "done": "Done",
     "later": "Do it later",
     "restore": "Restore from backup"
+  },
+  "amount": {
+    "paidTitle": "How much did you pay?",
+    "partTitle": "How much came back?",
+    "stillOwed": "{{amount}} still owed",
+    "amount": "Amount",
+    "note": "Note (optional)",
+    "partPaidTitle": "How much did you pay back?"
   }
 }
