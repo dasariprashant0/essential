@@ -149,7 +149,10 @@
     "paidOther": "अलग राशि चुकाई",
     "gotPart": "कुछ हिस्सा वापस मिला",
     "paidPart": "कुछ हिस्सा लौटाया",
-    "notes": "नोट"
+    "notes": "नोट",
+    "markDay": "कोई और दिन दर्ज करें",
+    "paidSalary": "वेतन दिया",
+    "gaveAdvance": "एडवांस दिया"
   },
   "onboarding": {
     "start": "शुरू करें",
@@ -182,6 +185,7 @@
     "stillOwed": "{{amount}} अभी बाकी",
     "amount": "राशि",
     "note": "नोट (वैकल्पिक)",
-    "partPaidTitle": "कितना लौटाया?"
+    "partPaidTitle": "कितना लौटाया?",
+    "advanceTitle": "कितना एडवांस?"
   }
 }

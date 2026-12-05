@@ -149,7 +149,10 @@
     "paidOther": "Paid a different amount",
     "gotPart": "Got part of it back",
     "paidPart": "Paid part of it back",
-    "notes": "Note"
+    "notes": "Note",
+    "markDay": "Mark another day",
+    "paidSalary": "Paid salary",
+    "gaveAdvance": "Gave an advance"
   },
   "onboarding": {
     "start": "Get started",
@@ -182,6 +185,7 @@
     "stillOwed": "{{amount}} still owed",
     "amount": "Amount",
     "note": "Note (optional)",
-    "partPaidTitle": "How much did you pay back?"
+    "partPaidTitle": "How much did you pay back?",
+    "advanceTitle": "How much advance?"
   }
 }

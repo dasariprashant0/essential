@@ -143,6 +143,32 @@ export default function ItemDetail() {
     void Share.share({ message: lines.join('\n') });
   };
 
+  // Home help: a day missed in the app, salary paid, an advance given.
+  const dailyHelp = item.schedule.kind === 'daily_service';
+  const markDay = () =>
+    DateTimePickerAndroid.open({
+      value: new Date(now - 86_400_000),
+      mode: 'date',
+      maximumDate: new Date(now),
+      onChange: (event, picked) => {
+        if (event.type !== 'set' || !picked) return;
+        const on = `${picked.getFullYear()}-${pad(picked.getMonth() + 1)}-${pad(picked.getDate())}`;
+        const kinds = quickActions(template, item).map((a) => a.kind);
+        Alert.alert(
+          date(on),
+          undefined,
+          [
+            ...kinds.map((kind) => ({
+              text: t(`log.${kind}`),
+              onPress: () => void answer(db, ctx, logEntryFor(item, on, kind)),
+            })),
+            { text: t('common.cancel'), style: 'cancel' as const },
+          ],
+          { cancelable: true },
+        );
+      },
+    });
+
   const amountScreen = (params: Record<string, string>) =>
     router.push({ pathname: '/log-amount', params: { itemId: item.id, ...params } });
 
@@ -279,6 +305,26 @@ export default function ItemDetail() {
             const v = fieldValue(f.key, f.type);
             return v ? <Row key={f.key} title={v} meta={f.label[lang]} /> : null;
           })}
+        </View>
+      ) : null}
+
+      {dailyHelp && !paused ? (
+        <View style={{ gap: theme.values.s2 }}>
+          <Button variant="line" label={t('item.markDay')} onPress={markDay} />
+          {item.moneyDirection === 'pay' ? (
+            <>
+              <Button
+                variant="line"
+                label={t('item.paidSalary')}
+                onPress={() => amountScreen({ kind: 'paid' })}
+              />
+              <Button
+                variant="line"
+                label={t('item.gaveAdvance')}
+                onPress={() => amountScreen({ kind: 'advance', blank: '1' })}
+              />
+            </>
+          ) : null}
         </View>
       ) : null}
 

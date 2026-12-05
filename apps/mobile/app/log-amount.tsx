@@ -12,22 +12,24 @@ import { Button, Field, Text } from '@munshi/ui';
 
 type Params = {
   itemId: string;
-  kind: 'paid' | 'received';
+  kind: 'paid' | 'received' | 'advance';
   /** The occurrence this answers. Without it the amount is a part payment that leaves it open. */
   on?: string;
   /** What is still owed. A part payment that reaches it closes the occurrence. */
   outstanding?: string;
+  /** Start with an empty amount instead of the item's usual one. */
+  blank?: string;
 };
 
 /** Paid a bill at a different amount, or got part of a loan back. */
 export default function LogAmountScreen() {
   const { t } = useTranslation();
   const { db, ctx } = useDb();
-  const { itemId, kind, on, outstanding } = useLocalSearchParams<Params>();
+  const { itemId, kind, on, outstanding, blank } = useLocalSearchParams<Params>();
   const [item] = useState(() => getItem(db, itemId));
   const owed = outstanding ? (Number(outstanding) as Paise) : undefined;
   const [amount, setAmount] = useState(() =>
-    owed === undefined && item?.amountPaise != null
+    !blank && owed === undefined && item?.amountPaise != null
       ? money.toDecimalString(money.paise(item.amountPaise)).replace(/\.00$/, '')
       : '',
   );
@@ -65,11 +67,13 @@ export default function LogAmountScreen() {
     <Screen
       eyebrow={item.title}
       title={t(
-        owed === undefined
-          ? 'amount.paidTitle'
-          : kind === 'received'
-            ? 'amount.partTitle'
-            : 'amount.partPaidTitle',
+        kind === 'advance'
+          ? 'amount.advanceTitle'
+          : owed === undefined
+            ? 'amount.paidTitle'
+            : kind === 'received'
+              ? 'amount.partTitle'
+              : 'amount.partPaidTitle',
       )}
       onBack={() => router.back()}
       footer={<Button variant="solid" label={t('common.save')} disabled={saving} onPress={save} />}>
