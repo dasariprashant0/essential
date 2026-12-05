@@ -10,6 +10,8 @@ import android.provider.Settings
 import expo.modules.kotlin.exception.Exceptions
 import expo.modules.kotlin.modules.Module
 import expo.modules.kotlin.modules.ModuleDefinition
+import expo.modules.kotlin.functions.Queues
+import android.view.WindowManager
 
 /** JS surface of @munshi/alarms. Spec: docs/architecture/alarms.md. Screens never call this directly. */
 class MunshiAlarmsModule : Module() {
@@ -93,6 +95,14 @@ class MunshiAlarmsModule : Module() {
       AlarmStore(context).put(a)
       Scheduler.schedule(context, a)
     }
+
+    /** App lock: hide titles on the lock screen and keep the app out of screenshots and Recents. */
+    AsyncFunction("setPrivate") { on: Boolean ->
+      AlarmStore(context).private = on
+      val window = appContext.currentActivity?.window ?: return@AsyncFunction
+      if (on) window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
+      else window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
+    }.runOnQueue(Queues.MAIN)
 
     AsyncFunction("stopRinging") {
       RingService.stop(context)

@@ -71,6 +71,7 @@ object Notifications {
       .setAutoCancel(true)
       .setWhen(alarm.fireAtMs)
       .setShowWhen(true)
+    hideOnLockScreen(context, b, channel)
     if (alarm.level == Alarm.LEVEL_NAG) {
       b.addAction(0, context.getString(R.string.munshi_action_done), actionIntent(context, AlarmReceiver.ACTION_DONE, alarm))
     }
@@ -100,11 +101,24 @@ object Notifications {
       .addAction(0, context.getString(R.string.munshi_action_stop), actionIntent(context, AlarmReceiver.ACTION_DISMISS, alarm))
       .addAction(0, context.getString(R.string.munshi_action_done), actionIntent(context, AlarmReceiver.ACTION_DONE, alarm))
       .addAction(0, context.getString(R.string.munshi_action_snooze), actionIntent(context, AlarmReceiver.ACTION_SNOOZE, alarm))
+    hideOnLockScreen(context, b, CHANNEL_RING)
     // The ring service plays the sound itself; the notification stays quiet so it isn't heard twice.
     if (silent) b.setSilent(true)
     val n = b.build()
     if (!silent) n.flags = n.flags or Notification.FLAG_INSISTENT
     return n
+  }
+
+  /** App lock on: the lock screen gets a generic "Reminder", the title shows only once unlocked. */
+  private fun hideOnLockScreen(context: Context, b: NotificationCompat.Builder, channel: String) {
+    if (!AlarmStore(context).private) return
+    b.setVisibility(NotificationCompat.VISIBILITY_PRIVATE)
+    b.setPublicVersion(
+      NotificationCompat.Builder(context, channel)
+        .setSmallIcon(smallIcon(context))
+        .setContentTitle(context.getString(R.string.munshi_private_title))
+        .build(),
+    )
   }
 
   fun notify(context: Context, id: Int, n: Notification) {

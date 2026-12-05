@@ -57,6 +57,7 @@ export interface NativeAlarmsModule {
   testRing(seconds: number, title: string, body: string): Promise<BookMode>;
   stopRinging(): Promise<void>;
   dismissItem(itemId: string): Promise<void>;
+  setPrivate(on: boolean): Promise<void>;
   permissions(): Promise<PermissionState>;
   oemProfile(): Promise<OemProfile>;
   openSettings(kind: PermissionKind): Promise<boolean>;
@@ -75,4 +76,6 @@ export interface Alarms extends AlarmsPort {
   stopRinging(): Promise<void>;
   /** Stops a ring and drops a snooze that belong to this item (marked done or deleted in the app). */
   dismissItem(itemId: string): Promise<void>;
+  /** App lock: generic text on the lock screen, no screenshots. */
+  setPrivate(on: boolean): Promise<void>;
 }

@@ -7,4 +7,5 @@
   <string name="munshi_action_stop">Stop</string>
   <string name="munshi_action_done">Mark done</string>
   <string name="munshi_action_snooze">Snooze 10 min</string>
+  <string name="munshi_private_title">Reminder</string>
 </resources>

@@ -66,13 +66,14 @@ class RingActivity : Activity() {
       gravity = Gravity.CENTER
     })
     root.addView(TextView(this).apply {
-      text = alarm.title
+      // Shown over the lock screen, so with app lock on it says only "Reminder".
+      text = if (AlarmStore(this@RingActivity).private) getString(R.string.munshi_private_title) else alarm.title
       setTextColor(Color.parseColor("#FAFAF5"))
       setTextSize(TypedValue.COMPLEX_UNIT_SP, 24f)
       gravity = Gravity.CENTER
       setPadding(0, dp(16), 0, dp(8))
     })
-    if (alarm.body.isNotEmpty()) {
+    if (alarm.body.isNotEmpty() && !AlarmStore(this).private) {
       root.addView(TextView(this).apply {
         text = alarm.body
         setTextColor(Color.parseColor("#B8B2A7"))
