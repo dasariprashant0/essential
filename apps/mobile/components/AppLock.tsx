@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { AppState, StyleSheet, View } from 'react-native';
 
 import { getKv, setKv, useDb } from '@/db';
+import { nativeAlarms } from '@/services/alarms';
 import { Button, Text, useTheme } from '@munshi/ui';
 
 const KEY = 'appLock';
@@ -26,7 +27,12 @@ export async function setAppLock(
     if (!result.success) return false;
   }
   setKv(db, KEY, on);
+  await applyPrivacy(on);
   return true;
+}
+
+function applyPrivacy(on: boolean): Promise<void> {
+  return nativeAlarms?.setPrivate(on).catch(() => undefined) ?? Promise.resolve();
 }
 
 /** Covers the app with an unlock screen on open and after it's been in the background a while. */
@@ -42,12 +48,18 @@ export function AppLockGate({ children }: { children: ReactNode }) {
     // can unlock, and the lock protects nothing, so turn it off rather than lock the user out.
     if ((await LocalAuthentication.getEnrolledLevelAsync()) === LocalAuthentication.SecurityLevel.NONE) {
       setKv(db, KEY, false);
+      void applyPrivacy(false);
       setLocked(false);
       return;
     }
     const result = await LocalAuthentication.authenticateAsync({ promptMessage: t('lock.prompt') });
     if (result.success) setLocked(false);
   }, [db, t]);
+
+  // FLAG_SECURE belongs to the window, so it is set again on every launch.
+  useEffect(() => {
+    void applyPrivacy(isAppLockOn(db));
+  }, [db]);
 
   // Only on mount: later prompts come from the AppState listener or the button.
   const asked = useRef(false);

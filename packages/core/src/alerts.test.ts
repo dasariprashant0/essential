@@ -7,6 +7,7 @@ import {
   parseAlertKey,
   planAlerts,
   requestCodeFor,
+  tuneAlerts,
   type AlertRule,
 } from './alerts';
 import { fillPlaceholders, formatDate, itemFromTemplate } from './item';
@@ -164,7 +165,10 @@ describe('alert keys and nags', () => {
     const n = nextNag(first, { offset: {}, level: 'nag' }, tz, at('2026-12-12T05:45:00Z'));
     expect(n).toMatchObject({ key: 'b:2026-12-12:1:nag5', fireAt: '2026-12-12T06:00:00.000Z' });
     const late = { key: 'b:2026-12-12:1', fireAt: '2026-12-12T15:20:00.000Z' }; // 20:50 IST
-    expect(nextNag(late, { offset: {}, level: 'nag' }, tz, at('2026-12-12T15:20:00Z'))).toBeUndefined();
+    // Due at 20:50, past most of the evening: still repeats twice before giving up.
+    expect(nextNag(late, { offset: {}, level: 'nag' }, tz, at('2026-12-12T15:20:00Z'))).toBeDefined();
+    const later = { key: 'b:2026-12-12:1', fireAt: '2026-12-12T18:00:00.000Z' }; // 23:30 IST
+    expect(nextNag(later, { offset: {}, level: 'nag' }, tz, at('2026-12-12T18:00:00Z'))).toBeUndefined();
   });
 
   it('never nags for other levels', () => {
@@ -423,5 +427,28 @@ describe('itemFromTemplate', () => {
       { ...settings, locale: 'hi' },
     );
     expect(named).toMatchObject({ value: { title: 'पीयूसी सर्टिफिकेट', amountPaise: null } });
+  });
+});
+
+describe('tuneAlerts', () => {
+  const rules: AlertRule[] = [
+    { offset: { days: -3 }, level: 'notify' },
+    { offset: { days: 0 }, level: 'nag', nagEveryMinutes: 60, nagUntil: '21:00' },
+  ];
+  it('keeps the template rules by default', () => {
+    expect(tuneAlerts(rules, {})).toEqual(rules);
+  });
+  it('quiet turns nags and rings into plain notifications', () => {
+    expect(tuneAlerts(rules, { loudness: 'quiet' })).toEqual([
+      { offset: { days: -3 }, level: 'notify' },
+      { offset: { days: 0 }, level: 'notify' },
+    ]);
+  });
+  it('loud makes the reminder on the day ring', () => {
+    expect(tuneAlerts(rules, { loudness: 'loud' })[1]).toEqual({ offset: { days: 0 }, level: 'ring' });
+  });
+  it('adds an early heads-up once', () => {
+    expect(tuneAlerts(rules, { earlierDays: 30 })[0]).toEqual({ offset: { days: -30 }, level: 'notify' });
+    expect(tuneAlerts(rules, { earlierDays: 2 })).toHaveLength(2);
   });
 });

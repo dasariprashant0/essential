@@ -8,6 +8,7 @@ import {
   getSettings,
   readBackup,
   restoreBackup,
+  type Backup,
   type BackupError,
 } from '@munshi/db';
 import Constants from 'expo-constants';
@@ -20,16 +21,68 @@ import { applySettings, deviceTimeZone } from '@/lib/format';
 
 import { replan } from './planner';
 
-/** Writes the backup to the cache and opens the share sheet. */
-export async function shareBackup({ db, ctx }: AppDb): Promise<void> {
-  const now = Date.now();
+function backupJson({ db, ctx }: AppDb, now: number): string {
   const backup = exportBackup(db, { spaceId: ctx.spaceId, ownerId: ctx.ownerId }, now);
+  return JSON.stringify({ ...backup, app: Constants.expoConfig?.version ?? null });
+}
+
+/** Writes the backup to the cache and opens the share sheet. The copy left in the cache is removed after. */
+export async function shareBackup(appDb: AppDb): Promise<void> {
+  const now = Date.now();
   const stamp = new Date(now).toISOString().slice(0, 10);
   const file = new File(Paths.cache, `lifedesk-backup-${stamp}.json`);
   if (file.exists) file.delete();
   file.create();
-  await file.write(JSON.stringify({ ...backup, app: Constants.expoConfig?.version ?? null }));
-  await Sharing.shareAsync(file.uri, { mimeType: 'application/json', dialogTitle: 'Lifedesk backup' });
+  try {
+    await file.write(backupJson(appDb, now));
+    await Sharing.shareAsync(file.uri, { mimeType: 'application/json', dialogTitle: 'Lifedesk backup' });
+  } finally {
+    if (file.exists) file.delete();
+  }
+}
+
+// Before Delete everything or a restore, the app keeps one copy of what was there, so a wrong tap or the
+// wrong file can be taken back. Private app storage only, never shared.
+const snapshotFile = () => new File(Paths.document, 'lifedesk-before-last-change.json');
+
+async function takeSnapshot(appDb: AppDb): Promise<void> {
+  const file = snapshotFile();
+  if (file.exists) file.delete();
+  file.create();
+  await file.write(backupJson(appDb, Date.now()));
+}
+
+/** When the copy taken before the last delete or restore was made, if there is one. */
+export function snapshotDate(): string | null {
+  const file = snapshotFile();
+  if (!file.exists) return null;
+  try {
+    const parsed = JSON.parse(file.textSync()) as { exportedAt?: unknown };
+    return typeof parsed.exportedAt === 'string' ? parsed.exportedAt : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Puts back what was there before the last delete or restore. */
+export async function undoLastChange(appDb: AppDb): Promise<number> {
+  const read = readBackup(JSON.parse(await snapshotFile().text()));
+  if (!read.ok) throw new Error(read.error);
+  return applyBackup(appDb, read.value, false);
+}
+
+async function applyBackup(appDb: AppDb, backup: Backup, snapshot: boolean): Promise<number> {
+  const { db, ctx } = appDb;
+  if (snapshot) await takeSnapshot(appDb);
+  const { items } = restoreBackup(db, backup);
+  ctx.spaceId = backup.identity.spaceId;
+  ctx.ownerId = backup.identity.ownerId;
+  setKv(db, 'space.id', ctx.spaceId);
+  setKv(db, 'owner.id', ctx.ownerId);
+  setKv(db, 'onboarded', true);
+  applySettings(getSettings(db));
+  await replan(db);
+  return items;
 }
 
 /** Everything logged as a spreadsheet file, for Sheets or Excel. */
@@ -67,22 +120,14 @@ export async function pickBackup(appDb: AppDb): Promise<PickedBackup> {
     ok: true,
     items: backup.tables.items.length,
     exportedAt: backup.exportedAt,
-    restore: async () => {
-      const { db, ctx } = appDb;
-      const { items } = restoreBackup(db, backup);
-      ctx.spaceId = backup.identity.spaceId;
-      ctx.ownerId = backup.identity.ownerId;
-      setKv(db, 'space.id', ctx.spaceId);
-      setKv(db, 'owner.id', ctx.ownerId);
-      setKv(db, 'onboarded', true);
-      applySettings(getSettings(db));
-      await replan(db).catch(() => undefined);
-      return items;
-    },
+    restore: () => applyBackup(appDb, backup, true),
   };
 }
 
-export async function deleteEverything({ db }: AppDb): Promise<void> {
-  deleteAllData(db);
-  await replan(db).catch(() => undefined);
+/** Rejects if alarms couldn't be cancelled, so the screen can say so; the data is gone either way. */
+export async function deleteEverything(appDb: AppDb): Promise<void> {
+  await takeSnapshot(appDb);
+  deleteAllData(appDb.db);
+  applySettings(getSettings(appDb.db));
+  await replan(appDb.db);
 }

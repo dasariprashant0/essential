@@ -67,7 +67,15 @@ class AlarmStore(context: Context) {
     "firedAt" to e.getLong("firedAt").toDouble(),
   )
 
+  /** With app lock on, the lock screen shows "Reminder" instead of the item's title. */
+  var private: Boolean
+    get() = prefs.getBoolean(KEY_PRIVATE, false)
+    set(value) {
+      prefs.edit().putBoolean(KEY_PRIVATE, value).commit()
+    }
+
   companion object {
+    private const val KEY_PRIVATE = "private"
     private const val PREFS = "munshi_alarms"
     private const val KEY_BOOKED = "booked"
     private const val KEY_EVENTS = "events"

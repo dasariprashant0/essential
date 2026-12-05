@@ -71,6 +71,15 @@ const TAREEKH = setOf('tareekh tarikh tareek tarik tarekh तारीख ता
 const DUE = setOf('till until by before due tak तक upto deadline last wapas vapas वापस back');
 const KO = setOf('ko को');
 const END = setOf('end');
+const LAST = setOf('last aakhri akhri aakhiri akhiri आख़िरी आखिरी');
+const DAY_WORDS = setOf('day din tareekh tarikh तारीख दिन date');
+const MONTH_END = setOf('aakhir akhir ant अंत आख़िर आखिर');
+
+/** The last day of this month, or of next month once today is past it (never, but kept simple). */
+function monthEnd(today: LocalDate): LocalDate {
+  const { year, month } = ymd(today);
+  return makeDate(year, month, daysInMonth(year, month));
+}
 const PAST = setOf(
   'was were went had did ago tha thi gaya gayi gaye hua hui huaa liya liye diya diye kiya kiye mila mili था थी थे गया गई गए गये हुआ हुई लिया लिए दिया दिए किया मिला मिली',
 );
@@ -98,10 +107,13 @@ function safe(year: number, month: number, day: number): LocalDate | undefined {
 
 /** The next time this day and month comes round, today included. */
 function upcomingDayMonth(today: LocalDate, month: number, day: number): LocalDate | undefined {
+  // 29 Feb comes round only in leap years, so look up to eight years ahead.
   const { year } = ymd(today);
-  const d = safe(year, month, day) ?? safe(year + 1, month, day);
-  if (!d) return undefined;
-  return d >= today ? d : safe(year + 1, month, day);
+  for (let y = year; y <= year + 8; y++) {
+    const d = safe(y, month, day);
+    if (d && d >= today) return d;
+  }
+  return undefined;
 }
 
 /** The next time this day of the month comes round, today included. */
@@ -145,6 +157,19 @@ export function findDates(
   for (let i = 0; i < tokens.length; i++) {
     if (taken.has(i)) continue;
     const w = n(i)!;
+
+    // last day of the month, month end, aakhri tareekh, mahine ke aakhir mein
+    if (LAST.has(w) && DAY_WORDS.has(n(i + 1) ?? '')) {
+      let end = i + 1;
+      if (n(end + 1) === 'of') end++;
+      if (n(end + 1) === 'the') end++;
+      if (MONTH.has(n(end + 1) ?? '')) end++;
+      if (push(i, end, monthEnd(today), 0.8)) continue;
+    }
+    if (MONTH.has(w) && (END.has(n(i + 1) ?? '') || MONTH_END.has(n(i + 2) ?? ''))) {
+      const end = END.has(n(i + 1) ?? '') ? i + 1 : i + 2;
+      if (push(i, end, monthEnd(today), 0.75)) continue;
+    }
 
     // 14/3/2027, 14-03-27, 14.3
     const num = NUMERIC.exec(w);

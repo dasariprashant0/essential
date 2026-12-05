@@ -193,7 +193,27 @@ export function moneyMonth(db: Db, month: Month, options: MoneyOptions): MoneyMo
         const kind = l.kind as keyof Attendance;
         attendance[kind] = (attendance[kind] ?? 0) + 1;
       }
-      const advances = sumPaise(monthLogs.filter((l) => l.kind === 'advance').map((l) => l.amountPaise));
+      // A big advance (festival, hospital) is paid back over months: what last month's pay couldn't cover
+      // comes off this month's. Earlier months are counted at the full rate, without leave deductions.
+      const advanceIn = (from: LocalDate, to: LocalDate) =>
+        sumPaise(
+          itemLogs
+            .filter((l) => l.kind === 'advance')
+            .filter((l) => {
+              const on = l.occurrenceOn ?? instantToLocal(Date.parse(l.occurredAt), options.tz).date;
+              return on >= from && on <= to;
+            })
+            .map((l) => l.amountPaise),
+        );
+      let carry = 0;
+      for (let back = 24; back >= 1; back--) {
+        const b = monthBounds(shiftMonth(month, -back));
+        const owed = occurrences(item.schedule, b.first, b.last).length > 0 ? (item.amountPaise ?? 0) : 0;
+        carry = Math.max(0, carry + advanceIn(b.first, b.last) - owed);
+      }
+      const advances = paise(
+        sumPaise(monthLogs.filter((l) => l.kind === 'advance').map((l) => l.amountPaise)) + carry,
+      );
       const paid = sumPaise(monthLogs.filter((l) => l.kind === 'paid').map((l) => l.amountPaise));
       const rate = paise(item.amountPaise ?? 0);
       if (isDelivery) {

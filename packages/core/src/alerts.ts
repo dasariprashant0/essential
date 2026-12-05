@@ -134,8 +134,10 @@ export function nextNag(
   const next = firstFire + steps * every;
   const firedDay = instantToLocal(firstFire, tz).date;
   const local = instantToLocal(next, tz);
-  if (diffDays(local.date, firedDay) !== 0 || timeToMinutes(local.time) > timeToMinutes(until))
-    return undefined;
+  // Something first due near or after the cut-off (a 21:30 medicine) still gets two repeats, within the day.
+  const firstMinutes = timeToMinutes(instantToLocal(firstFire, tz).time);
+  const cutoff = Math.min(23 * 60 + 59, Math.max(timeToMinutes(until), firstMinutes + (2 * every) / MINUTE));
+  if (diffDays(local.date, firedDay) !== 0 || timeToMinutes(local.time) > cutoff) return undefined;
   return {
     key: alertKey(itemId, occurrenceOn, ruleIndex, nag + steps),
     itemId,
@@ -155,4 +157,31 @@ export function requestCodeFor(key: string, salt = 0): number {
     h = Math.imul(h, 0x01000193);
   }
   return (h >>> 0) & 0x7fffffff;
+}
+
+export type Loudness = 'usual' | 'quiet' | 'loud';
+
+/**
+ * The person's own say over an item's reminders, on top of the template's rules: how loud, and an extra
+ * early heads-up `earlierDays` before. Stored in the item's fields as `_loudness` and `_earlier`.
+ */
+export function tuneAlerts(
+  rules: readonly AlertRule[],
+  { loudness = 'usual', earlierDays = 0 }: { loudness?: Loudness; earlierDays?: number },
+): AlertRule[] {
+  let out = rules.map((r) => ({ ...r }));
+  if (loudness === 'quiet')
+    out = out.map(({ nagEveryMinutes: _n, nagUntil: _u, ...r }) =>
+      r.level === 'quiet' ? r : { ...r, level: 'notify' as const },
+    );
+  if (loudness === 'loud' && out.length > 0) {
+    // The reminder closest to the day itself rings like an alarm.
+    const day = (r: AlertRule) => (r.offset.days ?? 0) * 1440 + (r.offset.minutes ?? 0);
+    const last = out.reduce((best, r, i) => (day(r) > day(out[best]!) ? i : best), 0);
+    const { nagEveryMinutes: _n, nagUntil: _u, ...r } = out[last]!;
+    out[last] = { ...r, level: 'ring' };
+  }
+  if (earlierDays > 0 && !out.some((r) => (r.offset.days ?? 0) <= -earlierDays))
+    out.unshift({ offset: { days: -earlierDays }, level: 'notify' });
+  return out;
 }

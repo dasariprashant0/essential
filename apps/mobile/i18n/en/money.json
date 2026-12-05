@@ -95,7 +95,7 @@
       "savings": "Savings",
       "other": "Other"
     },
-    "deleteTitle": "Delete this part? Expenses already logged stay in your history.",
+    "deleteTitle": "Delete this part?",
     "starter": {
       "help": "Start from a ready-made split and change it, or add your own parts.",
       "balanced": {
@@ -136,6 +136,8 @@
     "saveToSavings": "Add to savings",
     "removeExpense": "Delete this expense?",
     "spentThisMonth": "This month",
-    "goalLate": "{{amount}} still to go; the date {{date}} has passed"
+    "goalLate": "{{amount}} still to go; the date {{date}} has passed",
+    "deleteBody_one": "Its 1 expense stays in your history and CSV, but no longer counts in the plan.",
+    "deleteBody_other": "Its {{count}} expenses stay in your history and CSV, but no longer count in the plan."
   }
 }

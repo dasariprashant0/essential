@@ -12,12 +12,14 @@ type Props = {
   placeholder: string;
   error?: string;
   onChange: (value: string) => void;
+  /** Shown for optional fields with a value, so a date picked by mistake can be taken back. */
+  clearLabel?: string;
 };
 
 const pad = (n: number) => String(n).padStart(2, '0');
 
 /** A date (YYYY-MM-DD) or time (HH:mm) field that opens the Android picker dialog. */
-export function PickerField({ label, mode, value, placeholder, error, onChange }: Props) {
+export function PickerField({ label, mode, value, placeholder, error, onChange, clearLabel }: Props) {
   const theme = useTheme();
   const c = theme.colors;
   const v = theme.values;
@@ -54,7 +56,7 @@ export function PickerField({ label, mode, value, placeholder, error, onChange }
       <Text variant="label">{label}</Text>
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={label}
+        accessibilityLabel={[label, shown || placeholder, error].filter(Boolean).join(', ')}
         onPress={open}
         style={{
           minHeight: v['control-md'],
@@ -65,8 +67,15 @@ export function PickerField({ label, mode, value, placeholder, error, onChange }
         }}>
         <Text color={shown ? 'foreground' : 'muted'}>{shown || placeholder}</Text>
       </Pressable>
+      {clearLabel && value ? (
+        <Pressable accessibilityRole="button" onPress={() => onChange('')} hitSlop={8}>
+          <Text variant="small" color="muted">
+            {clearLabel}
+          </Text>
+        </Pressable>
+      ) : null}
       {error ? (
-        <Text variant="small" color="danger">
+        <Text variant="small" color="danger" accessibilityLiveRegion="polite">
           {error}
         </Text>
       ) : null}

@@ -6,6 +6,8 @@ import {
   itemFromTemplate,
   money,
   nextOccurrence,
+  tuneAlerts,
+  type Loudness,
   type FieldValue,
   type ItemDraft,
   type Paise,
@@ -13,8 +15,8 @@ import {
 } from '@munshi/core';
 import { getItem } from '@munshi/db';
 import { getTemplate } from '@munshi/templates';
-import { useLocalSearchParams, useRouter } from 'expo-router';
-import { useMemo, useRef, useState } from 'react';
+import { useLocalSearchParams, useNavigation, usePreventRemove, useRouter } from 'expo-router';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, View } from 'react-native';
 
@@ -113,10 +115,33 @@ export default function ItemForm() {
   // Every item can carry a note; templates that already ask for one keep theirs.
   const ownNote = fields.some((f) => f.type === 'multiline');
   const [notes, setNotes] = useState(existing?.notes ?? '');
+  const [loudness, setLoudness] = useState<Loudness>(() => {
+    const v = existing?.fields._loudness;
+    return v === 'quiet' || v === 'loud' ? v : 'usual';
+  });
+  const [earlier, setEarlier] = useState<number>(() =>
+    typeof existing?.fields._earlier === 'number' ? existing.fields._earlier : 0,
+  );
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [saving, setSaving] = useState(false);
   // A second tap lands before React re-renders with `saving`, so guard with a ref too.
   const inFlight = useRef(false);
+
+  // Leaving with typed changes asks first; a save or an untouched form leaves quietly.
+  const navigation = useNavigation();
+  const [initial] = useState(() => JSON.stringify({ raw, notes, loudness, earlier }));
+  const [leaving, setLeaving] = useState<(() => void) | null>(null);
+  const dirty = !!template && !leaving && JSON.stringify({ raw, notes, loudness, earlier }) !== initial;
+  usePreventRemove(dirty, ({ data }) =>
+    Alert.alert(t('form.discardTitle'), undefined, [
+      { text: t('form.keepEditing'), style: 'cancel' },
+      { text: t('form.discard'), style: 'destructive', onPress: () => navigation.dispatch(data.action) },
+    ]),
+  );
+  // After a save, navigate once the guard has been lifted by the re-render.
+  useEffect(() => {
+    if (leaving) leaving();
+  }, [leaving]);
 
   const now = useNow();
   const today = instantToLocal(now, tz).date;
@@ -141,7 +166,17 @@ export default function ItemForm() {
           key && fields.some((f) => f.key === key) ? { [key]: t('form.invalid') } : { _: t('form.invalid') },
       };
     }
-    return { draft: r.value, errors: {} };
+    // The person's own say over reminders rides along in the fields, so an edit keeps it.
+    const draft: ItemDraft = {
+      ...r.value,
+      alertRules: tuneAlerts(r.value.alertRules, { loudness, earlierDays: earlier }),
+      fields: {
+        ...r.value.fields,
+        ...(loudness !== 'usual' ? { _loudness: loudness } : {}),
+        ...(earlier > 0 ? { _earlier: earlier } : {}),
+      },
+    };
+    return { draft, errors: {} };
   };
 
   // "We'll remind you": the next occurrence's alerts that are still ahead.
@@ -162,7 +197,7 @@ export default function ItemForm() {
     });
     return lines.length > 0 || draft.alertRules.length === 0 ? lines : 'passed';
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [raw, lang]);
+  }, [raw, lang, loudness, earlier]);
 
   if (!template) {
     return (
@@ -180,8 +215,7 @@ export default function ItemForm() {
     setSaving(true);
     try {
       const item = await saveItem(db, ctx, template, draft, existing, ownNote ? undefined : notes);
-      if (back) router.back();
-      else router.dismissTo(`/item/${item.id}`);
+      setLeaving(() => () => (back ? router.back() : router.dismissTo(`/item/${item.id}`)));
     } catch (e) {
       Alert.alert(t('form.saveFailed'), String(e));
     } finally {
@@ -210,6 +244,7 @@ export default function ItemForm() {
               placeholder={t(f.type === 'date' ? 'form.pickDate' : 'form.pickTime')}
               error={error}
               onChange={set(f.key)}
+              clearLabel={f.required ? undefined : t('form.clear')}
             />
           );
         if (f.type === 'select')
@@ -222,7 +257,8 @@ export default function ItemForm() {
                     key={o.value}
                     label={o.label[lang]}
                     selected={value === o.value}
-                    onPress={() => set(f.key)(o.value)}
+                    // Tapping the chosen option again clears an optional choice.
+                    onPress={() => set(f.key)(value === o.value && !f.required ? '' : o.value)}
                   />
                 ))}
               </ChipGroup>
@@ -279,6 +315,26 @@ export default function ItemForm() {
         ) : (
           <Text color="muted">{t('form.remindHint')}</Text>
         )}
+        <ChipGroup>
+          {(['usual', 'quiet', 'loud'] as const).map((l) => (
+            <Chip
+              key={l}
+              label={t(`form.loudness.${l}`)}
+              selected={loudness === l}
+              onPress={() => setLoudness(l)}
+            />
+          ))}
+        </ChipGroup>
+        <ChipGroup>
+          {[0, 1, 3, 7, 30].map((d) => (
+            <Chip
+              key={d}
+              label={d === 0 ? t('form.earlierNone') : t('form.earlier', { count: d })}
+              selected={earlier === d}
+              onPress={() => setEarlier(d)}
+            />
+          ))}
+        </ChipGroup>
         {template.money && raw[template.money.from] ? (
           <Text variant="small" color="muted">
             {(() => {

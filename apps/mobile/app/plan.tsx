@@ -7,7 +7,15 @@ import {
   type PartRole,
   type StarterId,
 } from '@munshi/core';
-import { addPart, deletePart, getBudget, saveIncome, updatePart, type BudgetPartRow } from '@munshi/db';
+import {
+  addPart,
+  deletePart,
+  getBudget,
+  partExpenseCount,
+  saveIncome,
+  updatePart,
+  type BudgetPartRow,
+} from '@munshi/db';
 import { router } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -145,7 +153,7 @@ export default function PlanScreen() {
   };
 
   const remove = (id: string) =>
-    Alert.alert(t('plan.deleteTitle'), undefined, [
+    Alert.alert(t('plan.deleteTitle'), t('plan.deleteBody', { count: partExpenseCount(db, id) }), [
       { text: tc('common.cancel'), style: 'cancel' },
       {
         text: tc('common.delete'),

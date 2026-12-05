@@ -2,6 +2,7 @@
 
 import {
   addDays,
+  type LocalDate,
   instantToLocal,
   localToInstant,
   money,
@@ -19,7 +20,7 @@ import { and, asc, eq, gte, isNull, lt } from 'drizzle-orm';
 
 import type { Db, WriteContext } from './client';
 import { addLogEntry, type LogEntry } from './items';
-import { monthBounds, moneyMonth, type MoneyOptions, type Month } from './money';
+import { monthBounds, moneyMonth, shiftMonth, type MoneyOptions, type Month } from './money';
 import { budgetParts, budgets, logEntries } from './schema';
 import { insertRow, softDelete, updateRow, type Row } from './write';
 
@@ -83,6 +84,15 @@ function clean(d: PartDraft): PartDraft {
     : { ...d, ...goal, percentBp: null, amountPaise: d.amountPaise ?? 0 };
 }
 
+/** How many expenses are logged against a part, so deleting it can say what drops out of the plan. */
+export function partExpenseCount(db: Db, partId: string): number {
+  return db
+    .select({ id: logEntries.id })
+    .from(logEntries)
+    .where(and(eq(logEntries.partId, partId), isNull(logEntries.deletedAt)))
+    .all().length;
+}
+
 export function addExpense(
   db: Db,
   ctx: WriteContext,
@@ -122,10 +132,24 @@ const asPart = (p: BudgetPartRow): BudgetPart => ({
   percentBp: p.percentBp,
 });
 
+/**
+ * The stretch a month's plan covers. Paid on the 1st, it's the calendar month; paid on the 25th, the
+ * December plan runs from 25 December to 24 January, because that's what December's salary pays for.
+ * A pay day past the month's end (31 in February) falls on its last day.
+ */
+export function planPeriod(month: Month, payDay: number): { first: LocalDate; last: LocalDate } {
+  const { first, last } = monthBounds(month);
+  if (payDay <= 1) return { first, last };
+  const next = monthBounds(shiftMonth(month, 1));
+  const clamp = (b: { first: LocalDate; last: LocalDate }) =>
+    b.first.slice(0, 8) + String(Math.min(payDay, Number(b.last.slice(8)))).padStart(2, '0');
+  return { first: clamp({ first, last }), last: addDays(clamp(next), -1) };
+}
+
 export function budgetMonth(db: Db, month: Month, options: MoneyOptions): BudgetMonth | null {
   const found = getBudget(db);
   if (!found) return null;
-  const { first, last } = monthBounds(month);
+  const { first, last } = planPeriod(month, found.budget.payDay);
   const start = toIso(localToInstant(first, '00:00', options.tz));
   const end = toIso(localToInstant(addDays(last, 1), '00:00', options.tz));
   const expenses = db

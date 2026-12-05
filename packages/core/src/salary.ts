@@ -27,6 +27,8 @@ export type SalarySlip = {
   deduction: Paise;
   advances: Paise;
   due: Paise;
+  /** Advance left over after this month's pay, which comes off next month's. */
+  carried: Paise;
 };
 
 /**
@@ -53,6 +55,7 @@ export function salarySlip(input: SalaryInput): SalarySlip {
     deduction,
     advances: input.advances,
     due: due < 0 ? paise(0) : due,
+    carried: due < 0 ? paise(-due) : paise(0),
   };
 }
 

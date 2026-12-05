@@ -72,15 +72,18 @@
     "error": {
       "not_a_backup": "That file isn’t a Lifedesk backup.",
       "newer_version": "That backup is from a newer Lifedesk. Update the app first.",
-      "unreadable": "Couldn’t read that file."
+      "unreadable": "Couldn’t read that file.",
+      "afterRestore": "Restored, but setting the alarms failed. Open the alarm check."
     },
     "dangerTitle": "Delete",
     "delete": "Delete all my data",
     "deleteTitle": "Delete everything?",
-    "deleteBody": "All things, payments and attendance on this phone will be deleted and their alarms cancelled. This can’t be undone unless you have a backup.",
+    "deleteBody": "All things, payments and attendance on this phone will be deleted and their alarms cancelled. A copy is kept on this phone so you can put it back.",
     "deleteConfirm": "Delete all",
     "deleted": "Everything is deleted.",
-    "csv": "Export history as a spreadsheet (CSV)"
+    "csv": "Export history as a spreadsheet (CSV)",
+    "undo": "Put back what was here on {{date}}",
+    "alarmsFailed": "Deleted, but some alarms may still be booked. Open the alarm check to fix them."
   },
   "lock": {
     "title": "App lock",
@@ -96,5 +99,8 @@
     "system": "Phone",
     "light": "Light",
     "dark": "Dark"
-  }
+  },
+  "currencyChangeTitle": "Switch to {{code}}?",
+  "currencyChangeBody": "Amounts you already entered keep their numbers and are not converted. Switch if you entered them in {{code}}, or are starting fresh.",
+  "currencyChangeConfirm": "Switch"
 }

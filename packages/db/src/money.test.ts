@@ -142,6 +142,18 @@ describe('moneyMonth', () => {
     expect(nov.homeHelp.find((h) => h.item.id === maid.id)).toBeUndefined();
   });
 
+  it('takes an advance bigger than the salary off the next months too', () => {
+    const { db, ctx } = setup();
+    const maid = addFromTemplate(db, ctx, 'home_help.maid', { person: 'x', salary: 800000 }, '2026-10-01');
+    log(db, ctx, maid.id, 'advance', '2026-11-05', 2000000);
+    const now = { tz: TZ, now: Date.parse('2027-01-31T04:30:00Z') };
+    expect(moneyMonth(db, { year: 2026, month: 11 }, now).homeHelp[0]!.duePaise).toBe(0);
+    // 20,000 advance against 8,000 a month: 12,000 left after November, 4,000 after December.
+    expect(moneyMonth(db, DEC, now).homeHelp[0]!.slip!.advances).toBe(1200000);
+    expect(moneyMonth(db, DEC, now).homeHelp[0]!.duePaise).toBe(0);
+    expect(moneyMonth(db, { year: 2027, month: 1 }, now).homeHelp[0]!.slip!.advances).toBe(400000);
+  });
+
   it('counts one mark per scheduled day, the latest one', () => {
     const { db, ctx } = setup();
     const maid = addFromTemplate(db, ctx, 'home_help.maid', { person: 'x', salary: 780000 }, '2026-11-01');

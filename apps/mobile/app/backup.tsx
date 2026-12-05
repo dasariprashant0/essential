@@ -6,7 +6,14 @@ import { Alert, View } from 'react-native';
 import { Screen } from '@/components/Screen';
 import { useDb } from '@/db';
 import { date } from '@/lib/format';
-import { deleteEverything, pickBackup, shareBackup, shareCsv } from '@/services/backup';
+import {
+  deleteEverything,
+  pickBackup,
+  shareBackup,
+  shareCsv,
+  snapshotDate,
+  undoLastChange,
+} from '@/services/backup';
 import { Button, Text, useTheme } from '@munshi/ui';
 
 /** Backup to a file, restore from one, delete everything. Android's own backup also copies the data to Google Drive. */
@@ -16,6 +23,7 @@ export default function BackupScreen() {
   const theme = useTheme();
   const appDb = useDb();
   const [status, setStatus] = useState<string | null>(null);
+  const [snapshot, setSnapshot] = useState(snapshotDate);
 
   const backup = async () => {
     try {
@@ -46,8 +54,12 @@ export default function BackupScreen() {
                 setStatus(t('backup.restored', { count: n }));
                 router.replace('/');
               },
-              // The restore runs in one transaction, so a bad file leaves the phone's data as it was.
-              () => setStatus(t('backup.error.unreadable')),
+              // The restore runs in one transaction, so a bad file leaves the phone's data as it was;
+              // if only the alarms failed, the data is in and the alarm check shows why.
+              () => {
+                setSnapshot(snapshotDate());
+                setStatus(t('backup.error.afterRestore'));
+              },
             ),
         },
       ],
@@ -60,7 +72,13 @@ export default function BackupScreen() {
       {
         text: t('backup.deleteConfirm'),
         style: 'destructive',
-        onPress: () => void deleteEverything(appDb).then(() => setStatus(t('backup.deleted'))),
+        onPress: () =>
+          void deleteEverything(appDb)
+            .then(
+              () => setStatus(t('backup.deleted')),
+              () => setStatus(t('backup.alarmsFailed')),
+            )
+            .finally(() => setSnapshot(snapshotDate())),
       },
     ]);
 
@@ -77,6 +95,18 @@ export default function BackupScreen() {
         />
         {status ? <Text variant="small">{status}</Text> : null}
       </View>
+      {snapshot ? (
+        <Button
+          variant="line"
+          label={t('backup.undo', { date: date(snapshot.slice(0, 10)) })}
+          onPress={() =>
+            void undoLastChange(appDb).then(
+              (n) => setStatus(t('backup.restored', { count: n })),
+              () => setStatus(t('backup.error.unreadable')),
+            )
+          }
+        />
+      ) : null}
       <View style={{ gap: theme.values.s2 }}>
         <Text variant="label">{t('backup.dangerTitle')}</Text>
         <Button variant="danger" label={t('backup.delete')} onPress={wipe} />

@@ -1,7 +1,7 @@
 import { eq } from 'drizzle-orm';
 import { describe, expect, it } from 'vitest';
 
-import { applyAlarmEvents } from './fire-events';
+import { acknowledgeMissed, applyAlarmEvents, missedAlerts } from './fire-events';
 import { answeredOccurrences } from './items';
 import { runPlanner } from './planner';
 import { alerts, fireLog } from './schema';
@@ -47,5 +47,8 @@ describe('applyAlarmEvents', () => {
     ]);
     expect(db.select().from(alerts).where(eq(alerts.key, notify.key)).get()?.state).toBe('missed');
     expect(db.select().from(fireLog).where(eq(fireLog.event, 'missed_detected')).all()).toHaveLength(1);
+    expect(missedAlerts(db).map((a) => a.key)).toEqual([notify.key]);
+    acknowledgeMissed(db, '2026-12-03T00:00:00.000Z');
+    expect(missedAlerts(db)).toEqual([]);
   });
 });

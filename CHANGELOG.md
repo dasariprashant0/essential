@@ -21,7 +21,15 @@ All notable changes to this project are recorded here. The format follows [Keep 
 - Choose how often things repeat (medicine, refills, subscriptions, insurance, SIPs, servicing and more). New templates: repeating reminder, other bill, rent received, recurring deposit, GST return, PPF deposit, life certificate, festival.
 - Bills: "paid part of it, still due". Salary: say whether a payment is for this month or last month.
 
+- Reminders: choose how loud each item is (quiet, usual, ring like an alarm) and add an early heads-up.
+- Reminders keep getting booked months ahead without opening the app; items follow the phone's time zone after travel; Today says when reminders didn't go off while the phone was off.
+- Quick add understands "last day of the month", "mahine ki aakhri tareekh" and 29 February.
+- Forms ask before leaving with unsaved changes; optional dates and choices can be cleared.
+- App lock hides titles on the lock screen and blocks screenshots. A copy is kept before Delete everything or a restore, with a button to put it back.
+- Salary plan follows your pay day. Big advances to home help come off the following months.
 ### Fixed
+- WhatsApp reminders show your UPI id as text, since WhatsApp doesn't open UPI links. Switching currency warns that amounts aren't converted. Deleting a plan part says how many expenses drop out.
+- Onboarding opens what you already added instead of adding a second; the sample link no longer adds copies; nag repeats keep their text; reminders first due late in the evening still repeat.
 - Home help joining mid-month is paid pro rata; months before the start show nothing; a day marked twice counts once.
 - Loans overdue for months keep their date and buttons; paying more than is owed is refused.
 - A bill with no usual amount asks how much was paid. Advances are not offered for deliveries.
