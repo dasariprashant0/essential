@@ -4,7 +4,7 @@ import Constants from 'expo-constants';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View } from 'react-native';
+import { Alert, StyleSheet, View } from 'react-native';
 
 import { Screen } from '@/components/Screen';
 import { isAppLockOn, setAppLock } from '@/components/AppLock';
@@ -32,9 +32,17 @@ export default function YouScreen() {
   const upiError = upiTrimmed !== '' && !upi.isUpiId(upiTrimmed) ? t('payments.upiInvalid') : undefined;
 
   const changeCurrency = (code: money.Currency) => {
-    setSetting(db, 'currency', code);
-    setCurrency(code);
-    refresh();
+    if (code === settings.currency) return;
+    const apply = () => {
+      setSetting(db, 'currency', code);
+      setCurrency(code);
+      refresh();
+    };
+    // Amounts are stored as plain numbers; switching relabels them, it doesn't convert. Say so first.
+    Alert.alert(t('currencyChangeTitle', { code }), t('currencyChangeBody', { code }), [
+      { text: tc('common.cancel'), style: 'cancel' },
+      { text: t('currencyChangeConfirm'), onPress: apply },
+    ]);
   };
 
   const saveName = () => {

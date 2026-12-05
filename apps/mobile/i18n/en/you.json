@@ -99,5 +99,8 @@
     "system": "Phone",
     "light": "Light",
     "dark": "Dark"
-  }
+  },
+  "currencyChangeTitle": "Switch to {{code}}?",
+  "currencyChangeBody": "Amounts you already entered keep their numbers and are not converted. Switch if you entered them in {{code}}, or are starting fresh.",
+  "currencyChangeConfirm": "Switch"
 }

@@ -25,6 +25,7 @@ const text = {
     due: (amount: string, date: string) => `just a gentle reminder about the ${amount} due on ${date}.`,
     noDate: (amount: string) => `just a gentle reminder about the ${amount}.`,
     pay: 'You can pay here:',
+    upiId: 'UPI ID:',
     thanks: 'Thanks!',
     upiNote: 'Returning money',
   },
@@ -33,6 +34,7 @@ const text = {
     due: (amount: string, date: string) => `${date} तक के ${amount} की याद दिलाने के लिए मैसेज किया है।`,
     noDate: (amount: string) => `${amount} की याद दिलाने के लिए मैसेज किया है।`,
     pay: 'यहाँ से भेज सकते हैं:',
+    upiId: 'UPI ID:',
     thanks: 'धन्यवाद!',
     upiNote: 'उधार वापसी',
   },
@@ -53,7 +55,9 @@ export function nudgeMessage(input: NudgeInput): string {
       amount: input.amount,
       note: t.upiNote,
     });
-    lines.push('', t.pay, link);
+    // WhatsApp doesn't make upi:// links tappable, so the plain UPI id comes first; it copies with a
+    // long press and pastes into any UPI app. The link still works where links open (SMS, Telegram).
+    lines.push('', `${t.upiId} ${input.myUpiId}`, t.pay, link);
   }
   lines.push('', t.thanks);
   return lines.join('\n');

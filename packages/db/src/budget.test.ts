@@ -1,6 +1,15 @@
 import { describe, expect, it } from 'vitest';
 
-import { addExpense, addPart, budgetMonth, deletePart, getBudget, saveIncome, updatePart } from './budget';
+import {
+  addExpense,
+  addPart,
+  budgetMonth,
+  deletePart,
+  getBudget,
+  planPeriod,
+  saveIncome,
+  updatePart,
+} from './budget';
 import { exportBackup, restoreBackup } from './backup';
 import { addFromTemplate, setup, START, TZ } from './test/fixtures';
 
@@ -89,6 +98,14 @@ describe('budget', () => {
     const other = setup();
     restoreBackup(other.db, file);
     expect(getBudget(other.db)!.parts.map((p) => p.name)).toEqual(['SIP']);
+  });
+});
+
+describe('plan period', () => {
+  it('runs from pay day to the day before the next one', () => {
+    expect(planPeriod({ year: 2026, month: 12 }, 1)).toEqual({ first: '2026-12-01', last: '2026-12-31' });
+    expect(planPeriod({ year: 2026, month: 12 }, 25)).toEqual({ first: '2026-12-25', last: '2027-01-24' });
+    expect(planPeriod({ year: 2027, month: 1 }, 31)).toEqual({ first: '2027-01-31', last: '2027-02-27' });
   });
 });
 
