@@ -1,0 +1,59 @@
+name: Launch test
+
+# Builds the release APK for an x86_64 emulator, installs it, opens it and fails if the app is not
+# running 40 seconds later. Catches start-up crashes (R8 stripping, native module init) before release.
+on:
+  workflow_dispatch:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  launch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      APP_VARIANT: preview
+      NODE_ENV: production
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+      - run: npm ci
+      - name: Prebuild
+        working-directory: apps/mobile
+        run: npx expo prebuild --platform android --no-install
+      - name: Gradle assembleRelease (x86_64)
+        working-directory: apps/mobile/android
+        run: ./gradlew assembleRelease --no-daemon -PreactNativeArchitectures=x86_64 -Dorg.gradle.jvmargs=-Xmx4g
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          disable-animations: true
+          script: |
+            adb install -r apps/mobile/android/app/build/outputs/apk/release/app-release.apk
+            adb logcat -c
+            adb shell monkey -p com.prashantdasari.munshi.preview -c android.intent.category.LAUNCHER 1
+            sleep 40
+            adb logcat -d > logcat.txt
+            grep -E -A30 "FATAL EXCEPTION|ReactNativeJS.*Error" logcat.txt | head -80 || true
+            adb shell pidof com.prashantdasari.munshi.preview
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: logcat
+          path: logcat.txt
