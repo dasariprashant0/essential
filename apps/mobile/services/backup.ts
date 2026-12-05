@@ -5,6 +5,7 @@ import {
   deleteAllData,
   exportBackup,
   exportCsv,
+  getSettings,
   readBackup,
   restoreBackup,
   type BackupError,
@@ -15,7 +16,7 @@ import { File, Paths } from 'expo-file-system';
 import * as Sharing from 'expo-sharing';
 
 import { setKv, type AppDb } from '@/db';
-import { deviceTimeZone } from '@/lib/format';
+import { applySettings, deviceTimeZone } from '@/lib/format';
 
 import { replan } from './planner';
 
@@ -74,6 +75,7 @@ export async function pickBackup(appDb: AppDb): Promise<PickedBackup> {
       setKv(db, 'space.id', ctx.spaceId);
       setKv(db, 'owner.id', ctx.ownerId);
       setKv(db, 'onboarded', true);
+      applySettings(getSettings(db));
       await replan(db).catch(() => undefined);
       return items;
     },

@@ -57,7 +57,10 @@ export default function YouScreen() {
         label={t('language')}
         options={LANGUAGES.map((lng) => ({ value: lng, label: names[lng] }))}
         value={(LANGUAGES as readonly string[]).includes(i18n.language) ? (i18n.language as Language) : 'en'}
-        onChange={(lng) => void i18n.changeLanguage(lng)}
+        onChange={(lng) => {
+          setSetting(db, 'language', lng);
+          void i18n.changeLanguage(lng);
+        }}
       />
 
       <View style={{ gap: theme.values.s1 }}>

@@ -2,7 +2,7 @@
 // planner then re-books every alarm (docs/architecture/data-model.md). Device state (booked alerts, fire
 // log, clock) is not exported: it belongs to the phone, not the household.
 
-import { like } from 'drizzle-orm';
+import { isNull, like } from 'drizzle-orm';
 
 import type { Db } from './client';
 import {
@@ -39,6 +39,8 @@ export type Backup = {
 };
 
 export function exportBackup(db: Db, identity: Backup['identity'], now: number): Backup {
+  const liveItemRows = db.select().from(items).where(isNull(items.deletedAt)).all();
+  const liveIds = new Set(liveItemRows.map((i) => i.id));
   return {
     format: BACKUP_FORMAT,
     version: BACKUP_VERSION,
@@ -46,9 +48,16 @@ export function exportBackup(db: Db, identity: Backup['identity'], now: number):
     identity,
     tables: {
       spaces: db.select().from(spaces).all(),
-      people: db.select().from(people).all(),
-      items: db.select().from(items).all(),
-      log_entries: db.select().from(logEntries).all(),
+      // What the user deleted or undid stays out of the file: a backup gets shared around, and a restore
+      // replaces everything anyway, so tombstones have nothing to tell it.
+      people: db.select().from(people).where(isNull(people.deletedAt)).all(),
+      items: liveItemRows,
+      log_entries: db
+        .select()
+        .from(logEntries)
+        .where(isNull(logEntries.deletedAt))
+        .all()
+        .filter((l) => !l.itemId || liveIds.has(l.itemId)),
       budgets: db.select().from(budgets).all(),
       budget_parts: db.select().from(budgetParts).all(),
     },

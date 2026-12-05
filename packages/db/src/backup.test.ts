@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { deleteAllData, exportBackup, readBackup, restoreBackup } from './backup';
-import { liveItems as listItems } from './items';
+import { addLogEntry, deleteItem, liveItems as listItems, undoLogEntry } from './items';
 import { runPlanner } from './planner';
 import { getSettings, setSetting } from './settings';
 import { addFromTemplate, setup } from './test/fixtures';
@@ -35,6 +35,37 @@ describe('backup', () => {
 
     const diff = await runPlanner(b.db, b.alarms, { now: b.clock.now });
     expect(diff.book.length).toBeGreaterThan(0);
+  });
+
+  it('leaves out deleted items, their history and undone entries', () => {
+    const a = setup();
+    const kept = addFromTemplate(a.db, a.ctx, 'dates.alarm', {
+      label: 'Keep',
+      on: '2026-12-20',
+      at: '06:00',
+    });
+    const gone = addFromTemplate(a.db, a.ctx, 'dates.alarm', {
+      label: 'Gone',
+      on: '2026-12-21',
+      at: '06:00',
+    });
+    addLogEntry(a.db, a.ctx, {
+      itemId: gone.id,
+      occurrenceOn: '2026-12-21',
+      occurredAt: '2026-12-21T01:00:00.000Z',
+      kind: 'done',
+    });
+    const undone = addLogEntry(a.db, a.ctx, {
+      itemId: kept.id,
+      occurrenceOn: '2026-12-20',
+      occurredAt: '2026-12-20T01:00:00.000Z',
+      kind: 'done',
+    });
+    undoLogEntry(a.db, a.ctx, undone.id);
+    deleteItem(a.db, a.ctx, gone.id);
+    const file = exportBackup(a.db, { spaceId: a.ctx.spaceId, ownerId: a.ctx.ownerId }, a.clock.now);
+    expect(file.tables.items.map((i) => i.id)).toEqual([kept.id]);
+    expect(file.tables.log_entries).toEqual([]);
   });
 
   it('rejects files that are not backups or are from a newer app', () => {

@@ -9,7 +9,7 @@ import { AppState, useColorScheme } from 'react-native';
 
 import { AppLockGate } from '@/components/AppLock';
 import { DbContext, openAppDb, type AppDb } from '@/db';
-import { applyAppearance, setCurrency } from '@/lib/format';
+import { applySettings } from '@/lib/format';
 import { replan, syncAlarms, watchAlarms } from '@/services/planner';
 import { getSettings } from '@munshi/db';
 import { Text, ThemeProvider, themeForScheme } from '@munshi/ui';
@@ -21,9 +21,7 @@ SplashScreen.preventAutoHideAsync();
 function open(): AppDb | Error {
   try {
     const appDb = openAppDb();
-    const settings = getSettings(appDb.db);
-    setCurrency(settings.currency);
-    applyAppearance(settings.appearance);
+    applySettings(getSettings(appDb.db));
     return appDb;
   } catch (e) {
     return e instanceof Error ? e : new Error(String(e));
