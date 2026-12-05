@@ -1,5 +1,7 @@
 import { agenda, instantToLocal, type AgendaEntry } from '@munshi/core';
-import type { Item } from '@munshi/db';
+import { acknowledgeMissed, alerts, type Item } from '@munshi/db';
+import { eq } from 'drizzle-orm';
+import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
 import { getTemplate } from '@munshi/templates';
 import { useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
@@ -45,6 +47,12 @@ export default function TodayScreen() {
   ]
     .filter(Boolean)
     .join(' · ');
+
+  // Reminders that never rang because the phone was off or the app was stopped: say so, never stay silent.
+  const { data: missed } = useLiveQuery(db.select().from(alerts).where(eq(alerts.state, 'missed')));
+  const missedTitles = [
+    ...new Set(missed.map((a) => items.find((i) => i.id === a.itemId)?.title).filter(Boolean)),
+  ].join(', ');
 
   const live = useMemo(() => items.filter((i) => i.status === 'active'), [items]);
   const {
@@ -111,6 +119,18 @@ export default function TodayScreen() {
           <Button variant="solid" label={t('common.add')} onPress={() => router.push('/add')} />
         </View>
       }>
+      {missed.length > 0 ? (
+        <View style={{ gap: theme.values.s2 }}>
+          <Text color="danger">{t('today.missed', { count: missed.length })}</Text>
+          {missedTitles ? <Text color="muted">{missedTitles}</Text> : null}
+          <Button
+            variant="line"
+            label={t('today.missedSeen')}
+            onPress={() => acknowledgeMissed(db, new Date().toISOString())}
+          />
+        </View>
+      ) : null}
+
       {moneyLine ? (
         <Row
           title={t('today.moneyThisMonth')}

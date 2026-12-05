@@ -18,7 +18,10 @@
     "stillDue": "{{amount}} अभी देना है",
     "planLeft": "प्लान में {{amount}} बाकी",
     "more_one": "1 और छूटा",
-    "more_other": "{{count}} और छूटे"
+    "more_other": "{{count}} और छूटे",
+    "missed_one": "फ़ोन बंद होने या ऐप रुकने से 1 रिमाइंडर नहीं बजा",
+    "missed_other": "फ़ोन बंद होने या ऐप रुकने से {{count}} रिमाइंडर नहीं बजे",
+    "missedSeen": "ठीक है"
   },
   "things": {
     "empty": "अभी कुछ भी ट्रैक नहीं हो रहा।",

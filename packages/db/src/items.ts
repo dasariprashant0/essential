@@ -39,6 +39,23 @@ export function updateItem(db: Db, ctx: WriteContext, id: string, patch: Partial
   return updateRow(db, ctx, 'items', id, full);
 }
 
+/**
+ * The phone moved to another time zone (travel, or a new phone set up abroad). Items that followed the
+ * old zone follow the new one, so "8 am medicine" still rings at 8 am where you are. Items deliberately
+ * set in some other zone keep theirs. Returns how many moved.
+ */
+export function moveTimeZone(db: Db, ctx: WriteContext, from: string, to: string): number {
+  if (from === to) return 0;
+  const moving = db
+    .select()
+    .from(items)
+    .where(isNull(items.deletedAt))
+    .all()
+    .filter((i) => i.schedule.tz === from);
+  for (const i of moving) updateItem(db, ctx, i.id, { schedule: { ...i.schedule, tz: to } });
+  return moving.length;
+}
+
 export const deleteItem = (db: Db, ctx: WriteContext, id: string): Item => softDelete(db, ctx, 'items', id);
 
 export const getItem = (db: Db, id: string): Item | undefined =>

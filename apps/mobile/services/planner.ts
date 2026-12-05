@@ -5,13 +5,16 @@ import { formatDate, type Locale } from '@munshi/core';
 import {
   answerOccurrence,
   applyAlarmEvents,
+  moveTimeZone,
   runPlanner,
   type Db,
   type NewRow,
   type WriteContext,
 } from '@munshi/db';
 
+import { getKv, setKv } from '@/db';
 import i18n from '@/i18n';
+import { deviceTimeZone } from '@/lib/format';
 
 import { alarms, nativeAlarms } from './alarms';
 
@@ -67,10 +70,19 @@ export async function dismiss(itemId: string): Promise<void> {
  */
 export function syncAlarms(db: Db, ctx: WriteContext): Promise<void> {
   const next = running.then(async () => {
+    followTimeZone(db, ctx);
     if (nativeAlarms) await applyAlarmEvents(db, ctx, alarms, await nativeAlarms.consumeFireEvents());
   });
   running = next.catch(fail('alarm events failed'));
   return next.then(() => replan(db));
+}
+
+/** After travel, items set in the old home zone ring at the same wall-clock time in the new one. */
+function followTimeZone(db: Db, ctx: WriteContext) {
+  const now = deviceTimeZone();
+  const last = getKv<string>(db, 'tz.last');
+  if (last && last !== now) moveTimeZone(db, ctx, last, now);
+  if (last !== now) setKv(db, 'tz.last', now);
 }
 
 /** Live events while the app is up, so a nag fired in the foreground chains at once. */

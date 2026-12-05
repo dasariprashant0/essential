@@ -11,6 +11,7 @@ import { AppLockGate } from '@/components/AppLock';
 import { DbContext, openAppDb, type AppDb } from '@/db';
 import { applySettings } from '@/lib/format';
 import { replan, syncAlarms, watchAlarms } from '@/services/planner';
+import { startWatchdog } from '@/services/watchdog';
 import { getSettings } from '@munshi/db';
 import { Text, ThemeProvider, themeForScheme } from '@munshi/ui';
 
@@ -39,6 +40,7 @@ export default function RootLayout() {
     SplashScreen.hideAsync();
     if (appDb instanceof Error) return;
     void syncAlarms(appDb.db, appDb.ctx);
+    void startWatchdog().catch(() => undefined);
     const sub = AppState.addEventListener('change', (s) => {
       if (s === 'active') void syncAlarms(appDb.db, appDb.ctx);
     });

@@ -18,7 +18,10 @@
     "stillDue": "{{amount}} still due",
     "planLeft": "{{amount}} left in your plan",
     "more_one": "1 more missed",
-    "more_other": "{{count}} more missed"
+    "more_other": "{{count}} more missed",
+    "missed_one": "1 reminder didn't go off while the phone was off or the app was stopped",
+    "missed_other": "{{count}} reminders didn't go off while the phone was off or the app was stopped",
+    "missedSeen": "Got it"
   },
   "things": {
     "empty": "Nothing tracked yet.",
