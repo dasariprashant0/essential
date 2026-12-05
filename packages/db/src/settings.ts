@@ -15,9 +15,17 @@ export type Settings = {
   paidLeaves: number;
   /** Currency for every amount (ADR 0017). UPI features show only for INR. */
   currency: money.Currency;
+  /** Light or dark look, or follow the phone. */
+  appearance: 'system' | 'light' | 'dark';
 };
 
-export const DEFAULT_SETTINGS: Settings = { myName: null, myUpiId: null, paidLeaves: 2, currency: 'INR' };
+export const DEFAULT_SETTINGS: Settings = {
+  myName: null,
+  myUpiId: null,
+  paidLeaves: 2,
+  currency: 'INR',
+  appearance: 'system',
+};
 
 const PREFIX = 'setting.';
 

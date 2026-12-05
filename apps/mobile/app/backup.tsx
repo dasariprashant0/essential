@@ -6,10 +6,10 @@ import { Alert, View } from 'react-native';
 import { Screen } from '@/components/Screen';
 import { useDb } from '@/db';
 import { date } from '@/lib/format';
-import { deleteEverything, pickBackup, shareBackup } from '@/services/backup';
+import { deleteEverything, pickBackup, shareBackup, shareCsv } from '@/services/backup';
 import { Button, Text, useTheme } from '@munshi/ui';
 
-/** Backup to a file, restore from one, delete everything. Google Drive backup comes later (ADR 0014). */
+/** Backup to a file, restore from one, delete everything. Android's own backup also copies the data to Google Drive. */
 export default function BackupScreen() {
   const { t } = useTranslation('you');
   const { t: tc } = useTranslation();
@@ -66,6 +66,11 @@ export default function BackupScreen() {
       <View style={{ gap: theme.values.s3 }}>
         <Button variant="solid" label={t('backup.now')} onPress={() => void backup()} />
         <Button label={t('backup.restore')} onPress={() => void restore()} />
+        <Button
+          variant="ghost"
+          label={t('backup.csv')}
+          onPress={() => void shareCsv(appDb).catch((e: unknown) => setStatus(String(e)))}
+        />
         {status ? <Text variant="small">{status}</Text> : null}
       </View>
       <View style={{ gap: theme.values.s2 }}>

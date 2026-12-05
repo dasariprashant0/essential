@@ -79,7 +79,8 @@
     "deleteTitle": "Delete everything?",
     "deleteBody": "All things, payments and attendance on this phone will be deleted and their alarms cancelled. This can’t be undone unless you have a backup.",
     "deleteConfirm": "Delete all",
-    "deleted": "Everything is deleted."
+    "deleted": "Everything is deleted.",
+    "csv": "Export history as a spreadsheet (CSV)"
   },
   "lock": {
     "title": "App lock",
@@ -89,5 +90,11 @@
     "locked": "Lifedesk is locked",
     "unlock": "Unlock"
   },
-  "currency": "Currency"
+  "currency": "Currency",
+  "appearance": {
+    "title": "Look",
+    "system": "Phone",
+    "light": "Light",
+    "dark": "Dark"
+  }
 }

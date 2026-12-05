@@ -1,13 +1,21 @@
 // Backup to a file the user keeps (Files, Drive, WhatsApp to self), restore from one, and delete all.
 // Every path replans afterwards so booked alarms match the data.
 
-import { deleteAllData, exportBackup, readBackup, restoreBackup, type BackupError } from '@munshi/db';
+import {
+  deleteAllData,
+  exportBackup,
+  exportCsv,
+  readBackup,
+  restoreBackup,
+  type BackupError,
+} from '@munshi/db';
 import Constants from 'expo-constants';
 import * as DocumentPicker from 'expo-document-picker';
 import { File, Paths } from 'expo-file-system';
 import * as Sharing from 'expo-sharing';
 
 import { setKv, type AppDb } from '@/db';
+import { deviceTimeZone } from '@/lib/format';
 
 import { replan } from './planner';
 
@@ -21,6 +29,16 @@ export async function shareBackup({ db, ctx }: AppDb): Promise<void> {
   file.create();
   await file.write(JSON.stringify({ ...backup, app: Constants.expoConfig?.version ?? null }));
   await Sharing.shareAsync(file.uri, { mimeType: 'application/json', dialogTitle: 'Lifedesk backup' });
+}
+
+/** Everything logged as a spreadsheet file, for Sheets or Excel. */
+export async function shareCsv({ db }: AppDb): Promise<void> {
+  const stamp = new Date().toISOString().slice(0, 10);
+  const file = new File(Paths.cache, `lifedesk-history-${stamp}.csv`);
+  if (file.exists) file.delete();
+  file.create();
+  await file.write(exportCsv(db, deviceTimeZone()));
+  await Sharing.shareAsync(file.uri, { mimeType: 'text/csv', dialogTitle: 'Lifedesk history' });
 }
 
 export type PickedBackup =

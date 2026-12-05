@@ -1,3 +1,4 @@
+import { Appearance } from 'react-native';
 import { formatDate, money, type Locale, type LocalDate, type Paise } from '@munshi/core';
 import { getCalendars } from 'expo-localization';
 
@@ -30,4 +31,9 @@ export function relative(daysAway: number): string {
   return daysAway > 0
     ? i18n.t('when.inDays', { count: daysAway })
     : i18n.t('when.daysAgo', { count: -daysAway });
+}
+
+/** Applies the look chosen in You; `system` follows the phone. */
+export function applyAppearance(choice: 'system' | 'light' | 'dark'): void {
+  Appearance.setColorScheme(choice === 'system' ? 'unspecified' : choice);
 }
