@@ -33,7 +33,14 @@ class RingService : Service() {
   override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
     if (intent?.action == ACTION_STOP) {
       val code = intent.getIntExtra(AlarmReceiver.EXTRA_CODE, Int.MIN_VALUE)
-      if (code == Int.MIN_VALUE || code == current?.requestCode) stopRinging()
+      val itemId = intent.getStringExtra(EXTRA_ITEM)
+      val matches = when {
+        itemId != null -> itemId == current?.itemId
+        else -> code == Int.MIN_VALUE || code == current?.requestCode
+      }
+      if (matches) stopRinging()
+      // Started only to stop and nothing was ringing: don't linger as a started service.
+      if (current == null) stopSelf()
       return START_NOT_STICKY
     }
     val alarm = intent?.let(::alarmFrom) ?: run {
@@ -144,12 +151,21 @@ class RingService : Service() {
   companion object {
     private const val ACTION_STOP = "com.prashantdasari.munshi.alarms.STOP_RING"
     private const val RING_MS = 5 * 60 * 1000L
+    private const val EXTRA_ITEM = "itemId"
 
     fun intent(context: Context, alarm: Alarm): Intent =
       Intent(context, RingService::class.java).putExtra("alarm", alarm.toJson().toString())
 
     private fun alarmFrom(intent: Intent): Alarm? =
       intent.getStringExtra("alarm")?.let { Alarm.fromJson(org.json.JSONObject(it)) }
+
+    /** Stops the ring if it belongs to `itemId`. Safe if nothing is ringing. */
+    fun stopItem(context: Context, itemId: String) {
+      try {
+        context.startService(Intent(context, RingService::class.java).setAction(ACTION_STOP).putExtra(EXTRA_ITEM, itemId))
+      } catch (_: Exception) {
+      }
+    }
 
     /** Stops the ring for `requestCode`, or whatever is ringing when null. Safe if nothing is ringing. */
     fun stop(context: Context, requestCode: Int? = null) {

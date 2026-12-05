@@ -1,0 +1,40 @@
+{
+  "id": "tax.ppf_deposit",
+  "version": 1,
+  "pack": "tax",
+  "name": { "en": "PPF, SSY or NPS yearly deposit", "hi": "पीपीएफ़, एसएसवाई या एनपीएस सालाना जमा" },
+  "keywords": {
+    "en": ["ppf", "ssy", "sukanya", "nps", "80c", "minimum deposit"],
+    "hi": ["पीपीएफ़", "सुकन्या", "एनपीएस"]
+  },
+  "fields": [
+    {
+      "key": "account",
+      "type": "text",
+      "label": { "en": "Account", "hi": "खाता" },
+      "required": true,
+      "placeholder": "PPF"
+    },
+    {
+      "key": "amount",
+      "type": "money",
+      "label": { "en": "Amount", "hi": "राशि" },
+      "role": "amount"
+    }
+  ],
+  "schedule": { "kind": "repeat", "rrule": "FREQ=YEARLY;BYMONTH=3;BYMONTHDAY=20" },
+  "alerts": [
+    {
+      "offset": { "days": -14 },
+      "level": "notify"
+    },
+    {
+      "offset": {},
+      "level": "nag"
+    }
+  ],
+  "money": { "direction": "pay", "from": "amount" },
+  "action": "paid",
+  "title": { "en": "{account} deposit", "hi": "{account} जमा" },
+  "summary": { "en": "Before 31 March, every year", "hi": "हर साल 31 मार्च से पहले" }
+}

@@ -76,6 +76,13 @@ describe('times', () => {
     expect(parse('alarm 6 am').date).toBe('2026-12-05');
   });
 
+  it('puts a time past midnight on the night of the day named', () => {
+    expect(parse('aaj raat 12 baje dawai').date).toBe('2026-12-05');
+    expect(parse('kal raat 2 baje uthana').date).toBe('2026-12-06');
+    expect(parse('aaj raat 10 baje').date).toBe('2026-12-04');
+    expect(parse('tonight at midnight').date).toBe('2026-12-05');
+  });
+
   it('does not read "7.12 pm" as a date', () => {
     const r = parse('alarm 7.12 pm');
     expect(r.time).toBe('19:12');

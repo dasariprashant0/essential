@@ -59,9 +59,22 @@ export function nudgeMessage(input: NudgeInput): string {
   return lines.join('\n');
 }
 
-/** wa.me link to a number (E.164), or the share sheet's WhatsApp picker when there is none. */
+/**
+ * Digits for wa.me: a number with + keeps its country code; a bare 10-digit number (with or without a
+ * leading 0) is taken as Indian, the way people type them here. Too short gives "".
+ */
+export function phoneDigits(phone: string | null | undefined, countryCode = '91'): string {
+  const raw = phone?.trim() ?? '';
+  let digits = raw.replace(/\D/g, '');
+  if (raw.startsWith('+') || raw.startsWith('00')) return digits.replace(/^00/, '');
+  digits = digits.replace(/^0+/, '');
+  if (digits.length === 10) return countryCode + digits;
+  return digits.length > 10 ? digits : '';
+}
+
+/** wa.me link to a number, or the share sheet's WhatsApp picker when there is none. */
 export function whatsappLink(message: string, phone?: string | null): string {
-  const digits = phone?.replace(/\D/g, '') ?? '';
+  const digits = phoneDigits(phone);
   const q = `text=${encodeURIComponent(message)}`;
   return digits.length >= 10 ? `https://wa.me/${digits}?${q}` : `whatsapp://send?${q}`;
 }

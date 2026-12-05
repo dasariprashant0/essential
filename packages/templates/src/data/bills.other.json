@@ -1,0 +1,78 @@
+{
+  "id": "bills.other",
+  "version": 1,
+  "pack": "bills",
+  "name": { "en": "Any other bill", "hi": "कोई और बिल" },
+  "keywords": {
+    "en": ["bill", "pay", "due", "fee", "payment", "hostel", "mess", "tuition", "loan"],
+    "hi": ["बिल", "भुगतान", "फ़ीस"]
+  },
+  "fields": [
+    {
+      "key": "what",
+      "type": "text",
+      "label": { "en": "What", "hi": "क्या" },
+      "required": true,
+      "placeholder": "Hostel mess"
+    },
+    {
+      "key": "firstDue",
+      "type": "date",
+      "label": { "en": "Next due date", "hi": "अगली देय तिथि" },
+      "required": true,
+      "role": "primaryDate"
+    },
+    {
+      "key": "often",
+      "type": "select",
+      "label": { "en": "How often", "hi": "कितनी बार" },
+      "options": [
+        {
+          "value": "FREQ=WEEKLY",
+          "label": { "en": "Every week", "hi": "हर हफ़्ते" }
+        },
+        {
+          "value": "FREQ=MONTHLY",
+          "label": { "en": "Every month", "hi": "हर महीने" }
+        },
+        {
+          "value": "FREQ=MONTHLY;BYMONTHDAY=-1",
+          "label": { "en": "Last day of every month", "hi": "हर महीने का आख़िरी दिन" }
+        },
+        {
+          "value": "FREQ=MONTHLY;INTERVAL=3",
+          "label": { "en": "Every 3 months", "hi": "हर 3 महीने" }
+        },
+        {
+          "value": "FREQ=MONTHLY;INTERVAL=6",
+          "label": { "en": "Every 6 months", "hi": "हर 6 महीने" }
+        },
+        {
+          "value": "FREQ=YEARLY",
+          "label": { "en": "Every year", "hi": "हर साल" }
+        }
+      ]
+    },
+    {
+      "key": "amount",
+      "type": "money",
+      "label": { "en": "Amount (leave empty if it changes)", "hi": "राशि (बदलती हो तो खाली छोड़ें)" },
+      "role": "amount"
+    }
+  ],
+  "schedule": { "kind": "repeat", "rrule": "FREQ=MONTHLY", "rruleFrom": "often", "startFrom": "firstDue" },
+  "alerts": [
+    {
+      "offset": { "days": -2 },
+      "level": "notify"
+    },
+    {
+      "offset": {},
+      "level": "nag"
+    }
+  ],
+  "money": { "direction": "pay", "from": "amount" },
+  "action": "paid",
+  "title": { "en": "{what}", "hi": "{what}" },
+  "summary": { "en": "{often}", "hi": "{often}" }
+}

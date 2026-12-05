@@ -1,8 +1,8 @@
 {
   "id": "bills.ott_subscription",
-  "version": 1,
+  "version": 2,
   "pack": "bills",
-  "name": { "en": "OTT subscription (monthly)", "hi": "ओटीटी सब्सक्रिप्शन (महीने का)" },
+  "name": { "en": "Streaming or app subscription", "hi": "स्ट्रीमिंग या ऐप सब्सक्रिप्शन" },
   "keywords": {
     "en": ["ott", "subscription", "netflix", "hotstar", "prime", "spotify", "renewal"],
     "hi": ["ओटीटी", "सब्सक्रिप्शन", "नेटफ़्लिक्स", "हॉटस्टार"]
@@ -22,12 +22,46 @@
       "required": true,
       "role": "primaryDate"
     },
-    { "key": "amount", "type": "money", "label": { "en": "Price", "hi": "क़ीमत" }, "role": "amount" }
+    {
+      "key": "often",
+      "type": "select",
+      "label": { "en": "How often", "hi": "कितनी बार" },
+      "options": [
+        {
+          "value": "FREQ=MONTHLY",
+          "label": { "en": "Every month", "hi": "हर महीने" }
+        },
+        {
+          "value": "FREQ=MONTHLY;INTERVAL=3",
+          "label": { "en": "Every 3 months", "hi": "हर 3 महीने" }
+        },
+        {
+          "value": "FREQ=MONTHLY;INTERVAL=6",
+          "label": { "en": "Every 6 months", "hi": "हर 6 महीने" }
+        },
+        {
+          "value": "FREQ=YEARLY",
+          "label": { "en": "Every year", "hi": "हर साल" }
+        }
+      ]
+    },
+    {
+      "key": "amount",
+      "type": "money",
+      "label": { "en": "Price", "hi": "क़ीमत" },
+      "role": "amount"
+    }
   ],
-  "schedule": { "kind": "repeat", "rrule": "FREQ=MONTHLY", "startFrom": "firstDue" },
+  "schedule": { "kind": "repeat", "rrule": "FREQ=MONTHLY", "rruleFrom": "often", "startFrom": "firstDue" },
   "alerts": [
-    { "offset": { "days": -3 }, "level": "notify" },
-    { "offset": { "days": -1 }, "level": "notify" }
+    {
+      "offset": { "days": -3 },
+      "level": "notify"
+    },
+    {
+      "offset": { "days": -1 },
+      "level": "notify"
+    }
   ],
   "money": { "direction": "pay", "from": "amount" },
   "action": "paid",

@@ -51,15 +51,14 @@ class AlarmReceiver : BroadcastReceiver() {
     const val ACTION_SNOOZE = "com.prashantdasari.munshi.alarms.SNOOZE"
     const val EXTRA_ALARM = "alarm"
     const val SNOOZE_MINUTES = 10
-    /** One snooze slot: a new snooze replaces the last. Kept apart from planner request codes. */
-    const val SNOOZE_REQUEST_CODE = 2_000_000_001
     /** Snoozes use the test prefix so the planner never cancels them as unknown. */
     const val SNOOZE_PREFIX = "${Alarm.TEST_PREFIX}snooze:"
 
     fun snooze(context: Context, store: AlarmStore, alarm: Alarm, now: Long) {
       val again = alarm.copy(
         key = if (alarm.key.startsWith(SNOOZE_PREFIX)) alarm.key else SNOOZE_PREFIX + alarm.key,
-        requestCode = SNOOZE_REQUEST_CODE,
+        // One snooze per alarm. Planner codes are never negative, so these can't collide with them.
+        requestCode = if (alarm.requestCode < 0) alarm.requestCode else -1 - alarm.requestCode,
         fireAt = "",
         fireAtMs = now + SNOOZE_MINUTES * 60_000L,
         level = Alarm.LEVEL_RING,

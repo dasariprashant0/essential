@@ -55,5 +55,6 @@ export function createAlarmsPort(native: NativeAlarmsModule): Alarms {
     ensureChannels: () => native.ensureChannels(),
     testRing: (seconds, { title, body }) => native.testRing(seconds, title, body),
     stopRinging: () => native.stopRinging(),
+    dismissItem: (itemId) => native.dismissItem(itemId),
   };
 }

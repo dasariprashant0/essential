@@ -141,3 +141,31 @@ describe('checkTemplate catches mistakes', () => {
     ).toBe(false);
   });
 });
+
+describe('how often', () => {
+  const settings = { tz: 'Asia/Kolkata', locale: 'en' as const, today: '2026-12-02' };
+  it('takes the repeat rule from the chosen option and shows its label', () => {
+    const t = getTemplate('dates.repeat')!;
+    const r = itemFromTemplate(
+      t,
+      { what: 'Water plants', startOn: '2026-12-03', often: 'FREQ=DAILY;INTERVAL=2', at: '07:00' },
+      settings,
+    );
+    expect(r.ok && r.value.schedule).toMatchObject({ kind: 'repeat', rrule: 'FREQ=DAILY;INTERVAL=2' });
+  });
+  it('falls back to the default rule when nothing is chosen', () => {
+    const t = getTemplate('home.gas_cylinder')!;
+    const r = itemFromTemplate(t, { nextOn: '2026-12-10' }, settings);
+    expect(r.ok && r.value.schedule).toMatchObject({ rrule: 'FREQ=MONTHLY;INTERVAL=2' });
+  });
+  it('rejects an option that is not a supported rule', () => {
+    const t = getTemplate('dates.repeat')!;
+    const bad = {
+      ...t,
+      fields: t.fields.map((f) =>
+        f.key === 'often' ? { ...f, options: [{ value: 'FREQ=HOURLY', label: { en: 'x', hi: 'x' } }] } : f,
+      ),
+    };
+    expect(checkTemplate(bad, packIds)).toContain('rrule FREQ=HOURLY: rrule_unsupported');
+  });
+});

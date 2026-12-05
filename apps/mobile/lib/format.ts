@@ -37,3 +37,14 @@ export function relative(daysAway: number): string {
 export function applyAppearance(choice: 'system' | 'light' | 'dark'): void {
   Appearance.setColorScheme(choice === 'system' ? 'unspecified' : choice);
 }
+
+/** Puts stored settings into effect: on open, and after a restore brings in another phone's. */
+export function applySettings(s: {
+  currency: money.Currency;
+  appearance: 'system' | 'light' | 'dark';
+  language: 'en' | 'hi' | null;
+}): void {
+  setCurrency(s.currency);
+  applyAppearance(s.appearance);
+  if (s.language && s.language !== i18n.language) void i18n.changeLanguage(s.language);
+}

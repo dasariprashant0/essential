@@ -62,7 +62,8 @@ export default function PlanScreen() {
   const saveIncomeNow = (): string | null => {
     const parsed = money.parse(income);
     const day = Number(payDay);
-    if (!parsed.ok || parsed.value <= 0) {
+    // 0 is allowed: between jobs, the plan still tracks what goes out.
+    if (!parsed.ok || parsed.value < 0) {
       setIncomeError(t('plan.amountInvalid'));
       return null;
     }

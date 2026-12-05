@@ -1,66 +1,65 @@
 {
   "id": "health.medicine",
-  "version": 1,
+  "version": 2,
   "pack": "health",
-  "name": {
-    "en": "Medicine every day",
-    "hi": "रोज़ की दवा"
-  },
-  "keywords": {
-    "en": ["medicine", "tablet", "pill", "dose", "medication"],
-    "hi": ["दवा", "गोली", "दवाई"]
-  },
+  "name": { "en": "Medicine", "hi": "दवा" },
+  "keywords": { "en": ["medicine", "tablet", "pill", "dose", "medication"], "hi": ["दवा", "गोली", "दवाई"] },
   "fields": [
     {
       "key": "medicine",
       "type": "text",
-      "label": {
-        "en": "Medicine",
-        "hi": "दवा"
-      },
+      "label": { "en": "Medicine", "hi": "दवा" },
       "required": true,
       "placeholder": "Metformin 500"
     },
     {
       "key": "forWhom",
       "type": "text",
-      "label": {
-        "en": "For",
-        "hi": "किसके लिए"
-      },
+      "label": { "en": "For", "hi": "किसके लिए" },
       "placeholder": "Amma"
     },
     {
       "key": "at",
       "type": "time",
-      "label": {
-        "en": "Time",
-        "hi": "समय"
-      },
+      "label": { "en": "Time", "hi": "समय" },
       "required": true
     },
     {
       "key": "startOn",
       "type": "date",
-      "label": {
-        "en": "Starting",
-        "hi": "शुरू"
-      },
+      "label": { "en": "Starting", "hi": "शुरू" },
       "required": true,
       "role": "primaryDate"
     },
     {
+      "key": "often",
+      "type": "select",
+      "label": { "en": "How often", "hi": "कितनी बार" },
+      "options": [
+        {
+          "value": "FREQ=DAILY",
+          "label": { "en": "Every day", "hi": "रोज़" }
+        },
+        {
+          "value": "FREQ=DAILY;INTERVAL=2",
+          "label": { "en": "Every 2 days", "hi": "हर 2 दिन" }
+        },
+        {
+          "value": "FREQ=WEEKLY",
+          "label": { "en": "Every week", "hi": "हर हफ़्ते" }
+        }
+      ]
+    },
+    {
       "key": "endOn",
       "type": "date",
-      "label": {
-        "en": "Until (leave empty if ongoing)",
-        "hi": "कब तक (चलती रहे तो खाली छोड़ें)"
-      }
+      "label": { "en": "Until (leave empty if ongoing)", "hi": "कब तक (चलती रहे तो खाली छोड़ें)" }
     }
   ],
   "schedule": {
     "kind": "repeat",
     "rrule": "FREQ=DAILY",
+    "rruleFrom": "often",
     "startFrom": "startOn",
     "atFrom": "at",
     "untilFrom": "endOn"
@@ -69,21 +68,13 @@
     {
       "offset": {},
       "level": "nag",
-      "nagEveryMinutes": 15
+      "nagEveryMinutes": 15,
+      "nagUntil": "23:45"
     }
   ],
   "money": null,
   "action": "done",
-  "title": {
-    "en": "{medicine}",
-    "hi": "{medicine}"
-  },
-  "summary": {
-    "en": "Every day at {at}",
-    "hi": "रोज़ {at} बजे"
-  },
-  "onboarding": {
-    "chip": true,
-    "order": 35
-  }
+  "title": { "en": "{medicine}", "hi": "{medicine}" },
+  "summary": { "en": "{often} at {at}", "hi": "{often} {at} बजे" },
+  "onboarding": { "chip": true, "order": 35 }
 }

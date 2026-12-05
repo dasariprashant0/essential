@@ -1,6 +1,6 @@
 {
   "id": "home.water_purifier",
-  "version": 1,
+  "version": 2,
   "pack": "home",
   "name": { "en": "Water purifier filter", "hi": "वॉटर प्यूरीफ़ायर फ़िल्टर" },
   "keywords": { "en": ["ro", "purifier", "filter", "water"], "hi": ["आरओ", "फ़िल्टर", "पानी"] },
@@ -12,12 +12,49 @@
       "required": true,
       "role": "primaryDate"
     },
-    { "key": "technician", "type": "phone", "label": { "en": "Service number", "hi": "सर्विस नंबर" } }
+    {
+      "key": "often",
+      "type": "select",
+      "label": { "en": "How often", "hi": "कितनी बार" },
+      "options": [
+        {
+          "value": "FREQ=MONTHLY;INTERVAL=3",
+          "label": { "en": "Every 3 months", "hi": "हर 3 महीने" }
+        },
+        {
+          "value": "FREQ=MONTHLY;INTERVAL=4",
+          "label": { "en": "Every 4 months", "hi": "हर 4 महीने" }
+        },
+        {
+          "value": "FREQ=MONTHLY;INTERVAL=6",
+          "label": { "en": "Every 6 months", "hi": "हर 6 महीने" }
+        },
+        {
+          "value": "FREQ=YEARLY",
+          "label": { "en": "Every year", "hi": "हर साल" }
+        }
+      ]
+    },
+    {
+      "key": "technician",
+      "type": "phone",
+      "label": { "en": "Service number", "hi": "सर्विस नंबर" }
+    }
   ],
-  "schedule": { "kind": "repeat", "rrule": "FREQ=MONTHLY;INTERVAL=3", "startFrom": "nextChange" },
-  "alerts": [{ "offset": { "days": -3 }, "level": "notify" }],
+  "schedule": {
+    "kind": "repeat",
+    "rrule": "FREQ=MONTHLY;INTERVAL=3",
+    "rruleFrom": "often",
+    "startFrom": "nextChange"
+  },
+  "alerts": [
+    {
+      "offset": { "days": -3 },
+      "level": "notify"
+    }
+  ],
   "money": null,
   "action": "done",
   "title": { "en": "Water purifier filter", "hi": "वॉटर प्यूरीफ़ायर फ़िल्टर" },
-  "summary": { "en": "Every 3 months", "hi": "हर 3 महीने" }
+  "summary": { "en": "{often}", "hi": "{often}" }
 }

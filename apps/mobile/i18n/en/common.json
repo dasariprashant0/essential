@@ -16,7 +16,9 @@
     "quickAdd": "Type it",
     "moneyThisMonth": "Money this month",
     "stillDue": "{{amount}} still due",
-    "planLeft": "{{amount}} left in your plan"
+    "planLeft": "{{amount}} left in your plan",
+    "more_one": "1 more missed",
+    "more_other": "{{count}} more missed"
   },
   "things": {
     "empty": "Nothing tracked yet.",
@@ -31,7 +33,8 @@
     "dueCount_one": "{{count}} due",
     "dueCount_other": "{{count}} due",
     "nothingThisDay": "Nothing due this day.",
-    "all": "All"
+    "all": "All",
+    "noResults": "Nothing matches. Try another word or clear the filter."
   },
   "notFound": {
     "title": "This screen doesn't exist.",
@@ -111,7 +114,9 @@
     "youPay": "You pay {{amount}}",
     "youGet": "You get {{amount}}",
     "alarmFailedTitle": "Alarm not set",
-    "alarmFailedBody": "The item is saved, but Android didn't take the alarm. Open You → Alarm check."
+    "alarmFailedBody": "The item is saved, but Android didn't take the alarm. Open You → Alarm check.",
+    "saveFailed": "Couldn't save",
+    "passed": "This date has already passed, so there is nothing to remind you about. Pick a later date."
   },
   "level": {
     "quiet": "Quiet",
@@ -152,7 +157,11 @@
     "notes": "Note",
     "markDay": "Mark another day",
     "paidSalary": "Paid salary",
-    "gaveAdvance": "Gave an advance"
+    "gaveAdvance": "Gave an advance",
+    "paidSome": "Paid part of it, still due",
+    "salaryFor": "Which month is this for?",
+    "thisMonth": "This month",
+    "lastMonth": "Last month"
   },
   "onboarding": {
     "start": "Get started",
@@ -186,6 +195,7 @@
     "amount": "Amount",
     "note": "Note (optional)",
     "partPaidTitle": "How much did you pay back?",
-    "advanceTitle": "How much advance?"
+    "advanceTitle": "How much advance?",
+    "tooMuch": "That is more than the {{amount}} still owed"
   }
 }

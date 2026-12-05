@@ -58,6 +58,14 @@ import healthPetVaccine from './data/health.pet_vaccine.json';
 import homeWarranty from './data/home.warranty.json';
 import billsMembership from './data/bills.membership.json';
 import billsSchoolFees from './data/bills.school_fees.json';
+import datesRepeat from './data/dates.repeat.json';
+import billsOther from './data/bills.other.json';
+import billsRentReceived from './data/bills.rent_received.json';
+import billsRecurringDeposit from './data/bills.recurring_deposit.json';
+import taxGstReturn from './data/tax.gst_return.json';
+import taxPpfDeposit from './data/tax.ppf_deposit.json';
+import documentsLifeCertificate from './data/documents.life_certificate.json';
+import datesFestival from './data/dates.festival.json';
 import packsJson from './packs.json';
 import { packSchema, templateSchema, type Pack } from './schema';
 
@@ -77,6 +85,14 @@ export const templates: readonly Template[] = [
   billsSchoolFees,
   datesAlarm,
   datesReminder,
+  datesRepeat,
+  billsOther,
+  billsRentReceived,
+  billsRecurringDeposit,
+  taxGstReturn,
+  taxPpfDeposit,
+  documentsLifeCertificate,
+  datesFestival,
   datesBirthday,
   datesCountdown,
   datesAnniversary,

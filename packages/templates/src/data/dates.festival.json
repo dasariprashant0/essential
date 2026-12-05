@@ -1,0 +1,45 @@
+{
+  "id": "dates.festival",
+  "version": 1,
+  "pack": "dates",
+  "name": { "en": "Festival or occasion", "hi": "त्योहार या मौक़ा" },
+  "keywords": {
+    "en": ["festival", "diwali", "eid", "christmas", "holi", "puja", "ramadan", "occasion"],
+    "hi": ["त्योहार", "दिवाली", "ईद", "होली", "पूजा"]
+  },
+  "fields": [
+    {
+      "key": "name",
+      "type": "text",
+      "label": { "en": "Which", "hi": "कौन सा" },
+      "required": true,
+      "placeholder": "Diwali"
+    },
+    {
+      "key": "on",
+      "type": "date",
+      "label": { "en": "Date this year", "hi": "इस साल की तारीख़" },
+      "required": true,
+      "role": "primaryDate"
+    }
+  ],
+  "schedule": { "kind": "once", "from": "on" },
+  "alerts": [
+    {
+      "offset": { "days": -14 },
+      "level": "notify"
+    },
+    {
+      "offset": { "days": -3 },
+      "level": "notify"
+    },
+    {
+      "offset": {},
+      "level": "notify"
+    }
+  ],
+  "money": null,
+  "action": "none",
+  "title": { "en": "{name}", "hi": "{name}" },
+  "summary": { "en": "{on:date}", "hi": "{on:date}" }
+}

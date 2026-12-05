@@ -53,6 +53,8 @@ const STOP = setOf(`
   wala wali wale laga lagao lagana bhi aur h jana jaana jaane mera meri mere wapas paise paisa rupee
   को का की के है हैं से तक पर में देना दो करना करो याद दिलाना दिला वाला वाली वाले लगा लगाना दें दीजिए और
   मेरा मेरी मेरे भी हो होगा होगी खत्म ना था थी पैसे जाना है।
+  month months week weeks day days daily weekly year years mahina mahine hafta hafte din saal roz
+  महीना महीने हफ़्ता हफ़्ते दिन साल रोज़
 `);
 /** Words that describe the thing and stay in the label even when a template matched on them. */
 const DESCRIPTIVE = setOf('car bike scooty scooter activa कार बाइक स्कूटी स्कूटर');
@@ -135,6 +137,8 @@ export function parseQuickAdd(phrase: string, ctx: QuickAddContext): QuickAddRes
     dateValue = ctx.today;
     dateConfidence = 0.9;
   }
+  // "aaj raat 12 baje", "tonight at 1": the night of that day, which is the next calendar date.
+  if (dateValue && time?.afterMidnight) dateValue = addDays(dateValue, 1);
   if (!dateValue && time && template && template.fields.some((f) => f.role === 'primaryDate')) {
     const ahead = ctx.now ? timeToMinutes(time.time) > timeToMinutes(ctx.now) : true;
     dateValue = ahead ? ctx.today : addDays(ctx.today, 1);

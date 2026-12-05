@@ -45,6 +45,20 @@ object Scheduler {
     pi.cancel()
   }
 
+  /** Whether the OS still holds the alarm. False after a force stop, which clears every pending intent. */
+  fun isBooked(context: Context, requestCode: Int): Boolean =
+    PendingIntent.getBroadcast(
+      context,
+      requestCode,
+      fireIntentRaw(context, requestCode),
+      PendingIntent.FLAG_NO_CREATE or PendingIntent.FLAG_IMMUTABLE,
+    ) != null
+
+  private fun fireIntentRaw(context: Context, requestCode: Int): Intent =
+    Intent(context, AlarmReceiver::class.java)
+      .setAction(AlarmReceiver.ACTION_FIRE)
+      .putExtra(AlarmReceiver.EXTRA_CODE, requestCode)
+
   private fun fireIntent(context: Context, requestCode: Int): PendingIntent {
     val intent = Intent(context, AlarmReceiver::class.java)
       .setAction(AlarmReceiver.ACTION_FIRE)

@@ -30,7 +30,13 @@ export function checkTemplate(t: Template, packIds: ReadonlySet<string>): string
   const s = t.schedule;
   if (s.kind === 'once') refs.push([s.from, ['date']], [s.atFrom, ['time']]);
   if (s.kind === 'expiry') refs.push([s.from, ['date']]);
-  if (s.kind === 'repeat') refs.push([s.startFrom, ['date']], [s.untilFrom, ['date']], [s.atFrom, ['time']]);
+  if (s.kind === 'repeat')
+    refs.push(
+      [s.startFrom, ['date']],
+      [s.untilFrom, ['date']],
+      [s.atFrom, ['time']],
+      [s.rruleFrom, ['select']],
+    );
   if (s.kind === 'daily_service') refs.push([s.atFrom, ['time']]);
   if (t.money) refs.push([t.money.from, ['money']]);
   for (const [key, types] of refs) {
@@ -45,6 +51,10 @@ export function checkTemplate(t: Template, packIds: ReadonlySet<string>): string
   if (s.kind === 'repeat') {
     const r = parseRRule(s.rrule);
     if (!r.ok) problems.push(`rrule ${s.rrule}: ${r.error}`);
+    for (const o of (s.rruleFrom && fields.get(s.rruleFrom)?.options) || []) {
+      const ro = parseRRule(o.value);
+      if (!ro.ok) problems.push(`rrule ${o.value}: ${ro.error}`);
+    }
   }
   if ((t.action === 'checkin') !== (t.checkin !== undefined))
     problems.push('checkin options go with the checkin action');

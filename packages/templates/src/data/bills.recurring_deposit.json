@@ -1,0 +1,57 @@
+{
+  "id": "bills.recurring_deposit",
+  "version": 1,
+  "pack": "bills",
+  "name": { "en": "Recurring deposit or chit fund", "hi": "आरडी या चिट फ़ंड" },
+  "keywords": {
+    "en": ["rd", "recurring deposit", "chit", "chit fund", "kitty", "committee", "post office"],
+    "hi": ["आरडी", "चिट", "कमेटी", "किटी"]
+  },
+  "fields": [
+    {
+      "key": "name",
+      "type": "text",
+      "label": { "en": "Which", "hi": "कौन सा" },
+      "required": true,
+      "placeholder": "Post office RD"
+    },
+    {
+      "key": "firstDue",
+      "type": "date",
+      "label": { "en": "Next instalment", "hi": "अगली किस्त" },
+      "required": true,
+      "role": "primaryDate"
+    },
+    {
+      "key": "amount",
+      "type": "money",
+      "label": { "en": "Instalment", "hi": "किस्त" },
+      "role": "amount"
+    },
+    {
+      "key": "maturesOn",
+      "type": "date",
+      "label": { "en": "Last instalment", "hi": "आख़िरी किस्त" }
+    }
+  ],
+  "schedule": {
+    "kind": "repeat",
+    "rrule": "FREQ=MONTHLY",
+    "startFrom": "firstDue",
+    "untilFrom": "maturesOn"
+  },
+  "alerts": [
+    {
+      "offset": { "days": -2 },
+      "level": "notify"
+    },
+    {
+      "offset": {},
+      "level": "nag"
+    }
+  ],
+  "money": { "direction": "pay", "from": "amount" },
+  "action": "paid",
+  "title": { "en": "{name}", "hi": "{name}" },
+  "summary": { "en": "{amount:money} every month", "hi": "हर महीने {amount:money}" }
+}

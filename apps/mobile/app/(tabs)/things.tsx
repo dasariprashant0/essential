@@ -30,13 +30,18 @@ export default function ThingsScreen() {
 
   const shown = useMemo(() => {
     const q = query.trim().toLowerCase();
-    const inPack = pack ? items.filter((i) => getTemplate(i.templateId)?.pack === pack) : items;
+    // A filter whose chip has gone (its last item deleted) would hide everything with no way back.
+    const activePack = pack && usedPacks.some((p) => p.id === pack) ? pack : null;
+    const inPack = activePack ? items.filter((i) => getTemplate(i.templateId)?.pack === activePack) : items;
     if (!q) return inPack;
     return inPack.filter((i) => {
       const template = getTemplate(i.templateId);
-      return [i.title, template?.name.en, template?.name.hi].some((s) => s?.toLowerCase().includes(q));
+      const values = Object.values(i.fields).flatMap((v) => (Array.isArray(v) ? v : [v]));
+      return [i.title, i.notes, template?.name.en, template?.name.hi, ...values].some(
+        (s) => typeof s === 'string' && s.toLowerCase().includes(q),
+      );
     });
-  }, [items, query, pack]);
+  }, [items, query, pack, usedPacks]);
 
   return (
     <Screen
@@ -54,7 +59,9 @@ export default function ThingsScreen() {
           onChange={setView}
         />
       ) : null}
-      {view === 'month' && items.length > 0 ? <MonthView items={items} today={today} /> : null}
+      {view === 'month' && items.length > 0 ? (
+        <MonthView items={items.filter((i) => i.status === 'active')} today={today} />
+      ) : null}
       {view === 'list' && items.length > 0 ? (
         <Field label={t('common.search')} value={query} onChangeText={setQuery} returnKeyType="search" />
       ) : null}
@@ -75,7 +82,7 @@ export default function ThingsScreen() {
         {shown.map((item) => {
           const template = getTemplate(item.templateId);
           const summary = template?.summary
-            ? fillPlaceholders(template.summary[lang], item.fields, lang)
+            ? fillPlaceholders(template.summary[lang], item.fields, lang, template.fields)
             : '';
           return (
             <Row
@@ -96,6 +103,9 @@ export default function ThingsScreen() {
         })}
       </View>
       {items.length === 0 ? <Text color="muted">{t('things.empty')}</Text> : null}
+      {view === 'list' && items.length > 0 && shown.length === 0 ? (
+        <Text color="muted">{t('things.noResults')}</Text>
+      ) : null}
     </Screen>
   );
 }

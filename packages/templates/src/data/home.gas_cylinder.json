@@ -1,6 +1,6 @@
 {
   "id": "home.gas_cylinder",
-  "version": 1,
+  "version": 2,
   "pack": "home",
   "name": { "en": "Gas cylinder booking", "hi": "गैस सिलेंडर बुकिंग" },
   "keywords": {
@@ -15,7 +15,34 @@
       "required": true,
       "role": "primaryDate"
     },
-    { "key": "distributor", "type": "phone", "label": { "en": "Gas agency number", "hi": "गैस एजेंसी नंबर" } },
+    {
+      "key": "often",
+      "type": "select",
+      "label": { "en": "How often", "hi": "कितनी बार" },
+      "options": [
+        {
+          "value": "FREQ=MONTHLY",
+          "label": { "en": "Every month", "hi": "हर महीने" }
+        },
+        {
+          "value": "FREQ=MONTHLY;INTERVAL=2",
+          "label": { "en": "Every 2 months", "hi": "हर 2 महीने" }
+        },
+        {
+          "value": "FREQ=MONTHLY;INTERVAL=3",
+          "label": { "en": "Every 3 months", "hi": "हर 3 महीने" }
+        },
+        {
+          "value": "FREQ=MONTHLY;INTERVAL=4",
+          "label": { "en": "Every 4 months", "hi": "हर 4 महीने" }
+        }
+      ]
+    },
+    {
+      "key": "distributor",
+      "type": "phone",
+      "label": { "en": "Gas agency number", "hi": "गैस एजेंसी नंबर" }
+    },
     {
       "key": "consumerNo",
       "type": "text",
@@ -23,10 +50,20 @@
       "role": "reference"
     }
   ],
-  "schedule": { "kind": "repeat", "rrule": "FREQ=MONTHLY;INTERVAL=2", "startFrom": "nextOn" },
-  "alerts": [{ "offset": {}, "level": "notify" }],
+  "schedule": {
+    "kind": "repeat",
+    "rrule": "FREQ=MONTHLY;INTERVAL=2",
+    "rruleFrom": "often",
+    "startFrom": "nextOn"
+  },
+  "alerts": [
+    {
+      "offset": {},
+      "level": "notify"
+    }
+  ],
   "money": null,
   "action": "done",
   "title": { "en": "Book gas cylinder", "hi": "गैस सिलेंडर बुक करें" },
-  "summary": { "en": "Every 2 months", "hi": "हर 2 महीने" }
+  "summary": { "en": "{often}", "hi": "{often}" }
 }

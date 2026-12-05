@@ -25,7 +25,8 @@
     "overdue": "{{date}} को लौटाना था",
     "noDate": "कोई तारीख़ नहीं",
     "part": "{{amount}} में से {{settled}} वापस",
-    "someone": "कोई"
+    "someone": "कोई",
+    "partPaid": "{{amount}} में से {{settled}} लौटाए"
   },
   "help": {
     "salary": "{{came}} दिन आए · {{leaves}} छुट्टी · {{advance}} एडवांस",
@@ -121,6 +122,7 @@
     "goalReached": "{{target}} का लक्ष्य पूरा",
     "saveToSavings": "बचत में जोड़ें",
     "removeExpense": "यह खर्च हटाएं?",
-    "spentThisMonth": "इस महीने"
+    "spentThisMonth": "इस महीने",
+    "goalLate": "{{amount}} बाकी; तारीख {{date}} निकल गई"
   }
 }

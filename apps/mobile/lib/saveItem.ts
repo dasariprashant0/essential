@@ -5,12 +5,14 @@ import type { ItemDraft, Template } from '@munshi/core';
 import {
   createItem,
   insertRow,
+  people,
   updateItem,
   updateRow,
   type Db,
   type Item,
   type WriteContext,
 } from '@munshi/db';
+import { and, eq, isNull, sql } from 'drizzle-orm';
 import { Alert } from 'react-native';
 
 import i18n from '@/i18n';
@@ -35,9 +37,18 @@ export async function saveItem(
       return typeof v === 'string' && v ? v : null;
     };
     const details = { phone: contact('phone'), upiId: contact('upi_id') };
-    if (existing?.personId && existing.fields[personField.key] === personName) {
-      draft.personId = existing.personId;
-      updateRow(db, ctx, 'people', existing.personId, details);
+    // Editing renames the same person; a new item reuses someone already known by that name.
+    const known = existing?.personId
+      ? existing.personId
+      : db
+          .select({ id: people.id })
+          .from(people)
+          .where(and(isNull(people.deletedAt), sql`lower(${people.name}) = lower(${personName})`))
+          .get()?.id;
+    if (known) {
+      draft.personId = known;
+      const keep = Object.fromEntries(Object.entries(details).filter(([, v]) => v !== null));
+      updateRow(db, ctx, 'people', known, { name: personName, ...(existing ? details : keep) });
     } else {
       const person = insertRow(db, ctx, 'people', {
         name: personName,
@@ -48,6 +59,18 @@ export async function saveItem(
       draft.personId = person.id;
     }
   }
+  if (existing) {
+    // The form rebuilds the schedule. Keep the original start where no field sets it (home help,
+    // monthly items without a date field) and keep the item's home time zone.
+    const s = template.schedule;
+    const old = existing.schedule;
+    const keepStart = s.kind === 'daily_service' || (s.kind === 'repeat' && !s.startFrom);
+    draft.schedule = {
+      ...draft.schedule,
+      tz: old.tz,
+      ...(keepStart && 'start' in old && old.start ? { start: old.start } : {}),
+    } as typeof draft.schedule;
+  }
   const note = notes === undefined ? undefined : notes?.trim() || null;
   const item = existing
     ? updateItem(db, ctx, existing.id, {
@@ -56,6 +79,8 @@ export async function saveItem(
         schedule: draft.schedule,
         amountPaise: draft.amountPaise,
         personId: draft.personId,
+        templateVersion: draft.templateVersion,
+        alertRules: draft.alertRules,
         ...(note !== undefined ? { notes: note } : {}),
       })
     : createItem(db, ctx, { ...draft, ...(note ? { notes: note } : {}) });

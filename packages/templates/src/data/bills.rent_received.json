@@ -1,0 +1,77 @@
+{
+  "id": "bills.rent_received",
+  "version": 1,
+  "pack": "bills",
+  "name": { "en": "Rent or money I receive", "hi": "किराया या मिलने वाला पैसा" },
+  "keywords": {
+    "en": ["tenant", "rent received", "landlord", "income", "tuition fees received", "collect"],
+    "hi": ["किरायेदार", "किराया मिला", "आमदनी"]
+  },
+  "fields": [
+    {
+      "key": "person",
+      "type": "person",
+      "label": { "en": "From whom", "hi": "किससे" },
+      "required": true,
+      "role": "counterparty"
+    },
+    {
+      "key": "firstDue",
+      "type": "date",
+      "label": { "en": "Next due date", "hi": "अगली देय तिथि" },
+      "required": true,
+      "role": "primaryDate"
+    },
+    {
+      "key": "often",
+      "type": "select",
+      "label": { "en": "How often", "hi": "कितनी बार" },
+      "options": [
+        {
+          "value": "FREQ=WEEKLY",
+          "label": { "en": "Every week", "hi": "हर हफ़्ते" }
+        },
+        {
+          "value": "FREQ=MONTHLY",
+          "label": { "en": "Every month", "hi": "हर महीने" }
+        },
+        {
+          "value": "FREQ=MONTHLY;INTERVAL=3",
+          "label": { "en": "Every 3 months", "hi": "हर 3 महीने" }
+        },
+        {
+          "value": "FREQ=YEARLY",
+          "label": { "en": "Every year", "hi": "हर साल" }
+        }
+      ]
+    },
+    {
+      "key": "amount",
+      "type": "money",
+      "label": { "en": "Amount", "hi": "राशि" },
+      "required": true,
+      "role": "amount"
+    },
+    {
+      "key": "phone",
+      "type": "phone",
+      "label": { "en": "Their WhatsApp number", "hi": "उनका व्हाट्सऐप नंबर" },
+      "placeholder": "98765 43210"
+    }
+  ],
+  "schedule": { "kind": "repeat", "rrule": "FREQ=MONTHLY", "rruleFrom": "often", "startFrom": "firstDue" },
+  "alerts": [
+    {
+      "offset": {},
+      "level": "notify"
+    },
+    {
+      "offset": { "days": 3 },
+      "level": "notify"
+    }
+  ],
+  "money": { "direction": "receive", "from": "amount" },
+  "action": "paid",
+  "title": { "en": "{person} · {amount:money}", "hi": "{person} · {amount:money}" },
+  "summary": { "en": "{often}", "hi": "{often}" }
+}

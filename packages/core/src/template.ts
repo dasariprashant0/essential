@@ -38,7 +38,17 @@ export type TemplateField = {
 /** A template's default schedule. `*From` values name a field whose value fills that part. */
 export type TemplateSchedule =
   | { kind: 'once'; from: string; atFrom?: string; at?: LocalTime }
-  | { kind: 'repeat'; rrule: string; startFrom?: string; at?: LocalTime; atFrom?: string; untilFrom?: string }
+  | {
+      kind: 'repeat';
+      /** Default rule, used when `rruleFrom` is absent or left empty. */
+      rrule: string;
+      /** A select field whose option values are rrules, so the user picks how often. */
+      rruleFrom?: string;
+      startFrom?: string;
+      at?: LocalTime;
+      atFrom?: string;
+      untilFrom?: string;
+    }
   | { kind: 'expiry'; from: string; renewEveryMonths?: number }
   | { kind: 'daily_service'; days: Weekday[]; at?: LocalTime; atFrom?: string };
 

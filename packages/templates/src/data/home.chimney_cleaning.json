@@ -1,6 +1,6 @@
 {
   "id": "home.chimney_cleaning",
-  "version": 1,
+  "version": 2,
   "pack": "home",
   "name": { "en": "Chimney cleaning", "hi": "चिमनी की सफ़ाई" },
   "keywords": { "en": ["chimney", "kitchen", "cleaning", "filter"], "hi": ["चिमनी", "रसोई", "सफ़ाई"] },
@@ -12,12 +12,45 @@
       "required": true,
       "role": "primaryDate"
     },
-    { "key": "technician", "type": "phone", "label": { "en": "Service number", "hi": "सर्विस नंबर" } }
+    {
+      "key": "often",
+      "type": "select",
+      "label": { "en": "How often", "hi": "कितनी बार" },
+      "options": [
+        {
+          "value": "FREQ=MONTHLY;INTERVAL=3",
+          "label": { "en": "Every 3 months", "hi": "हर 3 महीने" }
+        },
+        {
+          "value": "FREQ=MONTHLY;INTERVAL=6",
+          "label": { "en": "Every 6 months", "hi": "हर 6 महीने" }
+        },
+        {
+          "value": "FREQ=YEARLY",
+          "label": { "en": "Every year", "hi": "हर साल" }
+        }
+      ]
+    },
+    {
+      "key": "technician",
+      "type": "phone",
+      "label": { "en": "Service number", "hi": "सर्विस नंबर" }
+    }
   ],
-  "schedule": { "kind": "repeat", "rrule": "FREQ=MONTHLY;INTERVAL=6", "startFrom": "nextOn" },
-  "alerts": [{ "offset": { "days": -3 }, "level": "notify" }],
+  "schedule": {
+    "kind": "repeat",
+    "rrule": "FREQ=MONTHLY;INTERVAL=6",
+    "rruleFrom": "often",
+    "startFrom": "nextOn"
+  },
+  "alerts": [
+    {
+      "offset": { "days": -3 },
+      "level": "notify"
+    }
+  ],
   "money": null,
   "action": "done",
   "title": { "en": "Chimney cleaning", "hi": "चिमनी की सफ़ाई" },
-  "summary": { "en": "Every 6 months", "hi": "हर 6 महीने" }
+  "summary": { "en": "{often}", "hi": "{often}" }
 }

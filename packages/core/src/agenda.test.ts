@@ -30,4 +30,16 @@ describe('agenda', () => {
     expect(a.today.map((e) => e.item.id)).toEqual(['flight']);
     expect(a.upcoming.map((e) => e.item.id)).toEqual(['puc', 'rent', 'later']);
   });
+
+  it('folds missed days of one item into a single overdue row', () => {
+    const pill = item('pill', { kind: 'repeat', rrule: 'FREQ=DAILY', start: '2026-11-25', at: '09:00', tz });
+    const a = agenda([pill], new Set(['pill:2026-11-27']), '2026-12-02');
+    expect(a.overdue.map((e) => [e.occurrence.on, e.more])).toEqual([['2026-11-25', 5]]);
+  });
+
+  it('never shows a past birthday as overdue', () => {
+    const bday = item('bday', { kind: 'repeat', rrule: 'FREQ=YEARLY', start: '1990-11-30', tz });
+    const a = agenda([bday], new Set(), '2026-12-02', { pastIsHistory: (i) => i.id === 'bday' });
+    expect(a.overdue).toEqual([]);
+  });
 });

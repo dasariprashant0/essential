@@ -70,9 +70,11 @@ export function PlanCard({ month }: { month: Month }) {
                 goal.remainingPaise === 0
                   ? t('plan.goalReached', { target: rupees(p.targetPaise!) })
                   : `${t('plan.goalSaved', { saved: rupees(goal.savedPaise), target: rupees(p.targetPaise!), percent: goal.percent })}${
-                      p.targetOn
-                        ? ` · ${t('plan.goalPerMonth', { amount: rupees(goal.perMonthPaise), date: date(p.targetOn) })}`
-                        : ''
+                      !p.targetOn
+                        ? ''
+                        : goal.monthsLeft === 0
+                          ? ` · ${t('plan.goalLate', { amount: rupees(goal.remainingPaise), date: date(p.targetOn) })}`
+                          : ` · ${t('plan.goalPerMonth', { amount: rupees(goal.perMonthPaise), date: date(p.targetOn) })}`
                     }`
               }
               metaColor={goal.remainingPaise === 0 ? 'ok' : 'muted'}

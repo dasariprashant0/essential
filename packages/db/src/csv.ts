@@ -8,7 +8,9 @@ import type { Db } from './client';
 import { budgetParts, items, logEntries } from './schema';
 
 const cell = (v: string | number | null | undefined): string => {
-  const s = v == null ? '' : String(v);
+  const raw = v == null ? '' : String(v);
+  // A title like "=HYPERLINK(...)" would run as a formula in Sheets or Excel; numbers stay as they are.
+  const s = /^[=+\-@\t\r]/.test(raw) && !/^-?\d+(\.\d+)?$/.test(raw) ? `'${raw}` : raw;
   return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 };
 

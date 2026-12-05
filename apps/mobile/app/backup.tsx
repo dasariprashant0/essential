@@ -41,10 +41,14 @@ export default function BackupScreen() {
           text: t('backup.restoreConfirm'),
           style: 'destructive',
           onPress: () =>
-            void picked.restore().then((n) => {
-              setStatus(t('backup.restored', { count: n }));
-              router.replace('/');
-            }),
+            void picked.restore().then(
+              (n) => {
+                setStatus(t('backup.restored', { count: n }));
+                router.replace('/');
+              },
+              // The restore runs in one transaction, so a bad file leaves the phone's data as it was.
+              () => setStatus(t('backup.error.unreadable')),
+            ),
         },
       ],
     );

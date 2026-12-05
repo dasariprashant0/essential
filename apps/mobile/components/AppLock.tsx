@@ -38,9 +38,16 @@ export function AppLockGate({ children }: { children: ReactNode }) {
   const leftAt = useRef<number | null>(null);
 
   const unlock = useCallback(async () => {
+    // The phone's screen lock was removed (or this is a restored copy on a phone without one): nothing
+    // can unlock, and the lock protects nothing, so turn it off rather than lock the user out.
+    if ((await LocalAuthentication.getEnrolledLevelAsync()) === LocalAuthentication.SecurityLevel.NONE) {
+      setKv(db, KEY, false);
+      setLocked(false);
+      return;
+    }
     const result = await LocalAuthentication.authenticateAsync({ promptMessage: t('lock.prompt') });
     if (result.success) setLocked(false);
-  }, [t]);
+  }, [db, t]);
 
   // Only on mount: later prompts come from the AppState listener or the button.
   const asked = useRef(false);

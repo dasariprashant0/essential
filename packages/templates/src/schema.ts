@@ -43,6 +43,7 @@ const schedule = z.discriminatedUnion('kind', [
     .object({
       kind: z.literal('repeat'),
       rrule: z.string().min(1),
+      rruleFrom: fieldKey.optional(),
       startFrom: fieldKey.optional(),
       at: time.optional(),
       atFrom: fieldKey.optional(),

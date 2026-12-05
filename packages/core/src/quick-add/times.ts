@@ -5,7 +5,14 @@ import { minutesToTime, type LocalTime } from '../local-date';
 import { isDateWord } from './dates';
 import { intOf, setOf, type Token } from './text';
 
-export type TimeMention = { time: LocalTime; from: number; to: number; confidence: number };
+export type TimeMention = {
+  time: LocalTime;
+  from: number;
+  to: number;
+  confidence: number;
+  /** "raat 12", "midnight", "raat 2 baje": past midnight, so it belongs to the next calendar day. */
+  afterMidnight?: boolean;
+};
 
 type Period = 'am' | 'pm' | 'afternoon' | 'evening' | 'night';
 
@@ -109,7 +116,10 @@ export function findTime(
   ): TimeMention | undefined => {
     const hour = to24(h, period, wake);
     if (hour === undefined || hour > 23) return undefined;
-    return { time: minutesToTime((hour % 24) * 60 + m), from, to, confidence };
+    const time = minutesToTime((hour % 24) * 60 + m);
+    return period === 'night' && hour < 6
+      ? { time, from, to, confidence, afterMidnight: true }
+      : { time, from, to, confidence };
   };
 
   /** A period after the clock: "7 baje subah", "7 in the morning", "7 morning". */
@@ -132,7 +142,7 @@ export function findTime(
     }
 
     if (NOON.has(w)) return { time: '12:00', from: i, to: i, confidence: 0.9 };
-    if (MIDNIGHT.has(w)) return { time: '00:00', from: i, to: i, confidence: 0.9 };
+    if (MIDNIGHT.has(w)) return { time: '00:00', from: i, to: i, confidence: 0.9, afterMidnight: true };
 
     // subah 7 baje, raat ko 10, shaam 6:30
     const p = periodOf(w);

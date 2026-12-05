@@ -64,7 +64,8 @@ function checkField(field: TemplateField, value: FieldValue | undefined): string
     case 'time':
       return typeof value === 'string' && isLocalTime(value) ? null : 'expected HH:mm';
     case 'money':
-      return typeof value === 'number' && Number.isSafeInteger(value) ? null : 'expected integer paise';
+      if (typeof value !== 'number' || !Number.isSafeInteger(value)) return 'expected integer paise';
+      return value < 0 ? 'negative amount' : null;
     case 'number':
     case 'odometer':
       return typeof value === 'number' && Number.isFinite(value) ? null : 'expected a number';
@@ -87,11 +88,18 @@ export function formatDate(date: LocalDate, locale: Locale): string {
 }
 
 /** Fills `{key}`, `{key:date}` and `{key:money}` from field values. Unknown or empty keys become "". */
-export function fillPlaceholders(text: string, values: Record<string, FieldValue>, locale: Locale): string {
+export function fillPlaceholders(
+  text: string,
+  values: Record<string, FieldValue>,
+  locale: Locale,
+  fields?: readonly TemplateField[],
+): string {
   return text
     .replace(/\{(\w+)(?::(date|money))?\}/g, (_, key: string, kind?: string) => {
       const v = values[key];
       if (v === undefined || v === null || v === '') return '';
+      const option = fields?.find((f) => f.key === key)?.options?.find((o) => o.value === v);
+      if (option) return option.label[locale];
       if (kind === 'date' && typeof v === 'string' && isLocalDate(v)) return formatDate(v, locale);
       if (kind === 'money' && typeof v === 'number')
         return formatMoney(v as Paise, locale === 'hi' ? 'hi-IN' : 'en-IN');
@@ -128,7 +136,7 @@ function resolveSchedule(
       const until = str(values, s.untilFrom);
       const base = {
         kind: 'repeat' as const,
-        rrule: s.rrule,
+        rrule: str(values, s.rruleFrom) ?? s.rrule,
         start: str(values, s.startFrom) ?? settings.today,
         tz,
       };
@@ -170,7 +178,7 @@ export function itemFromTemplate(
     templateId: template.id,
     templateVersion: template.version,
     title:
-      fillPlaceholders(template.title[settings.locale], clean, settings.locale) ||
+      fillPlaceholders(template.title[settings.locale], clean, settings.locale, template.fields) ||
       template.name[settings.locale],
     fields: clean,
     schedule: schedule.value,

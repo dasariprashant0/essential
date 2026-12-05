@@ -4,9 +4,9 @@
 import { instantToLocal, itemFromTemplate, parseQuickAdd, type FieldValue } from '@munshi/core';
 import { getTemplate, templates } from '@munshi/templates';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
+import { Alert, View } from 'react-native';
 
 import { Screen } from '@/components/Screen';
 import { useDb } from '@/db';
@@ -30,6 +30,7 @@ export default function QuickAdd() {
   const local = instantToLocal(now, tz);
   const [phrase, setPhrase] = useState(initial ?? '');
   const [saving, setSaving] = useState(false);
+  const inFlight = useRef(false);
 
   const result = useMemo(
     () =>
@@ -45,7 +46,7 @@ export default function QuickAdd() {
 
   const openForm = () => {
     if (!template || !result) {
-      router.replace('/add');
+      router.replace({ pathname: '/add', params: { q: phrase.trim() } });
       return;
     }
     router.push({
@@ -56,11 +57,16 @@ export default function QuickAdd() {
 
   const save = async () => {
     if (!template || !draft) return openForm();
+    if (inFlight.current) return;
+    inFlight.current = true;
     setSaving(true);
     try {
       const item = await saveItem(db, ctx, template, draft);
       router.dismissTo(`/item/${item.id}`);
+    } catch (e) {
+      Alert.alert(t('form.saveFailed'), String(e));
     } finally {
+      inFlight.current = false;
       setSaving(false);
     }
   };
@@ -143,7 +149,11 @@ export default function QuickAdd() {
         </View>
       ) : null}
 
-      <Button variant="ghost" label={t('quick.pickTemplate')} onPress={() => router.replace('/add')} />
+      <Button
+        variant="ghost"
+        label={t('quick.pickTemplate')}
+        onPress={() => router.replace({ pathname: '/add', params: { q: phrase.trim() } })}
+      />
     </Screen>
   );
 }
