@@ -134,8 +134,10 @@ export function nextNag(
   const next = firstFire + steps * every;
   const firedDay = instantToLocal(firstFire, tz).date;
   const local = instantToLocal(next, tz);
-  if (diffDays(local.date, firedDay) !== 0 || timeToMinutes(local.time) > timeToMinutes(until))
-    return undefined;
+  // Something first due near or after the cut-off (a 21:30 medicine) still gets two repeats, within the day.
+  const firstMinutes = timeToMinutes(instantToLocal(firstFire, tz).time);
+  const cutoff = Math.min(23 * 60 + 59, Math.max(timeToMinutes(until), firstMinutes + (2 * every) / MINUTE));
+  if (diffDays(local.date, firedDay) !== 0 || timeToMinutes(local.time) > cutoff) return undefined;
   return {
     key: alertKey(itemId, occurrenceOn, ruleIndex, nag + steps),
     itemId,

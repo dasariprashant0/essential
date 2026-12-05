@@ -119,9 +119,16 @@ export default function Onboarding() {
                 title={tpl.name[lang]}
                 trailing={done ? t('onboarding.added') : t('onboarding.fill')}
                 trailingColor={done ? 'ok' : 'accent'}
-                onPress={() =>
-                  router.push({ pathname: '/add/[templateId]', params: { templateId: id, back: '1' } })
-                }
+                onPress={() => {
+                  // Already added: open it to check or edit, instead of a blank form that adds a second.
+                  const existing = items.find((i) => i.templateId === id && !i.deletedAt);
+                  router.push({
+                    pathname: '/add/[templateId]',
+                    params: existing
+                      ? { templateId: id, itemId: existing.id, back: '1' }
+                      : { templateId: id, back: '1' },
+                  });
+                }}
               />
             );
           })}

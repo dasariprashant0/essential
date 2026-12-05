@@ -7,6 +7,7 @@ import {
   applyAlarmEvents,
   moveTimeZone,
   runPlanner,
+  type PlannerOptions,
   type Db,
   type NewRow,
   type WriteContext,
@@ -31,17 +32,16 @@ function fail(where: string) {
 }
 
 /** Runs the planner. Calls are queued so two runs never diff against the same OS state. */
+/** Notification words in the app language, for planned alerts and nag repeats alike. */
+const alertText: NonNullable<PlannerOptions['text']> = (item, alert) => ({
+  title: item.title,
+  body: i18n.t(`notify.${alert.level}`, {
+    date: formatDate(alert.occurrenceOn, (i18n.language === 'hi' ? 'hi' : 'en') as Locale),
+  }),
+});
+
 export function replan(db: Db): Promise<void> {
-  const locale = (i18n.language === 'hi' ? 'hi' : 'en') as Locale;
-  const next = running.then(() =>
-    runPlanner(db, alarms, {
-      now: Date.now(),
-      text: (item, alert) => ({
-        title: item.title,
-        body: i18n.t(`notify.${alert.level}`, { date: formatDate(alert.occurrenceOn, locale) }),
-      }),
-    }),
-  );
+  const next = running.then(() => runPlanner(db, alarms, { now: Date.now(), text: alertText }));
   running = next.then(() => {
     lastAlarmError = null;
   }, fail('planner failed'));
@@ -71,7 +71,8 @@ export async function dismiss(itemId: string): Promise<void> {
 export function syncAlarms(db: Db, ctx: WriteContext): Promise<void> {
   const next = running.then(async () => {
     followTimeZone(db, ctx);
-    if (nativeAlarms) await applyAlarmEvents(db, ctx, alarms, await nativeAlarms.consumeFireEvents());
+    if (nativeAlarms)
+      await applyAlarmEvents(db, ctx, alarms, await nativeAlarms.consumeFireEvents(), alertText);
   });
   running = next.catch(fail('alarm events failed'));
   return next.then(() => replan(db));

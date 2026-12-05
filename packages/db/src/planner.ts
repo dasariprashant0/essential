@@ -124,6 +124,7 @@ export async function handleFired(
   port: AlarmsPort,
   fired: { key: string; firedAt: number },
   now: number,
+  text: NonNullable<PlannerOptions['text']> = defaultText,
 ): Promise<AlarmRequest | undefined> {
   const row = db.select().from(alerts).where(eq(alerts.key, fired.key)).get();
   const at = toIso(now);
@@ -152,13 +153,21 @@ export async function handleFired(
   if (!next) return undefined;
   const booked = await port.list();
   const code = assignRequestCodes([next.key], booked).get(next.key)!;
+  const words = text(item, {
+    key: next.key,
+    itemId,
+    occurrenceOn,
+    ruleIndex,
+    fireAt: next.fireAt,
+    level: 'nag',
+  });
   const request: AlarmRequest = {
     key: next.key,
     requestCode: code,
     fireAt: next.fireAt,
     level: 'nag',
-    title: item.title,
-    body: '',
+    title: words.title,
+    body: words.body,
     itemId,
   };
   await port.book(request);

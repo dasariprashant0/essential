@@ -6,6 +6,7 @@ import {
   addExpense,
   addPart,
   createItem,
+  liveItems,
   insertRow,
   saveIncome,
   type Db,
@@ -18,6 +19,8 @@ import { deviceTimeZone, locale } from '@/lib/format';
 import { replan } from '@/services/planner';
 
 export async function loadSample(db: Db, ctx: WriteContext): Promise<void> {
+  // Only on a phone with nothing on it: opening the link twice, or on real data, adds no copies.
+  if (liveItems(db).length > 0) return;
   const tz = deviceTimeZone();
   const today = instantToLocal(Date.now(), tz).date;
   const day = (n: number) => addDays(today, n);

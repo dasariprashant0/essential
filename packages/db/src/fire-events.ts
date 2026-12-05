@@ -4,7 +4,7 @@ import { parseAlertKey, toIso, type AlarmsPort } from '@munshi/core';
 import { asc, eq } from 'drizzle-orm';
 
 import type { Db, WriteContext } from './client';
-import { answerOccurrence, handleFired } from './planner';
+import { answerOccurrence, handleFired, type PlannerOptions } from './planner';
 import { alerts, fireLog } from './schema';
 
 /** Mirrors FireEvent in @munshi/alarms, so db doesn't depend on the native package. */
@@ -29,12 +29,13 @@ export async function applyAlarmEvents(
   ctx: WriteContext,
   port: AlarmsPort,
   events: AlarmEvent[],
+  text?: NonNullable<PlannerOptions['text']>,
 ): Promise<void> {
   for (const e of events) {
     if (!isAlertKey(e.key)) continue; // test alarms and anything foreign
     switch (e.action) {
       case 'fired':
-        await handleFired(db, port, { key: e.key, firedAt: e.firedAt }, ctx.now());
+        await handleFired(db, port, { key: e.key, firedAt: e.firedAt }, ctx.now(), text);
         break;
       case 'done': {
         const { itemId, occurrenceOn } = parseAlertKey(e.key);

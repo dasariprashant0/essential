@@ -165,7 +165,10 @@ describe('alert keys and nags', () => {
     const n = nextNag(first, { offset: {}, level: 'nag' }, tz, at('2026-12-12T05:45:00Z'));
     expect(n).toMatchObject({ key: 'b:2026-12-12:1:nag5', fireAt: '2026-12-12T06:00:00.000Z' });
     const late = { key: 'b:2026-12-12:1', fireAt: '2026-12-12T15:20:00.000Z' }; // 20:50 IST
-    expect(nextNag(late, { offset: {}, level: 'nag' }, tz, at('2026-12-12T15:20:00Z'))).toBeUndefined();
+    // Due at 20:50, past most of the evening: still repeats twice before giving up.
+    expect(nextNag(late, { offset: {}, level: 'nag' }, tz, at('2026-12-12T15:20:00Z'))).toBeDefined();
+    const later = { key: 'b:2026-12-12:1', fireAt: '2026-12-12T18:00:00.000Z' }; // 23:30 IST
+    expect(nextNag(later, { offset: {}, level: 'nag' }, tz, at('2026-12-12T18:00:00Z'))).toBeUndefined();
   });
 
   it('never nags for other levels', () => {
