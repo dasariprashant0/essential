@@ -52,7 +52,13 @@ export async function answer(
   entry: NewRow<'log_entries'> & { itemId: string; occurrenceOn: string },
 ): Promise<void> {
   await answerOccurrence(db, ctx, alarms, entry);
+  await dismiss(entry.itemId);
   await replan(db);
+}
+
+/** Stops a ring or snooze still going for an item the user just answered or deleted. */
+export async function dismiss(itemId: string): Promise<void> {
+  await nativeAlarms?.dismissItem(itemId).catch(fail('dismiss failed'));
 }
 
 /**

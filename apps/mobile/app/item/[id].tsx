@@ -36,7 +36,7 @@ import { logEntryFor, quickActions } from '@/lib/actions';
 import { remindOnWhatsApp } from '@/lib/contact';
 import { date, locale, relative, rupees } from '@/lib/format';
 import { useNow } from '@/lib/useNow';
-import { answer, replan } from '@/services/planner';
+import { answer, dismiss, replan } from '@/services/planner';
 import { Button, Row, Text, useTheme } from '@munshi/ui';
 
 /** The earliest occurrence nobody has answered: an overdue one first, else the next one ahead. */
@@ -132,6 +132,20 @@ export default function ItemDetail() {
         style: 'destructive',
         onPress: async () => {
           undoLogEntry(db, ctx, e.id);
+          // Undoing the latest renewal puts the old expiry date back.
+          const latestRenewal = log.find((l) => l.kind === 'renewed');
+          if (
+            e.kind === 'renewed' &&
+            e.id === latestRenewal?.id &&
+            e.occurrenceOn &&
+            item.schedule.kind === 'expiry'
+          ) {
+            const key = template?.fields.find((f) => f.role === 'primaryDate')?.key;
+            updateItem(db, ctx, item.id, {
+              schedule: { ...item.schedule, expiresOn: e.occurrenceOn },
+              fields: key ? { ...item.fields, [key]: e.occurrenceOn } : item.fields,
+            });
+          }
           await replan(db);
         },
       },
@@ -203,6 +217,7 @@ export default function ItemDetail() {
         style: 'destructive',
         onPress: async () => {
           deleteItem(db, ctx, item.id);
+          await dismiss(item.id);
           await replan(db);
           router.back();
         },

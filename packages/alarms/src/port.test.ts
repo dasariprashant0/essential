@@ -47,6 +47,7 @@ function fakeNative() {
       return 'alarmClock' as const;
     }),
     stopRinging: async () => {},
+    dismissItem: async () => {},
     permissions: async () => ({
       notifications: true,
       exactAlarm: true,

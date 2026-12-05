@@ -137,6 +137,8 @@ export function parseQuickAdd(phrase: string, ctx: QuickAddContext): QuickAddRes
     dateValue = ctx.today;
     dateConfidence = 0.9;
   }
+  // "aaj raat 12 baje", "tonight at 1": the night of that day, which is the next calendar date.
+  if (dateValue && time?.afterMidnight) dateValue = addDays(dateValue, 1);
   if (!dateValue && time && template && template.fields.some((f) => f.role === 'primaryDate')) {
     const ahead = ctx.now ? timeToMinutes(time.time) > timeToMinutes(ctx.now) : true;
     dateValue = ahead ? ctx.today : addDays(ctx.today, 1);

@@ -32,9 +32,11 @@ class MunshiAlarmsModule : Module() {
 
     AsyncFunction("book") { alarm: Map<String, Any?> ->
       val a = Alarm.fromMap(alarm)
-      val store = AlarmStore(context)
-      store.put(a)
-      Scheduler.schedule(context, a)
+      // Book with the OS first: if it refuses (the 500-alarm cap), nothing is stored and the planner
+      // sees the alarm as missing instead of booked.
+      val mode = Scheduler.schedule(context, a)
+      AlarmStore(context).put(a)
+      mode
     }
 
     AsyncFunction("cancel") { requestCode: Int ->
@@ -44,7 +46,27 @@ class MunshiAlarmsModule : Module() {
     }
 
     AsyncFunction("list") {
-      AlarmStore(context).all().filter { !it.isTest }.map { it.toMap() }
+      val store = AlarmStore(context)
+      val now = System.currentTimeMillis()
+      // Force stop and some OEM cleaners wipe the OS alarms but not our store. Anything the OS no longer
+      // holds is dropped here, so the planner books it again (or records it missed if its time passed).
+      store.all().filter { !it.isTest }.filter { a ->
+        if (Scheduler.isBooked(context, a.requestCode)) return@filter true
+        store.remove(a.requestCode)
+        if (a.fireAtMs < now) store.addEvent(a.key, "missed", now, a.fireAtMs)
+        false
+      }.map { it.toMap() }
+    }
+
+    /** Marked done or deleted in the app: stop its ring and drop its snooze. */
+    AsyncFunction("dismissItem") { itemId: String ->
+      RingService.stopItem(context, itemId)
+      for (a in AlarmStore(context).all()) {
+        if (a.itemId == itemId && a.key.startsWith(AlarmReceiver.SNOOZE_PREFIX)) {
+          Scheduler.cancel(context, a.requestCode)
+          AlarmStore(context).remove(a.requestCode)
+        }
+      }
     }
 
     AsyncFunction("consumeFireEvents") {
