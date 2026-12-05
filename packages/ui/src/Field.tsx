@@ -27,7 +27,10 @@ export function Field({ label, prefix, hint, error, style, ...rest }: Props) {
         }}>
         {prefix ? <Text color="muted">{prefix}</Text> : null}
         <TextInput
-          accessibilityLabel={label}
+          // TalkBack reads the error with the field, so a blind user knows why Save didn't work.
+          accessibilityLabel={error ? `${label}, ${error}` : label}
+          // A pasted essay can't bloat the database or break layouts.
+          maxLength={rest.multiline ? 2000 : 200}
           placeholderTextColor={c.muted}
           {...rest}
           style={[
@@ -43,7 +46,7 @@ export function Field({ label, prefix, hint, error, style, ...rest }: Props) {
         />
       </View>
       {error ? (
-        <Text variant="small" color="danger">
+        <Text variant="small" color="danger" accessibilityLiveRegion="polite">
           {error}
         </Text>
       ) : hint ? (

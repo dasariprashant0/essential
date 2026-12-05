@@ -15,8 +15,8 @@ import {
 } from '@munshi/core';
 import { getItem } from '@munshi/db';
 import { getTemplate } from '@munshi/templates';
-import { useLocalSearchParams, useRouter } from 'expo-router';
-import { useMemo, useRef, useState } from 'react';
+import { useLocalSearchParams, useNavigation, usePreventRemove, useRouter } from 'expo-router';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, View } from 'react-native';
 
@@ -127,6 +127,22 @@ export default function ItemForm() {
   // A second tap lands before React re-renders with `saving`, so guard with a ref too.
   const inFlight = useRef(false);
 
+  // Leaving with typed changes asks first; a save or an untouched form leaves quietly.
+  const navigation = useNavigation();
+  const [initial] = useState(() => JSON.stringify({ raw, notes, loudness, earlier }));
+  const [leaving, setLeaving] = useState<(() => void) | null>(null);
+  const dirty = !!template && !leaving && JSON.stringify({ raw, notes, loudness, earlier }) !== initial;
+  usePreventRemove(dirty, ({ data }) =>
+    Alert.alert(t('form.discardTitle'), undefined, [
+      { text: t('form.keepEditing'), style: 'cancel' },
+      { text: t('form.discard'), style: 'destructive', onPress: () => navigation.dispatch(data.action) },
+    ]),
+  );
+  // After a save, navigate once the guard has been lifted by the re-render.
+  useEffect(() => {
+    if (leaving) leaving();
+  }, [leaving]);
+
   const now = useNow();
   const today = instantToLocal(now, tz).date;
   const set = (key: string) => (value: string) => {
@@ -199,8 +215,7 @@ export default function ItemForm() {
     setSaving(true);
     try {
       const item = await saveItem(db, ctx, template, draft, existing, ownNote ? undefined : notes);
-      if (back) router.back();
-      else router.dismissTo(`/item/${item.id}`);
+      setLeaving(() => () => (back ? router.back() : router.dismissTo(`/item/${item.id}`)));
     } catch (e) {
       Alert.alert(t('form.saveFailed'), String(e));
     } finally {
@@ -229,6 +244,7 @@ export default function ItemForm() {
               placeholder={t(f.type === 'date' ? 'form.pickDate' : 'form.pickTime')}
               error={error}
               onChange={set(f.key)}
+              clearLabel={f.required ? undefined : t('form.clear')}
             />
           );
         if (f.type === 'select')
@@ -241,7 +257,8 @@ export default function ItemForm() {
                     key={o.value}
                     label={o.label[lang]}
                     selected={value === o.value}
-                    onPress={() => set(f.key)(o.value)}
+                    // Tapping the chosen option again clears an optional choice.
+                    onPress={() => set(f.key)(value === o.value && !f.required ? '' : o.value)}
                   />
                 ))}
               </ChipGroup>

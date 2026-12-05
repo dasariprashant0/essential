@@ -127,7 +127,11 @@
     },
     "earlierNone": "No extra heads-up",
     "earlier_one": "Also 1 day before",
-    "earlier_other": "Also {{count}} days before"
+    "earlier_other": "Also {{count}} days before",
+    "clear": "Clear",
+    "discardTitle": "Leave without saving?",
+    "keepEditing": "Keep editing",
+    "discard": "Leave"
   },
   "level": {
     "quiet": "Quiet",
