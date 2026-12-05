@@ -70,6 +70,20 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     'expo-localization',
     'expo-sqlite',
     ['expo-font', { fonts: FONT_FILES }],
+    [
+      'expo-build-properties',
+      {
+        android: {
+          // Release builds are shrunk with R8, which strips the constructor WorkManager's Room database is
+          // created through by reflection; the app then crashed on start (expo-background-task uses
+          // WorkManager). Keep Room databases and WorkManager's internals.
+          extraProguardRules: [
+            '-keep class * extends androidx.room.RoomDatabase { <init>(); }',
+            '-keep class androidx.work.impl.** { *; }',
+          ].join('\n'),
+        },
+      },
+    ],
   ],
   experiments: {
     typedRoutes: true,
