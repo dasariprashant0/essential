@@ -50,6 +50,8 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
       monochromeImage: './assets/images/android-icon-monochrome.png',
     },
     predictiveBackGestureEnabled: false,
+    // Android Auto Backup copies the database to the user's Google Drive daily, free, no sign-in (ADR 0014).
+    allowBackup: true,
     // Alarm permissions, receivers, the ring service and activity come from packages/alarms'
     // AndroidManifest.xml through manifest merging (docs/architecture/alarms.md#permissions).
     permissions: [],

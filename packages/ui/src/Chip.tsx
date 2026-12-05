@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Pressable, View } from 'react-native';
+import { Pressable, ScrollView, View } from 'react-native';
 
 import { Text } from './Text';
 import { useTheme } from './ThemeProvider';
@@ -31,7 +31,18 @@ export function Chip({ label, selected = false, onPress }: Props) {
   );
 }
 
-export function ChipGroup({ children }: { children: ReactNode }) {
+/** Wraps by default; `scroll` keeps a long set (filters) on one swipeable line. */
+export function ChipGroup({ children, scroll = false }: { children: ReactNode; scroll?: boolean }) {
   const theme = useTheme();
+  if (scroll) {
+    return (
+      <ScrollView
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        contentContainerStyle={{ gap: theme.values.s2 }}>
+        {children}
+      </ScrollView>
+    );
+  }
   return <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: theme.values.s2 }}>{children}</View>;
 }
