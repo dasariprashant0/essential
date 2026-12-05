@@ -38,7 +38,8 @@
     "overdue": "Was due {{date}}",
     "noDate": "No date",
     "part": "{{settled}} of {{amount}} back",
-    "someone": "Someone"
+    "someone": "Someone",
+    "partPaid": "{{settled}} of {{amount}} paid back"
   },
   "help": {
     "salary": "{{came}} came · {{leaves}} leave · {{advance}} advance",
@@ -134,6 +135,7 @@
     "goalReached": "Goal of {{target}} reached",
     "saveToSavings": "Add to savings",
     "removeExpense": "Delete this expense?",
-    "spentThisMonth": "This month"
+    "spentThisMonth": "This month",
+    "goalLate": "{{amount}} still to go; the date {{date}} has passed"
   }
 }

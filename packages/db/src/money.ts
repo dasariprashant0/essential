@@ -81,6 +81,8 @@ export const DELIVERY_TEMPLATES: ReadonlySet<string> = new Set([
 export const DEFAULT_PAID_LEAVES = 2;
 
 /** Money lent or borrowed: settled by part payments until nothing is left. */
+const ATTENDANCE = new Set(['came', 'half_day', 'leave', 'holiday', 'delivered', 'skipped']);
+
 export const isIou = (item: Item) => item.templateId.startsWith('lent.');
 
 /** How much of a loan has come back (or been paid back), and what is left. */
@@ -153,6 +155,8 @@ export function moneyMonth(db: Db, month: Month, options: MoneyOptions): MoneyMo
     const itemLogs = logsByItem.get(item.id) ?? [];
     if (isIou(item)) {
       const amount = paise(item.amountPaise ?? 0);
+      // The planner clears next_due_on once a one-off date passes; the promised date still matters.
+      const dueOn = item.schedule.kind === 'once' ? item.schedule.on : item.nextDueOn;
       const { settledPaise: settled, outstandingPaise: outstanding } = iouBalance(item, itemLogs);
       if (outstanding === 0) continue;
       const row: IouRow = {
@@ -161,8 +165,8 @@ export function moneyMonth(db: Db, month: Month, options: MoneyOptions): MoneyMo
         amountPaise: amount,
         settledPaise: settled,
         outstandingPaise: outstanding,
-        dueOn: item.nextDueOn,
-        overdue: item.nextDueOn !== null && item.nextDueOn < today,
+        dueOn,
+        overdue: dueOn !== null && dueOn < today,
       };
       (item.moneyDirection === 'receive' ? owedToYou : youOwe).push(row);
       continue;
@@ -171,26 +175,31 @@ export function moneyMonth(db: Db, month: Month, options: MoneyOptions): MoneyMo
     if (item.schedule.kind === 'daily_service') {
       if (item.moneyDirection !== 'pay') continue;
       const monthLogs = itemLogs.filter(inMonth);
-      const attendance: Attendance = {};
+      const scheduled = occurrences(item.schedule, first, last);
+      // Nothing to pay for months before she started.
+      if (scheduled.length === 0) continue;
+      const isDelivery = DELIVERY_TEMPLATES.has(item.templateId);
+      // One mark per scheduled day, the latest wins, so marking a day twice can't deduct twice.
+      const scheduledDays = new Set(scheduled.map((o) => o.on));
+      const marks = new Map<string, LogEntry>();
       for (const l of monthLogs) {
-        if (
-          l.kind === 'came' ||
-          l.kind === 'half_day' ||
-          l.kind === 'leave' ||
-          l.kind === 'holiday' ||
-          l.kind === 'delivered' ||
-          l.kind === 'skipped'
-        ) {
-          attendance[l.kind] = (attendance[l.kind] ?? 0) + 1;
-        }
+        const kind = isDelivery && l.kind === 'done' ? 'delivered' : l.kind;
+        if (!ATTENDANCE.has(kind) || !l.occurrenceOn || !scheduledDays.has(l.occurrenceOn)) continue;
+        const prev = marks.get(l.occurrenceOn);
+        if (!prev || prev.occurredAt <= l.occurredAt) marks.set(l.occurrenceOn, { ...l, kind });
+      }
+      const attendance: Attendance = {};
+      for (const l of marks.values()) {
+        const kind = l.kind as keyof Attendance;
+        attendance[kind] = (attendance[kind] ?? 0) + 1;
       }
       const advances = sumPaise(monthLogs.filter((l) => l.kind === 'advance').map((l) => l.amountPaise));
       const paid = sumPaise(monthLogs.filter((l) => l.kind === 'paid').map((l) => l.amountPaise));
       const rate = paise(item.amountPaise ?? 0);
-      if (DELIVERY_TEMPLATES.has(item.templateId)) {
+      if (isDelivery) {
         // Each delivery is the usual quantity unless the log says otherwise.
         const usual = typeof item.fields.quantity === 'number' ? item.fields.quantity : 1;
-        const units = monthLogs
+        const units = [...marks.values()]
           .filter((l) => l.kind === 'delivered')
           .reduce((n, l) => n + (l.quantity ?? usual), 0);
         homeHelp.push({
@@ -203,9 +212,12 @@ export function moneyMonth(db: Db, month: Month, options: MoneyOptions): MoneyMo
           paidPaise: paid,
         });
       } else {
+        // Joined mid-month: pay for the scheduled days she was there, out of the month's full schedule.
+        const full = occurrences({ ...item.schedule, start: undefined }, first, last).length;
+        const salary = full > scheduled.length ? money.multiply(rate, scheduled.length / full) : rate;
         const slip = salarySlip({
-          salary: rate,
-          scheduledDays: occurrences(item.schedule, first, last).length,
+          salary,
+          scheduledDays: scheduled.length,
           attendance,
           advances,
           paidLeaves: options.paidLeaves ?? DEFAULT_PAID_LEAVES,

@@ -16,7 +16,9 @@
     "quickAdd": "लिखें",
     "moneyThisMonth": "इस महीने का पैसा",
     "stillDue": "{{amount}} अभी देना है",
-    "planLeft": "प्लान में {{amount}} बाकी"
+    "planLeft": "प्लान में {{amount}} बाकी",
+    "more_one": "1 और छूटा",
+    "more_other": "{{count}} और छूटे"
   },
   "things": {
     "empty": "अभी कुछ भी ट्रैक नहीं हो रहा।",
@@ -31,7 +33,8 @@
     "dueCount_one": "{{count}} बाकी",
     "dueCount_other": "{{count}} बाकी",
     "nothingThisDay": "इस दिन कुछ नहीं है।",
-    "all": "सब"
+    "all": "सब",
+    "noResults": "कुछ नहीं मिला। कोई और शब्द आज़माएँ या फ़िल्टर हटाएँ।"
   },
   "notFound": {
     "title": "यह स्क्रीन मौजूद नहीं है।",
@@ -154,7 +157,11 @@
     "notes": "नोट",
     "markDay": "कोई और दिन दर्ज करें",
     "paidSalary": "वेतन दिया",
-    "gaveAdvance": "एडवांस दिया"
+    "gaveAdvance": "एडवांस दिया",
+    "paidSome": "कुछ हिस्सा दिया, बाकी अभी देना है",
+    "salaryFor": "यह किस महीने का है?",
+    "thisMonth": "इस महीने",
+    "lastMonth": "पिछले महीने"
   },
   "onboarding": {
     "start": "शुरू करें",
@@ -188,6 +195,7 @@
     "amount": "राशि",
     "note": "नोट (वैकल्पिक)",
     "partPaidTitle": "कितना लौटाया?",
-    "advanceTitle": "कितना एडवांस?"
+    "advanceTitle": "कितना एडवांस?",
+    "tooMuch": "यह बाकी {{amount}} से ज़्यादा है"
   }
 }

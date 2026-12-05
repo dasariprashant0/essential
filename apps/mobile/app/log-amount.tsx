@@ -19,13 +19,15 @@ type Params = {
   outstanding?: string;
   /** Start with an empty amount instead of the item's usual one. */
   blank?: string;
+  /** Count the amount against this day (salary paid for last month) without answering it. */
+  forDay?: string;
 };
 
 /** Paid a bill at a different amount, or got part of a loan back. */
 export default function LogAmountScreen() {
   const { t } = useTranslation();
   const { db, ctx } = useDb();
-  const { itemId, kind, on, outstanding, blank } = useLocalSearchParams<Params>();
+  const { itemId, kind, on, outstanding, blank, forDay } = useLocalSearchParams<Params>();
   const [item] = useState(() => getItem(db, itemId));
   const owed = outstanding ? (Number(outstanding) as Paise) : undefined;
   const [amount, setAmount] = useState(() =>
@@ -42,6 +44,8 @@ export default function LogAmountScreen() {
   const save = async () => {
     const parsed = money.parse(amount);
     if (!parsed.ok || parsed.value <= 0) return setError(t('form.invalid'));
+    if (owed !== undefined && parsed.value > owed)
+      return setError(t('amount.tooMuch', { amount: rupees(owed) }));
     setSaving(true);
     const entry = {
       itemId,
@@ -54,7 +58,7 @@ export default function LogAmountScreen() {
       const closes = owed === undefined || parsed.value >= owed;
       if (on && closes) await answer(db, ctx, { ...entry, occurrenceOn: on });
       else {
-        addLogEntry(db, ctx, { ...entry, occurrenceOn: null });
+        addLogEntry(db, ctx, { ...entry, occurrenceOn: forDay ?? null });
         await replan(db);
       }
       router.back();

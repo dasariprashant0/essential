@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { addLogEntry } from './items';
+import { addLogEntry, updateItem } from './items';
 import { monthBounds, moneyMonth, shiftMonth } from './money';
 import { addFromTemplate, setup, TZ } from './test/fixtures';
 import { insertRow } from './write';
@@ -90,6 +90,18 @@ describe('moneyMonth', () => {
     expect(moneyMonth(db, DEC, { tz: TZ, now: Date.parse('2026-12-21T10:00:00Z') }).owedToYou).toEqual([]);
   });
 
+  it('keeps an overdue loan overdue after its date passes', () => {
+    const { db, ctx } = setup();
+    const lent = addFromTemplate(db, ctx, 'lent.money_lent', {
+      person: 'Ravi',
+      amount: 50000,
+      dueOn: '2026-12-03',
+    });
+    updateItem(db, ctx, lent.id, { nextDueOn: null });
+    const row = moneyMonth(db, DEC, { tz: TZ, now: Date.parse('2026-12-10T10:00:00Z') }).owedToYou[0]!;
+    expect(row).toMatchObject({ dueOn: '2026-12-03', overdue: true });
+  });
+
   it('works out home help salary from the month log', () => {
     const { db, ctx } = setup();
     const maid = addFromTemplate(
@@ -114,6 +126,36 @@ describe('moneyMonth', () => {
     expect(row.slip).toMatchObject({ unpaidDays: 1, deduction: 28889, advances: 50000 });
     expect(row.duePaise).toBe(780000 - 28889 - 50000);
     expect(m.totals.duePaise).toBe(row.duePaise);
+  });
+
+  it('pays a maid who joined mid-month only for her days, and nothing before she started', () => {
+    const { db, ctx } = setup();
+    const maid = addFromTemplate(db, ctx, 'home_help.maid', { person: 'x', salary: 810000 }, '2026-12-16');
+    const dec = moneyMonth(db, DEC, { tz: TZ, now: Date.parse('2026-12-31T04:30:00Z') }).homeHelp[0]!;
+    // 14 Mon-Sat days from 16 Dec, out of 27 in December.
+    expect(dec.duePaise).toBe(Math.round((810000 * 14) / 27));
+    const nov = moneyMonth(
+      db,
+      { year: 2026, month: 11 },
+      { tz: TZ, now: Date.parse('2026-12-31T04:30:00Z') },
+    );
+    expect(nov.homeHelp.find((h) => h.item.id === maid.id)).toBeUndefined();
+  });
+
+  it('counts one mark per scheduled day, the latest one', () => {
+    const { db, ctx } = setup();
+    const maid = addFromTemplate(db, ctx, 'home_help.maid', { person: 'x', salary: 780000 }, '2026-11-01');
+    for (const d of ['2026-12-01', '2026-12-02', '2026-12-03']) log(db, ctx, maid.id, 'leave', d);
+    log(db, ctx, maid.id, 'leave', '2026-12-03');
+    log(db, ctx, maid.id, 'leave', '2026-12-06'); // a Sunday: not a working day
+    addLogEntry(db, ctx, {
+      itemId: maid.id,
+      occurrenceOn: '2026-12-01',
+      occurredAt: '2026-12-01T12:00:00.000Z',
+      kind: 'came',
+    });
+    const row = moneyMonth(db, DEC, { tz: TZ, now: Date.parse('2026-12-31T04:30:00Z') }).homeHelp[0]!;
+    expect(row.attendance).toEqual({ leave: 2, came: 1 });
   });
 });
 

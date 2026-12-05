@@ -10,6 +10,7 @@ import {
 } from '@munshi/core';
 import {
   alerts,
+  DELIVERY_TEMPLATES,
   deleteItem,
   getSettings,
   iouBalance,
@@ -39,9 +40,21 @@ import { answer, replan } from '@/services/planner';
 import { Button, Row, Text, useTheme } from '@munshi/ui';
 
 /** The earliest occurrence nobody has answered: an overdue one first, else the next one ahead. */
-function openOccurrence(item: Item, answered: Set<string>, today: string): Occurrence | undefined {
+// Birthdays and festivals have nothing to answer, so a past one is history, not overdue. A loan's
+// promised date stays open however long ago it was.
+function openOccurrence(
+  item: Item,
+  answered: Set<string>,
+  today: string,
+  history: boolean,
+): Occurrence | undefined {
   const open = (o: Occurrence) => !answered.has(`${item.id}:${o.on}`);
-  const back = item.schedule.kind === 'daily_service' ? today : addDays(today, -60);
+  const back =
+    item.schedule.kind === 'daily_service' || history
+      ? today
+      : item.schedule.kind === 'once'
+        ? addDays(today, -3660)
+        : addDays(today, -60);
   const recent = occurrences(item.schedule, back, today).find(open);
   if (recent) return recent;
   return occurrences(item.schedule, addDays(today, 1), addDays(today, 3660)).find(open);
@@ -83,7 +96,7 @@ export default function ItemDetail() {
   const template = getTemplate(item.templateId);
   const tz = item.schedule.tz;
   const today = instantToLocal(now, tz).date;
-  const occ = openOccurrence(item, answered, today);
+  const occ = openOccurrence(item, answered, today, template?.action === 'none');
   const days = occ ? diffDays(occ.on, today) : undefined;
   const actions = occ ? quickActions(template, item) : [];
   const paused = item.status === 'paused';
@@ -172,6 +185,16 @@ export default function ItemDetail() {
   const amountScreen = (params: Record<string, string>) =>
     router.push({ pathname: '/log-amount', params: { itemId: item.id, ...params } });
 
+  // Salary for last month is usually paid in the first days of this one; count it where it belongs.
+  const paySalary = () => {
+    const lastMonthEnd = addDays(`${today.slice(0, 8)}01`, -1);
+    Alert.alert(t('item.paidSalary'), t('item.salaryFor'), [
+      { text: t('item.thisMonth'), onPress: () => amountScreen({ kind: 'paid' }) },
+      { text: t('item.lastMonth'), onPress: () => amountScreen({ kind: 'paid', forDay: lastMonthEnd }) },
+      { text: t('common.cancel'), style: 'cancel' },
+    ]);
+  };
+
   const remove = () =>
     Alert.alert(t('item.deleteTitle'), t('item.deleteBody'), [
       { text: t('common.cancel'), style: 'cancel' },
@@ -255,17 +278,27 @@ export default function ItemDetail() {
                         ...logEntryFor(item, occ.on, a.kind),
                         amountPaise: iou.outstandingPaise,
                       })
-                    : answer(db, ctx, logEntryFor(item, occ.on, a.kind))
+                    : !iou && item.amountPaise == null && (a.kind === 'paid' || a.kind === 'received')
+                      ? // No usual amount to record: ask how much instead of logging nothing.
+                        amountScreen({ kind: a.kind, on: occ.on, blank: '1' })
+                      : answer(db, ctx, logEntryFor(item, occ.on, a.kind))
                 }
               />
             ))
           )}
           {template?.action === 'paid' && !iou ? (
-            <Button
-              variant="ghost"
-              label={t('item.paidOther')}
-              onPress={() => amountScreen({ kind: 'paid', on: occ.on })}
-            />
+            <>
+              <Button
+                variant="ghost"
+                label={t('item.paidOther')}
+                onPress={() => amountScreen({ kind: 'paid', on: occ.on })}
+              />
+              <Button
+                variant="ghost"
+                label={t('item.paidSome')}
+                onPress={() => amountScreen({ kind: 'paid', blank: '1' })}
+              />
+            </>
           ) : null}
           {iouOpen ? (
             <Button
@@ -313,16 +346,14 @@ export default function ItemDetail() {
           <Button variant="line" label={t('item.markDay')} onPress={markDay} />
           {item.moneyDirection === 'pay' ? (
             <>
-              <Button
-                variant="line"
-                label={t('item.paidSalary')}
-                onPress={() => amountScreen({ kind: 'paid' })}
-              />
-              <Button
-                variant="line"
-                label={t('item.gaveAdvance')}
-                onPress={() => amountScreen({ kind: 'advance', blank: '1' })}
-              />
+              <Button variant="line" label={t('item.paidSalary')} onPress={paySalary} />
+              {DELIVERY_TEMPLATES.has(item.templateId) ? null : (
+                <Button
+                  variant="line"
+                  label={t('item.gaveAdvance')}
+                  onPress={() => amountScreen({ kind: 'advance', blank: '1' })}
+                />
+              )}
             </>
           ) : null}
         </View>

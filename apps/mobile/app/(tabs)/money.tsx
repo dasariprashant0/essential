@@ -191,7 +191,7 @@ function IouBlock({
     : t('iou.noDate');
   const part =
     row.settledPaise > 0
-      ? ` · ${t('iou.part', { settled: rupees(row.settledPaise), amount: rupees(row.amountPaise) })}`
+      ? ` · ${t(row.item.moneyDirection === 'receive' ? 'iou.part' : 'iou.partPaid', { settled: rupees(row.settledPaise), amount: rupees(row.amountPaise) })}`
       : '';
   return (
     <View style={{ gap: theme.values.s2, paddingBottom: theme.values.s3 }}>

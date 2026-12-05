@@ -51,7 +51,14 @@ export default function TodayScreen() {
     overdue,
     today: due,
     upcoming: ahead,
-  } = useMemo(() => agenda(live, answered, today, { aheadDays: 7 }), [live, answered, today]);
+  } = useMemo(
+    () =>
+      agenda(live, answered, today, {
+        aheadDays: 7,
+        pastIsHistory: (i) => getTemplate(i.templateId)?.action === 'none',
+      }),
+    [live, answered, today],
+  );
   // A daily medicine or alarm would fill the week with copies; show only its next one, and none if it is already due.
   const upcoming = useMemo(() => {
     const seen = new Set([...overdue, ...due].map((e) => e.item.id));
@@ -63,7 +70,12 @@ export default function TodayScreen() {
   const row = (e: AgendaEntry<Item>) => {
     const template = getTemplate(e.item.templateId);
     const actions = quickActions(template, e.item);
-    const when = [relative(e.daysAway), e.daysAway > 1 ? date(e.occurrence.on) : null, e.occurrence.at]
+    const when = [
+      relative(e.daysAway),
+      e.daysAway > 1 ? date(e.occurrence.on) : null,
+      e.occurrence.at,
+      e.more ? t('today.more', { count: e.more }) : null,
+    ]
       .filter(Boolean)
       .join(' · ');
     const amount = e.item.amountPaise != null ? rupees(e.item.amountPaise) : undefined;

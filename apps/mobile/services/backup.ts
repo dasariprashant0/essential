@@ -37,7 +37,8 @@ export async function shareCsv({ db }: AppDb): Promise<void> {
   const file = new File(Paths.cache, `lifedesk-history-${stamp}.csv`);
   if (file.exists) file.delete();
   file.create();
-  await file.write(exportCsv(db, deviceTimeZone()));
+  // The byte order mark tells Excel the file is UTF-8, so Hindi and ₹ don't turn into junk.
+  await file.write('\uFEFF' + exportCsv(db, deviceTimeZone()));
   await Sharing.shareAsync(file.uri, { mimeType: 'text/csv', dialogTitle: 'Lifedesk history' });
 }
 
