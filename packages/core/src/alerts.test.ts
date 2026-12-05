@@ -7,6 +7,7 @@ import {
   parseAlertKey,
   planAlerts,
   requestCodeFor,
+  tuneAlerts,
   type AlertRule,
 } from './alerts';
 import { fillPlaceholders, formatDate, itemFromTemplate } from './item';
@@ -423,5 +424,28 @@ describe('itemFromTemplate', () => {
       { ...settings, locale: 'hi' },
     );
     expect(named).toMatchObject({ value: { title: 'पीयूसी सर्टिफिकेट', amountPaise: null } });
+  });
+});
+
+describe('tuneAlerts', () => {
+  const rules: AlertRule[] = [
+    { offset: { days: -3 }, level: 'notify' },
+    { offset: { days: 0 }, level: 'nag', nagEveryMinutes: 60, nagUntil: '21:00' },
+  ];
+  it('keeps the template rules by default', () => {
+    expect(tuneAlerts(rules, {})).toEqual(rules);
+  });
+  it('quiet turns nags and rings into plain notifications', () => {
+    expect(tuneAlerts(rules, { loudness: 'quiet' })).toEqual([
+      { offset: { days: -3 }, level: 'notify' },
+      { offset: { days: 0 }, level: 'notify' },
+    ]);
+  });
+  it('loud makes the reminder on the day ring', () => {
+    expect(tuneAlerts(rules, { loudness: 'loud' })[1]).toEqual({ offset: { days: 0 }, level: 'ring' });
+  });
+  it('adds an early heads-up once', () => {
+    expect(tuneAlerts(rules, { earlierDays: 30 })[0]).toEqual({ offset: { days: -30 }, level: 'notify' });
+    expect(tuneAlerts(rules, { earlierDays: 2 })).toHaveLength(2);
   });
 });

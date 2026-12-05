@@ -156,3 +156,30 @@ export function requestCodeFor(key: string, salt = 0): number {
   }
   return (h >>> 0) & 0x7fffffff;
 }
+
+export type Loudness = 'usual' | 'quiet' | 'loud';
+
+/**
+ * The person's own say over an item's reminders, on top of the template's rules: how loud, and an extra
+ * early heads-up `earlierDays` before. Stored in the item's fields as `_loudness` and `_earlier`.
+ */
+export function tuneAlerts(
+  rules: readonly AlertRule[],
+  { loudness = 'usual', earlierDays = 0 }: { loudness?: Loudness; earlierDays?: number },
+): AlertRule[] {
+  let out = rules.map((r) => ({ ...r }));
+  if (loudness === 'quiet')
+    out = out.map(({ nagEveryMinutes: _n, nagUntil: _u, ...r }) =>
+      r.level === 'quiet' ? r : { ...r, level: 'notify' as const },
+    );
+  if (loudness === 'loud' && out.length > 0) {
+    // The reminder closest to the day itself rings like an alarm.
+    const day = (r: AlertRule) => (r.offset.days ?? 0) * 1440 + (r.offset.minutes ?? 0);
+    const last = out.reduce((best, r, i) => (day(r) > day(out[best]!) ? i : best), 0);
+    const { nagEveryMinutes: _n, nagUntil: _u, ...r } = out[last]!;
+    out[last] = { ...r, level: 'ring' };
+  }
+  if (earlierDays > 0 && !out.some((r) => (r.offset.days ?? 0) <= -earlierDays))
+    out.unshift({ offset: { days: -earlierDays }, level: 'notify' });
+  return out;
+}

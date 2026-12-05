@@ -6,6 +6,8 @@ import {
   itemFromTemplate,
   money,
   nextOccurrence,
+  tuneAlerts,
+  type Loudness,
   type FieldValue,
   type ItemDraft,
   type Paise,
@@ -113,6 +115,13 @@ export default function ItemForm() {
   // Every item can carry a note; templates that already ask for one keep theirs.
   const ownNote = fields.some((f) => f.type === 'multiline');
   const [notes, setNotes] = useState(existing?.notes ?? '');
+  const [loudness, setLoudness] = useState<Loudness>(() => {
+    const v = existing?.fields._loudness;
+    return v === 'quiet' || v === 'loud' ? v : 'usual';
+  });
+  const [earlier, setEarlier] = useState<number>(() =>
+    typeof existing?.fields._earlier === 'number' ? existing.fields._earlier : 0,
+  );
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [saving, setSaving] = useState(false);
   // A second tap lands before React re-renders with `saving`, so guard with a ref too.
@@ -141,7 +150,17 @@ export default function ItemForm() {
           key && fields.some((f) => f.key === key) ? { [key]: t('form.invalid') } : { _: t('form.invalid') },
       };
     }
-    return { draft: r.value, errors: {} };
+    // The person's own say over reminders rides along in the fields, so an edit keeps it.
+    const draft: ItemDraft = {
+      ...r.value,
+      alertRules: tuneAlerts(r.value.alertRules, { loudness, earlierDays: earlier }),
+      fields: {
+        ...r.value.fields,
+        ...(loudness !== 'usual' ? { _loudness: loudness } : {}),
+        ...(earlier > 0 ? { _earlier: earlier } : {}),
+      },
+    };
+    return { draft, errors: {} };
   };
 
   // "We'll remind you": the next occurrence's alerts that are still ahead.
@@ -162,7 +181,7 @@ export default function ItemForm() {
     });
     return lines.length > 0 || draft.alertRules.length === 0 ? lines : 'passed';
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [raw, lang]);
+  }, [raw, lang, loudness, earlier]);
 
   if (!template) {
     return (
@@ -279,6 +298,26 @@ export default function ItemForm() {
         ) : (
           <Text color="muted">{t('form.remindHint')}</Text>
         )}
+        <ChipGroup>
+          {(['usual', 'quiet', 'loud'] as const).map((l) => (
+            <Chip
+              key={l}
+              label={t(`form.loudness.${l}`)}
+              selected={loudness === l}
+              onPress={() => setLoudness(l)}
+            />
+          ))}
+        </ChipGroup>
+        <ChipGroup>
+          {[0, 1, 3, 7, 30].map((d) => (
+            <Chip
+              key={d}
+              label={d === 0 ? t('form.earlierNone') : t('form.earlier', { count: d })}
+              selected={earlier === d}
+              onPress={() => setEarlier(d)}
+            />
+          ))}
+        </ChipGroup>
         {template.money && raw[template.money.from] ? (
           <Text variant="small" color="muted">
             {(() => {

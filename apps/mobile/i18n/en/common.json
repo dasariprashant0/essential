@@ -119,7 +119,15 @@
     "alarmFailedTitle": "Alarm not set",
     "alarmFailedBody": "The item is saved, but Android didn't take the alarm. Open You → Alarm check.",
     "saveFailed": "Couldn't save",
-    "passed": "This date has already passed, so there is nothing to remind you about. Pick a later date."
+    "passed": "This date has already passed, so there is nothing to remind you about. Pick a later date.",
+    "loudness": {
+      "usual": "Usual",
+      "quiet": "Quiet, no alarm",
+      "loud": "Ring like an alarm"
+    },
+    "earlierNone": "No extra heads-up",
+    "earlier_one": "Also 1 day before",
+    "earlier_other": "Also {{count}} days before"
   },
   "level": {
     "quiet": "Quiet",
