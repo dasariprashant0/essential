@@ -76,6 +76,13 @@ describe('times', () => {
     expect(parse('alarm 6 am').date).toBe('2026-12-05');
   });
 
+  it('finds the next 29 February and the last day of the month', () => {
+    expect(parse('29 feb birthday Riya').date).toBe('2028-02-29');
+    expect(parse('rent on last day of month').date).toBe('2026-12-31');
+    expect(parse('mahine ki aakhri tareekh bill').date).toBe('2026-12-31');
+    expect(parse('month end rent').date).toBe('2026-12-31');
+  });
+
   it('puts a time past midnight on the night of the day named', () => {
     expect(parse('aaj raat 12 baje dawai').date).toBe('2026-12-05');
     expect(parse('kal raat 2 baje uthana').date).toBe('2026-12-06');
