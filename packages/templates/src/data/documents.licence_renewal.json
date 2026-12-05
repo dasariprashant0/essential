@@ -2,7 +2,7 @@
   "id": "documents.licence_renewal",
   "version": 1,
   "pack": "documents",
-  "name": { "en": "Domain or software licence", "hi": "डोमेन या सॉफ़्टवेयर लाइसेंस" },
+  "name": { "en": "Licence or registration renewal", "hi": "लाइसेंस या रजिस्ट्रेशन रिन्यूअल" },
   "keywords": {
     "en": ["domain", "software", "licence", "license", "subscription", "renewal", "ssl"],
     "hi": ["डोमेन", "सॉफ़्टवेयर", "लाइसेंस", "रिन्यूअल"]
@@ -31,9 +31,18 @@
   ],
   "schedule": { "kind": "expiry", "from": "expiresOn", "renewEveryMonths": 12 },
   "alerts": [
-    { "offset": { "days": -30 }, "level": "notify" },
-    { "offset": { "days": -7 }, "level": "notify" },
-    { "offset": { "days": -1 }, "level": "nag" }
+    {
+      "offset": { "days": -30 },
+      "level": "notify"
+    },
+    {
+      "offset": { "days": -7 },
+      "level": "notify"
+    },
+    {
+      "offset": { "days": -1 },
+      "level": "nag"
+    }
   ],
   "money": { "direction": "pay", "from": "amount" },
   "action": "renew",

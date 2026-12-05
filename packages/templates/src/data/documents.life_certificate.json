@@ -1,0 +1,34 @@
+{
+  "id": "documents.life_certificate",
+  "version": 1,
+  "pack": "documents",
+  "name": { "en": "Pension life certificate", "hi": "पेंशन जीवन प्रमाण पत्र" },
+  "keywords": {
+    "en": ["life certificate", "jeevan pramaan", "pension", "pensioner"],
+    "hi": ["जीवन प्रमाण", "पेंशन"]
+  },
+  "fields": [
+    {
+      "key": "holder",
+      "type": "text",
+      "label": { "en": "Whose pension", "hi": "किसकी पेंशन" },
+      "required": true,
+      "placeholder": "Papa"
+    }
+  ],
+  "schedule": { "kind": "repeat", "rrule": "FREQ=YEARLY;BYMONTH=11;BYMONTHDAY=1" },
+  "alerts": [
+    {
+      "offset": {},
+      "level": "notify"
+    },
+    {
+      "offset": { "days": 20 },
+      "level": "nag"
+    }
+  ],
+  "money": null,
+  "action": "done",
+  "title": { "en": "Life certificate · {holder}", "hi": "जीवन प्रमाण पत्र · {holder}" },
+  "summary": { "en": "Every November", "hi": "हर नवंबर" }
+}

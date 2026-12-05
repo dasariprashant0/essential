@@ -1,0 +1,45 @@
+{
+  "id": "tax.gst_return",
+  "version": 1,
+  "pack": "tax",
+  "name": { "en": "GST return", "hi": "जीएसटी रिटर्न" },
+  "keywords": { "en": ["gst", "gstr", "gstr-3b", "gstr-1", "return", "business"], "hi": ["जीएसटी", "रिटर्न"] },
+  "fields": [
+    {
+      "key": "gstin",
+      "type": "text",
+      "label": { "en": "Business or GSTIN", "hi": "बिज़नेस या जीएसटीआईएन" }
+    },
+    {
+      "key": "often",
+      "type": "select",
+      "label": { "en": "How you file", "hi": "कैसे फ़ाइल करते हैं" },
+      "required": true,
+      "options": [
+        {
+          "value": "FREQ=MONTHLY;BYMONTHDAY=20",
+          "label": { "en": "Monthly (by the 20th)", "hi": "हर महीने (20 तारीख़ तक)" }
+        },
+        {
+          "value": "FREQ=YEARLY;BYMONTH=1,4,7,10;BYMONTHDAY=22",
+          "label": { "en": "Quarterly (QRMP, by the 22nd)", "hi": "तिमाही (QRMP, 22 तारीख़ तक)" }
+        }
+      ]
+    }
+  ],
+  "schedule": { "kind": "repeat", "rrule": "FREQ=MONTHLY;BYMONTHDAY=20", "rruleFrom": "often" },
+  "alerts": [
+    {
+      "offset": { "days": -5 },
+      "level": "notify"
+    },
+    {
+      "offset": { "days": -1 },
+      "level": "nag"
+    }
+  ],
+  "money": null,
+  "action": "done",
+  "title": { "en": "GST return · {gstin}", "hi": "जीएसटी रिटर्न · {gstin}" },
+  "summary": { "en": "{often}", "hi": "{often}" }
+}

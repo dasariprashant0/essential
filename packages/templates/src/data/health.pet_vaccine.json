@@ -1,58 +1,53 @@
 {
   "id": "health.pet_vaccine",
-  "version": 1,
+  "version": 2,
   "pack": "health",
-  "name": {
-    "en": "Pet vaccination",
-    "hi": "पालतू का टीका"
-  },
-  "keywords": {
-    "en": ["pet", "dog", "cat", "vet", "rabies"],
-    "hi": ["कुत्ता", "बिल्ली", "पालतू", "वेट"]
-  },
+  "name": { "en": "Pet vaccination", "hi": "पालतू का टीका" },
+  "keywords": { "en": ["pet", "dog", "cat", "vet", "rabies"], "hi": ["कुत्ता", "बिल्ली", "पालतू", "वेट"] },
   "fields": [
     {
       "key": "pet",
       "type": "text",
-      "label": {
-        "en": "Pet's name",
-        "hi": "पालतू का नाम"
-      },
+      "label": { "en": "Pet's name", "hi": "पालतू का नाम" },
       "required": true
     },
     {
       "key": "nextOn",
       "type": "date",
-      "label": {
-        "en": "Next due",
-        "hi": "अगली बार"
-      },
+      "label": { "en": "Next due", "hi": "अगली बार" },
       "required": true,
       "role": "primaryDate"
+    },
+    {
+      "key": "often",
+      "type": "select",
+      "label": { "en": "How often", "hi": "कितनी बार" },
+      "options": [
+        {
+          "value": "FREQ=MONTHLY;INTERVAL=3",
+          "label": { "en": "Every 3 months", "hi": "हर 3 महीने" }
+        },
+        {
+          "value": "FREQ=MONTHLY;INTERVAL=6",
+          "label": { "en": "Every 6 months", "hi": "हर 6 महीने" }
+        },
+        {
+          "value": "FREQ=YEARLY",
+          "label": { "en": "Every year", "hi": "हर साल" }
+        }
+      ]
     }
   ],
-  "schedule": {
-    "kind": "repeat",
-    "rrule": "FREQ=YEARLY",
-    "startFrom": "nextOn"
-  },
+  "schedule": { "kind": "repeat", "rrule": "FREQ=YEARLY", "rruleFrom": "often", "startFrom": "nextOn" },
   "alerts": [
     {
-      "offset": {
-        "days": -7
-      },
+      "offset": { "days": -7 },
       "at": "10:00",
       "level": "notify"
     }
   ],
   "money": null,
   "action": "done",
-  "title": {
-    "en": "{pet}'s vaccine",
-    "hi": "{pet} का टीका"
-  },
-  "summary": {
-    "en": "Every year, next {nextOn:date}",
-    "hi": "हर साल, अगला {nextOn:date}"
-  }
+  "title": { "en": "{pet}'s vaccine", "hi": "{pet} का टीका" },
+  "summary": { "en": "{often}, next {nextOn:date}", "hi": "{often}, अगला {nextOn:date}" }
 }

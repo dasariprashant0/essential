@@ -1,11 +1,8 @@
 {
   "id": "health.checkup",
-  "version": 1,
+  "version": 2,
   "pack": "health",
-  "name": {
-    "en": "Yearly health check-up",
-    "hi": "सालाना हेल्थ चेकअप"
-  },
+  "name": { "en": "Yearly health check-up", "hi": "सालाना हेल्थ चेकअप" },
   "keywords": {
     "en": ["checkup", "check-up", "blood test", "health check", "annual"],
     "hi": ["चेकअप", "ब्लड टेस्ट", "जाँच"]
@@ -14,46 +11,47 @@
     {
       "key": "forWhom",
       "type": "text",
-      "label": {
-        "en": "For",
-        "hi": "किसके लिए"
-      },
+      "label": { "en": "For", "hi": "किसके लिए" },
       "required": true,
       "placeholder": "Papa"
     },
     {
       "key": "nextOn",
       "type": "date",
-      "label": {
-        "en": "Next check-up",
-        "hi": "अगला चेकअप"
-      },
+      "label": { "en": "Next check-up", "hi": "अगला चेकअप" },
       "required": true,
       "role": "primaryDate"
+    },
+    {
+      "key": "often",
+      "type": "select",
+      "label": { "en": "How often", "hi": "कितनी बार" },
+      "options": [
+        {
+          "value": "FREQ=MONTHLY;INTERVAL=3",
+          "label": { "en": "Every 3 months", "hi": "हर 3 महीने" }
+        },
+        {
+          "value": "FREQ=MONTHLY;INTERVAL=6",
+          "label": { "en": "Every 6 months", "hi": "हर 6 महीने" }
+        },
+        {
+          "value": "FREQ=YEARLY",
+          "label": { "en": "Every year", "hi": "हर साल" }
+        }
+      ]
     }
   ],
-  "schedule": {
-    "kind": "repeat",
-    "rrule": "FREQ=YEARLY",
-    "startFrom": "nextOn"
-  },
+  "schedule": { "kind": "repeat", "rrule": "FREQ=YEARLY", "rruleFrom": "often", "startFrom": "nextOn" },
   "alerts": [
     {
-      "offset": {
-        "days": -14
-      },
+      "offset": { "days": -14 },
       "at": "10:00",
       "level": "notify"
     }
   ],
   "money": null,
   "action": "done",
-  "title": {
-    "en": "{forWhom}'s check-up",
-    "hi": "{forWhom} का चेकअप"
-  },
-  "summary": {
-    "en": "Every year, next {nextOn:date}",
-    "hi": "हर साल, अगला {nextOn:date}"
-  }
+  "title": { "en": "{forWhom}'s check-up", "hi": "{forWhom} का चेकअप" },
+  "summary": { "en": "{often}, next {nextOn:date}", "hi": "{often}, अगला {nextOn:date}" }
 }

@@ -1,6 +1,6 @@
 {
   "id": "bills.sip",
-  "version": 1,
+  "version": 2,
   "pack": "bills",
   "name": { "en": "SIP", "hi": "एसआईपी" },
   "keywords": {
@@ -23,6 +23,25 @@
       "role": "primaryDate"
     },
     {
+      "key": "often",
+      "type": "select",
+      "label": { "en": "How often", "hi": "कितनी बार" },
+      "options": [
+        {
+          "value": "FREQ=MONTHLY",
+          "label": { "en": "Every month", "hi": "हर महीने" }
+        },
+        {
+          "value": "FREQ=MONTHLY;INTERVAL=3",
+          "label": { "en": "Every 3 months", "hi": "हर 3 महीने" }
+        },
+        {
+          "value": "FREQ=YEARLY",
+          "label": { "en": "Every year", "hi": "हर साल" }
+        }
+      ]
+    },
+    {
       "key": "amount",
       "type": "money",
       "label": { "en": "SIP amount", "hi": "एसआईपी राशि" },
@@ -36,10 +55,15 @@
       "role": "reference"
     }
   ],
-  "schedule": { "kind": "repeat", "rrule": "FREQ=MONTHLY", "startFrom": "firstDue" },
-  "alerts": [{ "offset": { "days": -2 }, "level": "notify" }],
+  "schedule": { "kind": "repeat", "rrule": "FREQ=MONTHLY", "rruleFrom": "often", "startFrom": "firstDue" },
+  "alerts": [
+    {
+      "offset": { "days": -2 },
+      "level": "notify"
+    }
+  ],
   "money": { "direction": "pay", "from": "amount" },
   "action": "paid",
   "title": { "en": "{fund} SIP", "hi": "{fund} एसआईपी" },
-  "summary": { "en": "{amount:money} every month", "hi": "हर महीने {amount:money}" }
+  "summary": { "en": "{amount:money} · {often}", "hi": "{amount:money} · {often}" }
 }
