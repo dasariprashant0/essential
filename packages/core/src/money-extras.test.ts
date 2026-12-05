@@ -57,6 +57,10 @@ describe('nudge', () => {
   it('builds WhatsApp links with and without a number', () => {
     expect(whatsappLink('hi there', '+91 98765 43210')).toBe('https://wa.me/919876543210?text=hi%20there');
     expect(whatsappLink('hi', null)).toBe('whatsapp://send?text=hi');
+    expect(whatsappLink('hi', '98765 43210')).toBe('https://wa.me/919876543210?text=hi');
+    expect(whatsappLink('hi', '098765-43210')).toBe('https://wa.me/919876543210?text=hi');
+    expect(whatsappLink('hi', '+44 7700 900123')).toBe('https://wa.me/447700900123?text=hi');
+    expect(whatsappLink('hi', '12345')).toBe('whatsapp://send?text=hi');
   });
 });
 

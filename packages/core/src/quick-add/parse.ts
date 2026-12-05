@@ -53,6 +53,8 @@ const STOP = setOf(`
   wala wali wale laga lagao lagana bhi aur h jana jaana jaane mera meri mere wapas paise paisa rupee
   को का की के है हैं से तक पर में देना दो करना करो याद दिलाना दिला वाला वाली वाले लगा लगाना दें दीजिए और
   मेरा मेरी मेरे भी हो होगा होगी खत्म ना था थी पैसे जाना है।
+  month months week weeks day days daily weekly year years mahina mahine hafta hafte din saal roz
+  महीना महीने हफ़्ता हफ़्ते दिन साल रोज़
 `);
 /** Words that describe the thing and stay in the label even when a template matched on them. */
 const DESCRIPTIVE = setOf('car bike scooty scooter activa कार बाइक स्कूटी स्कूटर');

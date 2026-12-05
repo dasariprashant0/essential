@@ -1,5 +1,6 @@
 import {
   activeFields,
+  addDays,
   fireInstant,
   instantToLocal,
   itemFromTemplate,
@@ -13,9 +14,9 @@ import {
 import { getItem } from '@munshi/db';
 import { getTemplate } from '@munshi/templates';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
+import { Alert, View } from 'react-native';
 
 import { PickerField } from '@/components/PickerField';
 import { Screen } from '@/components/Screen';
@@ -114,6 +115,8 @@ export default function ItemForm() {
   const [notes, setNotes] = useState(existing?.notes ?? '');
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [saving, setSaving] = useState(false);
+  // A second tap lands before React re-renders with `saving`, so guard with a ref too.
+  const inFlight = useRef(false);
 
   const now = useNow();
   const today = instantToLocal(now, tz).date;
@@ -142,18 +145,22 @@ export default function ItemForm() {
   };
 
   // "We'll remind you": the next occurrence's alerts that are still ahead.
-  const preview = useMemo(() => {
+  const preview = useMemo((): string[] | 'passed' => {
     const { draft } = build();
     if (!draft) return [];
     const next = nextOccurrence(draft.schedule, today);
-    if (!next) return [];
-    return draft.alertRules
-      .map((rule) => ({ rule, at: fireInstant(next, rule, tz) }))
-      .filter((a) => a.at > now)
-      .map(({ rule, at }) => {
-        const local = instantToLocal(at, tz);
-        return `${date(local.date)} · ${local.time} · ${t(`level.${rule.level}`)}`;
-      });
+    if (!next) return 'passed';
+    const ahead = (occ: NonNullable<typeof next>) =>
+      draft.alertRules.map((rule) => ({ rule, at: fireInstant(occ, rule, tz) })).filter((a) => a.at > now);
+    // Today's time already gone on something that repeats: show the next one instead.
+    let upcoming = ahead(next);
+    const later = upcoming.length === 0 ? nextOccurrence(draft.schedule, addDays(today, 1)) : undefined;
+    if (later && draft.schedule.kind !== 'once' && draft.schedule.kind !== 'expiry') upcoming = ahead(later);
+    const lines = upcoming.map(({ rule, at }) => {
+      const local = instantToLocal(at, tz);
+      return `${date(local.date)} · ${local.time} · ${t(`level.${rule.level}`)}`;
+    });
+    return lines.length > 0 || draft.alertRules.length === 0 ? lines : 'passed';
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [raw, lang]);
 
@@ -168,13 +175,17 @@ export default function ItemForm() {
   const save = async () => {
     const { draft, errors: errs } = build();
     setErrors(errs);
-    if (!draft) return;
+    if (!draft || inFlight.current) return;
+    inFlight.current = true;
     setSaving(true);
     try {
       const item = await saveItem(db, ctx, template, draft, existing, ownNote ? undefined : notes);
       if (back) router.back();
       else router.dismissTo(`/item/${item.id}`);
+    } catch (e) {
+      Alert.alert(t('form.saveFailed'), String(e));
     } finally {
+      inFlight.current = false;
       setSaving(false);
     }
   };
@@ -261,7 +272,9 @@ export default function ItemForm() {
 
       <View style={{ gap: theme.values.s2 }}>
         <Text variant="label">{t('form.remindYou')}</Text>
-        {preview.length > 0 ? (
+        {preview === 'passed' ? (
+          <Text color="danger">{t('form.passed')}</Text>
+        ) : preview.length > 0 ? (
           preview.map((line) => <Text key={line}>{line}</Text>)
         ) : (
           <Text color="muted">{t('form.remindHint')}</Text>

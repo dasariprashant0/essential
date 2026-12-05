@@ -75,7 +75,7 @@ export default function ThingsScreen() {
         {shown.map((item) => {
           const template = getTemplate(item.templateId);
           const summary = template?.summary
-            ? fillPlaceholders(template.summary[lang], item.fields, lang)
+            ? fillPlaceholders(template.summary[lang], item.fields, lang, template.fields)
             : '';
           return (
             <Row

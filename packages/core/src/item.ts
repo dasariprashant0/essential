@@ -64,7 +64,8 @@ function checkField(field: TemplateField, value: FieldValue | undefined): string
     case 'time':
       return typeof value === 'string' && isLocalTime(value) ? null : 'expected HH:mm';
     case 'money':
-      return typeof value === 'number' && Number.isSafeInteger(value) ? null : 'expected integer paise';
+      if (typeof value !== 'number' || !Number.isSafeInteger(value)) return 'expected integer paise';
+      return value < 0 ? 'negative amount' : null;
     case 'number':
     case 'odometer':
       return typeof value === 'number' && Number.isFinite(value) ? null : 'expected a number';
