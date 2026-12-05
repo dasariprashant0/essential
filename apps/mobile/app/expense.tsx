@@ -1,17 +1,21 @@
 import { money, toIso } from '@munshi/core';
-import { addExpense, getBudget } from '@munshi/db';
+import { addExpense, expenseDate, getBudget, logEntries, undoLogEntry, type LogEntry } from '@munshi/db';
+import { and, desc, eq, gte, isNull } from 'drizzle-orm';
+import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
+import { Alert } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { Screen } from '@/components/Screen';
 import { useDb } from '@/db';
-import { currencySymbol } from '@/lib/format';
-import { Button, Chip, ChipGroup, Field, Text } from '@munshi/ui';
+import { currencySymbol, date, deviceTimeZone, rupees } from '@/lib/format';
+import { Button, Chip, ChipGroup, Field, Row, Text } from '@munshi/ui';
 
 /** Quick expense against one part of the salary plan. */
 export default function ExpenseScreen() {
   const { t } = useTranslation('money');
+  const { t: tc } = useTranslation();
   const { db, ctx } = useDb();
   const params = useLocalSearchParams<{ partId?: string }>();
   const [parts] = useState(() => getBudget(db)?.parts ?? []);
@@ -19,6 +23,32 @@ export default function ExpenseScreen() {
   const [amount, setAmount] = useState('');
   const [note, setNote] = useState('');
   const [error, setError] = useState<string | null>(null);
+  const monthStart = (() => {
+    const d = new Date();
+    return new Date(d.getFullYear(), d.getMonth(), 1).toISOString();
+  })();
+  const { data: spent } = useLiveQuery(
+    db
+      .select()
+      .from(logEntries)
+      .where(
+        and(
+          eq(logEntries.kind, 'expense'),
+          eq(logEntries.partId, partId ?? ''),
+          gte(logEntries.occurredAt, monthStart),
+          isNull(logEntries.deletedAt),
+        ),
+      )
+      .orderBy(desc(logEntries.occurredAt))
+      .limit(30),
+    [partId, monthStart],
+  );
+
+  const remove = (e: LogEntry) =>
+    Alert.alert(t('plan.removeExpense'), rupees(e.amountPaise ?? 0), [
+      { text: tc('common.cancel'), style: 'cancel' },
+      { text: tc('common.delete'), style: 'destructive', onPress: () => undoLogEntry(db, ctx, e.id) },
+    ]);
 
   const save = () => {
     const parsed = money.parse(amount);
@@ -74,6 +104,16 @@ export default function ExpenseScreen() {
         value={note}
         onChangeText={setNote}
       />
+      {spent.length > 0 ? <Text variant="label">{t('plan.spentThisMonth')}</Text> : null}
+      {(spent as LogEntry[]).map((e) => (
+        <Row
+          key={e.id}
+          title={e.note ?? rupees(e.amountPaise ?? 0)}
+          meta={date(expenseDate(e, deviceTimeZone()))}
+          trailing={e.note ? rupees(e.amountPaise ?? 0) : undefined}
+          onPress={() => remove(e)}
+        />
+      ))}
     </Screen>
   );
 }

@@ -1,14 +1,15 @@
-import { nudgeMessage, upi, whatsappLink, type Paise } from '@munshi/core';
+import { upi, type Paise } from '@munshi/core';
 import { shiftMonth, type HelpRow, type IouRow, type Month } from '@munshi/db';
 import { useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Alert, Linking, Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 
 import { PlanCard } from '@/components/PlanCard';
 import { Screen } from '@/components/Screen';
 import { useMoneyMonth } from '@/hooks/useMoneyMonth';
-import { date, locale, rupees } from '@/lib/format';
+import { openUrl, remindOnWhatsApp } from '@/lib/contact';
+import { date, rupees } from '@/lib/format';
 import { Button, Row, Text, useTheme } from '@munshi/ui';
 
 const thisMonth = (): Month => {
@@ -26,26 +27,8 @@ export default function MoneyScreen() {
   const months = t('months', { returnObjects: true }) as string[];
   const open = (id: string) => router.push(`/item/${id}`);
 
-  const openUrl = async (url: string, app: string) => {
-    try {
-      await Linking.openURL(url);
-    } catch {
-      Alert.alert(t('openFailed', { app }));
-    }
-  };
-
-  const remind = (row: IouRow) => {
-    const message = nudgeMessage({
-      locale: locale(),
-      name: row.person?.name ?? t('iou.someone'),
-      amount: row.outstandingPaise,
-      dueOn: row.dueOn,
-      myUpiId: settings.myUpiId,
-      myName: settings.myName,
-      currency: settings.currency,
-    });
-    void openUrl(whatsappLink(message, row.person?.phone), 'WhatsApp');
-  };
+  const remind = (row: IouRow) =>
+    void remindOnWhatsApp(row.person, row.outstandingPaise, row.dueOn, settings);
 
   const payBack = (row: IouRow) => {
     if (!row.person?.upiId) return;

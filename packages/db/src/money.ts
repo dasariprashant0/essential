@@ -80,7 +80,20 @@ export const DELIVERY_TEMPLATES: ReadonlySet<string> = new Set([
 
 export const DEFAULT_PAID_LEAVES = 2;
 
-const isIou = (item: Item) => item.templateId.startsWith('lent.');
+/** Money lent or borrowed: settled by part payments until nothing is left. */
+export const isIou = (item: Item) => item.templateId.startsWith('lent.');
+
+/** How much of a loan has come back (or been paid back), and what is left. */
+export function iouBalance(
+  item: Item,
+  logs: readonly LogEntry[],
+): { settledPaise: Paise; outstandingPaise: Paise } {
+  const settleKind = item.moneyDirection === 'receive' ? 'received' : 'paid';
+  const settled = sumPaise(
+    logs.filter((l) => !l.deletedAt && l.kind === settleKind).map((l) => l.amountPaise),
+  );
+  return { settledPaise: settled, outstandingPaise: paise(Math.max(0, (item.amountPaise ?? 0) - settled)) };
+}
 
 export function monthBounds(m: Month): { first: LocalDate; last: LocalDate } {
   return {
@@ -139,10 +152,8 @@ export function moneyMonth(db: Db, month: Month, options: MoneyOptions): MoneyMo
   for (const item of all) {
     const itemLogs = logsByItem.get(item.id) ?? [];
     if (isIou(item)) {
-      const settleKind = item.moneyDirection === 'receive' ? 'received' : 'paid';
       const amount = paise(item.amountPaise ?? 0);
-      const settled = sumPaise(itemLogs.filter((l) => l.kind === settleKind).map((l) => l.amountPaise));
-      const outstanding = paise(Math.max(0, amount - settled));
+      const { settledPaise: settled, outstandingPaise: outstanding } = iouBalance(item, itemLogs);
       if (outstanding === 0) continue;
       const row: IouRow = {
         item,

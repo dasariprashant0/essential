@@ -132,6 +132,8 @@
     "goalSaved": "{{saved}} of {{target}} saved ({{percent}}%)",
     "goalPerMonth": "{{amount}}/month to reach it by {{date}}",
     "goalReached": "Goal of {{target}} reached",
-    "saveToSavings": "Add to savings"
+    "saveToSavings": "Add to savings",
+    "removeExpense": "Delete this expense?",
+    "spentThisMonth": "This month"
   }
 }

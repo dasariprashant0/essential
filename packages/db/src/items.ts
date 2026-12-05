@@ -29,7 +29,7 @@ const today = (ctx: WriteContext, tz: string): LocalDate => instantToLocal(ctx.n
 const dueOn = (draft: Pick<ItemDraft, 'schedule'>, from: LocalDate) =>
   nextOccurrence(draft.schedule, from)?.on ?? null;
 
-export function createItem(db: Db, ctx: WriteContext, draft: ItemDraft): Item {
+export function createItem(db: Db, ctx: WriteContext, draft: ItemDraft & { notes?: string | null }): Item {
   return insertRow(db, ctx, 'items', { ...draft, nextDueOn: dueOn(draft, today(ctx, draft.schedule.tz)) });
 }
 
@@ -57,6 +57,14 @@ export function liveItems(db: Db, spaceId?: string): Item[] {
 export function addLogEntry(db: Db, ctx: WriteContext, entry: NewRow<'log_entries'>): LogEntry {
   return insertRow(db, ctx, 'log_entries', entry);
 }
+
+/** Takes back a log entry tapped by mistake. The occurrence it answered opens again. */
+export const undoLogEntry = (db: Db, ctx: WriteContext, id: string): LogEntry =>
+  softDelete(db, ctx, 'log_entries', id);
+
+/** Pausing keeps the item and its history but books no alerts until it is resumed. */
+export const setItemStatus = (db: Db, ctx: WriteContext, id: string, status: 'active' | 'paused'): Item =>
+  updateRow(db, ctx, 'items', id, { status });
 
 /** `itemId:occurrenceOn` pairs that a log entry has answered. */
 export function answeredOccurrences(db: Db, itemIds?: ReadonlySet<string>): Set<string> {

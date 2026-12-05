@@ -1,9 +1,11 @@
-import { CLOSING_KINDS, items, logEntries, people, type Item, type LogEntry } from '@munshi/db';
+import { CLOSING_KINDS, items, logEntries, people, type Item, type LogEntry, type Row } from '@munshi/db';
 import { and, asc, desc, eq, isNull } from 'drizzle-orm';
 import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
 import { useMemo } from 'react';
 
 import { useDb } from './index';
+
+type Person = Row<'people'>;
 
 /** Every item not deleted, soonest first. */
 export function useItems(): Item[] {
@@ -61,4 +63,16 @@ export function usePersonName(id: string | null): string | undefined {
     [id],
   );
   return data[0]?.name;
+}
+
+export function usePerson(id: string | null): Person | undefined {
+  const { db } = useDb();
+  const { data } = useLiveQuery(
+    db
+      .select()
+      .from(people)
+      .where(eq(people.id, id ?? '')),
+    [id],
+  );
+  return data[0] as Person | undefined;
 }

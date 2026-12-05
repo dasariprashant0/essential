@@ -11,7 +11,7 @@ import { isAppLockOn, setAppLock } from '@/components/AppLock';
 import { useAlarmHealth } from '@/hooks/useAlarmHealth';
 import { useSettings } from '@/hooks/useMoneyMonth';
 import { LANGUAGES, type Language } from '@/i18n';
-import { setCurrency } from '@/lib/format';
+import { applyAppearance, setCurrency } from '@/lib/format';
 import { Button, Chip, ChipGroup, Field, Row, Segmented, Text, useTheme } from '@munshi/ui';
 
 export default function YouScreen() {
@@ -89,6 +89,20 @@ export default function YouScreen() {
         meta={t('backup.linkHelp')}
         trailing="›"
         onPress={() => router.push('/backup')}
+      />
+
+      <Segmented
+        label={t('appearance.title')}
+        options={(['system', 'light', 'dark'] as const).map((v) => ({
+          value: v,
+          label: t(`appearance.${v}`),
+        }))}
+        value={settings.appearance}
+        onChange={(v) => {
+          setSetting(db, 'appearance', v);
+          applyAppearance(v);
+          refresh();
+        }}
       />
 
       <Segmented

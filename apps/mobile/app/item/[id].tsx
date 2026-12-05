@@ -8,19 +8,31 @@ import {
   type Paise,
   type Schedule,
 } from '@munshi/core';
-import { alerts, deleteItem, updateItem, type Item } from '@munshi/db';
+import {
+  alerts,
+  deleteItem,
+  getSettings,
+  iouBalance,
+  isIou,
+  setItemStatus,
+  undoLogEntry,
+  updateItem,
+  type Item,
+  type LogEntry,
+} from '@munshi/db';
 import { getTemplate } from '@munshi/templates';
 import { DateTimePickerAndroid } from '@react-native-community/datetimepicker';
 import { and, asc, eq } from 'drizzle-orm';
 import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { Alert, View } from 'react-native';
+import { Alert, Share, View } from 'react-native';
 
 import { Screen } from '@/components/Screen';
 import { useDb } from '@/db';
-import { useAnswered, useItem, useItemLog } from '@/db/hooks';
+import { useAnswered, useItem, useItemLog, usePerson } from '@/db/hooks';
 import { logEntryFor, quickActions } from '@/lib/actions';
+import { remindOnWhatsApp } from '@/lib/contact';
 import { date, locale, relative, rupees } from '@/lib/format';
 import { useNow } from '@/lib/useNow';
 import { answer, replan } from '@/services/planner';
@@ -40,11 +52,13 @@ const pad = (n: number) => String(n).padStart(2, '0');
 export default function ItemDetail() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { t } = useTranslation();
+  const { t: tm } = useTranslation('money');
   const router = useRouter();
   const theme = useTheme();
   const { db, ctx } = useDb();
   const item = useItem(id);
   const log = useItemLog(id);
+  const person = usePerson(item?.personId ?? null);
   const answered = useAnswered();
   const { data: nextAlert } = useLiveQuery(
     db
@@ -72,6 +86,9 @@ export default function ItemDetail() {
   const occ = openOccurrence(item, answered, today);
   const days = occ ? diffDays(occ.on, today) : undefined;
   const actions = occ ? quickActions(template, item) : [];
+  const paused = item.status === 'paused';
+  const iou = isIou(item) ? iouBalance(item, log) : undefined;
+  const iouOpen = iou !== undefined && iou.outstandingPaise > 0;
 
   const renew = () => {
     if (item.schedule.kind !== 'expiry') return;
@@ -93,6 +110,67 @@ export default function ItemDetail() {
       },
     });
   };
+
+  const undo = (e: LogEntry) =>
+    Alert.alert(t('item.undoTitle'), t('item.undoBody', { what: t(`log.${e.kind}`) }), [
+      { text: t('common.cancel'), style: 'cancel' },
+      {
+        text: t('item.undo'),
+        style: 'destructive',
+        onPress: async () => {
+          undoLogEntry(db, ctx, e.id);
+          await replan(db);
+        },
+      },
+    ]);
+
+  const togglePause = async () => {
+    setItemStatus(db, ctx, item.id, paused ? 'active' : 'paused');
+    await replan(db);
+  };
+
+  const share = () => {
+    const lines = [
+      item.title,
+      occ ? [date(occ.on), occ.at].filter(Boolean).join(' · ') : null,
+      item.amountPaise != null ? rupees(item.amountPaise) : null,
+      ...(template?.fields ?? []).map((f) => {
+        const v = fieldValue(f.key, f.type);
+        return v && f.type !== 'person' ? `${f.label[lang]}: ${v}` : null;
+      }),
+      item.notes,
+    ].filter(Boolean);
+    void Share.share({ message: lines.join('\n') });
+  };
+
+  // Home help: a day missed in the app, salary paid, an advance given.
+  const dailyHelp = item.schedule.kind === 'daily_service';
+  const markDay = () =>
+    DateTimePickerAndroid.open({
+      value: new Date(now - 86_400_000),
+      mode: 'date',
+      maximumDate: new Date(now),
+      onChange: (event, picked) => {
+        if (event.type !== 'set' || !picked) return;
+        const on = `${picked.getFullYear()}-${pad(picked.getMonth() + 1)}-${pad(picked.getDate())}`;
+        const kinds = quickActions(template, item).map((a) => a.kind);
+        Alert.alert(
+          date(on),
+          undefined,
+          [
+            ...kinds.map((kind) => ({
+              text: t(`log.${kind}`),
+              onPress: () => void answer(db, ctx, logEntryFor(item, on, kind)),
+            })),
+            { text: t('common.cancel'), style: 'cancel' as const },
+          ],
+          { cancelable: true },
+        );
+      },
+    });
+
+  const amountScreen = (params: Record<string, string>) =>
+    router.push({ pathname: '/log-amount', params: { itemId: item.id, ...params } });
 
   const remove = () =>
     Alert.alert(t('item.deleteTitle'), t('item.deleteBody'), [
@@ -153,9 +231,15 @@ export default function ItemDetail() {
           <Text color="muted">{t('things.noneDue')}</Text>
         )}
         {item.amountPaise != null ? <Text>{rupees(item.amountPaise)}</Text> : null}
+        {iou && iou.settledPaise > 0 ? (
+          <Text color="muted">
+            {t('item.settled', { settled: rupees(iou.settledPaise), left: rupees(iou.outstandingPaise) })}
+          </Text>
+        ) : null}
+        {paused ? <Text color="danger">{t('item.pausedHint')}</Text> : null}
       </View>
 
-      {occ && (actions.length > 0 || template?.action === 'renew') ? (
+      {!paused && occ && (actions.length > 0 || template?.action === 'renew') ? (
         <View style={{ gap: theme.values.s2 }}>
           {template?.action === 'renew' ? (
             <Button variant="solid" label={t('item.renewed')} onPress={renew} />
@@ -165,10 +249,44 @@ export default function ItemDetail() {
                 key={a.kind}
                 variant={i === 0 ? 'solid' : 'line'}
                 label={t(`log.${a.kind}`)}
-                onPress={() => answer(db, ctx, logEntryFor(item, occ.on, a.kind))}
+                onPress={() =>
+                  iouOpen && (a.kind === 'paid' || a.kind === 'received')
+                    ? answer(db, ctx, {
+                        ...logEntryFor(item, occ.on, a.kind),
+                        amountPaise: iou.outstandingPaise,
+                      })
+                    : answer(db, ctx, logEntryFor(item, occ.on, a.kind))
+                }
               />
             ))
           )}
+          {template?.action === 'paid' && !iou ? (
+            <Button
+              variant="ghost"
+              label={t('item.paidOther')}
+              onPress={() => amountScreen({ kind: 'paid', on: occ.on })}
+            />
+          ) : null}
+          {iouOpen ? (
+            <Button
+              variant="ghost"
+              label={t(item.moneyDirection === 'receive' ? 'item.gotPart' : 'item.paidPart')}
+              onPress={() =>
+                amountScreen({
+                  kind: item.moneyDirection === 'receive' ? 'received' : 'paid',
+                  on: occ.on,
+                  outstanding: String(iou.outstandingPaise),
+                })
+              }
+            />
+          ) : null}
+          {iouOpen && item.moneyDirection === 'receive' ? (
+            <Button
+              variant="line"
+              label={tm('actions.remind')}
+              onPress={() => remindOnWhatsApp(person, iou.outstandingPaise, item.nextDueOn, getSettings(db))}
+            />
+          ) : null}
         </View>
       ) : null}
 
@@ -190,6 +308,33 @@ export default function ItemDetail() {
         </View>
       ) : null}
 
+      {dailyHelp && !paused ? (
+        <View style={{ gap: theme.values.s2 }}>
+          <Button variant="line" label={t('item.markDay')} onPress={markDay} />
+          {item.moneyDirection === 'pay' ? (
+            <>
+              <Button
+                variant="line"
+                label={t('item.paidSalary')}
+                onPress={() => amountScreen({ kind: 'paid' })}
+              />
+              <Button
+                variant="line"
+                label={t('item.gaveAdvance')}
+                onPress={() => amountScreen({ kind: 'advance', blank: '1' })}
+              />
+            </>
+          ) : null}
+        </View>
+      ) : null}
+
+      {item.notes ? (
+        <View style={{ gap: theme.values.s1 }}>
+          <Text variant="label">{t('item.notes')}</Text>
+          <Text>{item.notes}</Text>
+        </View>
+      ) : null}
+
       <View>
         <Text variant="label">{t('item.history')}</Text>
         {log.length === 0 ? <Text color="muted">{t('item.noHistory')}</Text> : null}
@@ -201,11 +346,21 @@ export default function ItemDetail() {
               e.occurrenceOn ? date(e.occurrenceOn) : date(instantToLocal(Date.parse(e.occurredAt), tz).date)
             }
             trailing={e.amountPaise != null ? rupees(e.amountPaise) : undefined}
+            onPress={() => undo(e)}
           />
         ))}
+        {log.length > 0 ? (
+          <Text variant="small" color="muted">
+            {t('item.undoHint')}
+          </Text>
+        ) : null}
       </View>
 
-      <Button variant="danger" label={t('common.delete')} onPress={remove} />
+      <View style={{ gap: theme.values.s2 }}>
+        <Button variant="line" label={t('item.share')} onPress={share} />
+        <Button variant="line" label={t(paused ? 'item.resume' : 'item.pause')} onPress={togglePause} />
+        <Button variant="danger" label={t('common.delete')} onPress={remove} />
+      </View>
     </Screen>
   );
 }

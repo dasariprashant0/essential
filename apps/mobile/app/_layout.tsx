@@ -9,7 +9,7 @@ import { AppState, useColorScheme } from 'react-native';
 
 import { AppLockGate } from '@/components/AppLock';
 import { DbContext, openAppDb, type AppDb } from '@/db';
-import { setCurrency } from '@/lib/format';
+import { applyAppearance, setCurrency } from '@/lib/format';
 import { replan, syncAlarms, watchAlarms } from '@/services/planner';
 import { getSettings } from '@munshi/db';
 import { Text, ThemeProvider, themeForScheme } from '@munshi/ui';
@@ -21,7 +21,9 @@ SplashScreen.preventAutoHideAsync();
 function open(): AppDb | Error {
   try {
     const appDb = openAppDb();
-    setCurrency(getSettings(appDb.db).currency);
+    const settings = getSettings(appDb.db);
+    setCurrency(settings.currency);
+    applyAppearance(settings.appearance);
     return appDb;
   } catch (e) {
     return e instanceof Error ? e : new Error(String(e));
@@ -82,6 +84,7 @@ export default function RootLayout() {
               <Stack.Screen name="backup" />
               <Stack.Screen name="plan" />
               <Stack.Screen name="expense" options={{ presentation: 'modal' }} />
+              <Stack.Screen name="log-amount" options={{ presentation: 'modal' }} />
               <Stack.Screen name="sample" />
             </Stack>
           </AppLockGate>

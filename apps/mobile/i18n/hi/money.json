@@ -119,6 +119,8 @@
     "goalSaved": "{{target}} में से {{saved}} जमा ({{percent}}%)",
     "goalPerMonth": "{{date}} तक पहुँचने के लिए {{amount}}/महीना",
     "goalReached": "{{target}} का लक्ष्य पूरा",
-    "saveToSavings": "बचत में जोड़ें"
+    "saveToSavings": "बचत में जोड़ें",
+    "removeExpense": "यह खर्च हटाएं?",
+    "spentThisMonth": "इस महीने"
   }
 }
