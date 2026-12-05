@@ -18,8 +18,21 @@ All notable changes to this project are recorded here. The format follows [Keep 
 - Home help: mark a missed day, salary paid, advance given.
 - Salary plan: see and delete this month's expenses for each part.
 - You: light, dark or phone look. Backup: export history as a CSV spreadsheet.
+- Choose how often things repeat (medicine, refills, subscriptions, insurance, SIPs, servicing and more). New templates: repeating reminder, other bill, rent received, recurring deposit, GST return, PPF deposit, life certificate, festival.
+- Bills: "paid part of it, still due". Salary: say whether a payment is for this month or last month.
 
 ### Fixed
+- Home help joining mid-month is paid pro rata; months before the start show nothing; a day marked twice counts once.
+- Loans overdue for months keep their date and buttons; paying more than is owed is refused.
+- A bill with no usual amount asks how much was paid. Advances are not offered for deliveries.
+- WhatsApp links work for numbers with or without a country code.
+- CSV opens cleanly in Excel (Hindi, ₹) and titles can't run as formulas.
+- Saving twice by double tapping, editing resetting a schedule's start or time zone, renaming a person creating a duplicate, quick add naming things "Month".
+- Today shows one overdue row per item; birthdays and festivals don't sit in Overdue.
+- Alarms wiped by force stop or a phone cleaner are booked again on next open; a failed booking is no longer shown as booked; each snooze is separate; marking done or deleting stops a ring and its snooze.
+- "Aaj raat 12 baje" lands tonight, not this morning. Undoing a renewal restores the old expiry date.
+- Backups leave out deleted data. Bad or unknown settings are ignored instead of crashing; language is remembered; restore applies currency, look and language and shows an error if it fails.
+- App lock turns itself off if the phone no longer has a screen lock, instead of locking you out.
 - A borrower's UPI id and a lender's phone number now reach the pay and reminder links.
 
 ### Changed
